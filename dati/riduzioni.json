@@ -1,0 +1,1593 @@
+[
+  {
+    "id": "prima-di-ridurre",
+    "titolo": "Prima di ridurre: preparazione",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "sedazione",
+      "blocco",
+      "consenso",
+      "materiale"
+    ],
+    "definizione": "La lista da completare prima di ogni riduzione. Vale per tutte le manovre.",
+    "flusso": [
+      {
+        "titolo": "Va fatta adesso?",
+        "urgente": true,
+        "rami": [
+          { "se": "Arto pallido, senza polso, o cute tesa che sta per rompersi", "allora": "Sì, subito. Non aspettare la radiografia se fa perdere tempo." },
+          { "se": "Lussazione senza segni di urgenza", "allora": "Prima possibile: più passano le ore, più è difficile. Prima fai la radiografia." },
+          { "se": "Frattura scomposta, arto ben perfuso", "allora": "Radiografia, poi decidi con l'ortopedico se ridurre o operare." },
+          { "se": "Frattura esposta", "allora": "Riallinea e copri: la riduzione definitiva si fa in sala." }
+        ],
+        "schede": [
+          "lesione-vascolare",
+          "frattura-esposta"
+        ]
+      },
+      {
+        "titolo": "Esame prima della manovra",
+        "urgente": false,
+        "punti": [
+          "Polsi, riempimento capillare, forza e sensibilità di ogni nervo. Scrivi l'ora.",
+          "Un deficit non scritto prima sembrerà causato da te."
+        ],
+        "schede": [
+          "esame-superiore",
+          "esame-inferiore"
+        ]
+      },
+      {
+        "titolo": "Paziente",
+        "urgente": false,
+        "punti": [
+          "Spiega manovra, rischi e alternative. Raccogli il consenso.",
+          "Allergie, farmaci, anticoagulanti, ultimo pasto.",
+          "Togli anelli, bracciali e orologio."
+        ]
+      },
+      {
+        "titolo": "Dolore e rilassamento",
+        "urgente": false,
+        "punti": [
+          "Il muscolo contratto è il primo motivo di insuccesso.",
+          "Scegli con chi è addestrato: anestetico locale, blocco nervoso o sedazione.",
+          "Sedazione: solo con monitor, ossigeno, aspiratore e una persona dedicata, diversa da chi riduce."
+        ]
+      },
+      {
+        "titolo": "Materiale pronto prima di iniziare",
+        "urgente": false,
+        "punti": [
+          "Gesso o stecca già misurati, cotone, bende, acqua.",
+          "Un aiuto che sa che cosa fare. Meglio due per anca e caviglia.",
+          "Amplificatore di brillanza, se c'è."
+        ]
+      },
+      {
+        "titolo": "Durante",
+        "urgente": false,
+        "punti": [
+          "Trazione lenta e continua. Mai strappi.",
+          "Dopo due tentativi falliti fermati: chiama l'ortopedico."
+        ]
+      },
+      {
+        "titolo": "Dopo",
+        "urgente": false,
+        "punti": [
+          "Ripeti lo stesso esame di polsi e nervi. Scrivi l'ora.",
+          "Radiografia in due proiezioni, anche dentro il gesso.",
+          "Deficit comparso dopo la manovra: chiama subito l'ortopedico."
+        ],
+        "schede": [
+          "gessi",
+          "dimissione-gesso"
+        ]
+      }
+    ],
+    "manovre": [],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Limite di due tentativi: consuetudine prudente, non un numero preso dalle fonti.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "How To Reduce a Posterior Elbow Dislocation. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-elbow-dislocation", "consultata": true },
+      { "testo": "How To Reduce an Ankle Dislocation. MSD Manual.", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-an-ankle-dislocation", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-spalla",
+    "titolo": "Ridurre una lussazione di spalla",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Spalla",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "lussazione spalla",
+      "FARES",
+      "Hennepin",
+      "Stimson",
+      "Cunningham",
+      "Davos",
+      "rotazione esterna"
+    ],
+    "definizione": "Nessuna tecnica è la migliore in assoluto. Impara bene due tecniche dolci e una con l'aiuto di un collega.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Radiografia in due proiezioni: anteriore, posteriore o inferiore?",
+          "Nervo ascellare (sensibilità sul deltoide) e polso radiale.",
+          "Si può fare un tentativo dolce senza sedazione, se il paziente collabora."
+        ],
+        "schede": [
+          "prima-di-ridurre"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "C'è una frattura, oltre a un piccolo distacco noto.",
+          "È lussata da più di 7-10 giorni.",
+          "È un bambino.",
+          "È esposta, o c'è un deficit di nervi o arterie."
+        ]
+      },
+      {
+        "titolo": "Quale tecnica",
+        "urgente": false,
+        "rami": [
+          { "se": "Collabora e il braccio è lungo il fianco", "allora": "Rotazione esterna." },
+          { "se": "Braccio bloccato in fuori", "allora": "FARES o manipolazione della scapola." },
+          { "se": "Muscoli molto contratti", "allora": "Sedazione, poi trazione e controtrazione." },
+          { "se": "Lussazione inferiore, braccio in alto", "allora": "Trazione e controtrazione, con l'ortopedico." },
+          { "se": "Lussazione posteriore", "allora": "Con l'ortopedico: non ruotare con forza, la testa può fratturarsi." }
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Rotazione esterna (Hennepin)",
+        "quando": "Un solo operatore, senza strappi.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino o seduto a 45 gradi."
+          ],
+          [
+            "Tu",
+            "In piedi, dal lato della spalla lussata."
+          ]
+        ],
+        "passi": [
+          "Porta il braccio contro il fianco, gomito piegato a 90 gradi.",
+          "Tieni il polso con una mano e il gomito fermo con l'altra.",
+          "Ruota l'avambraccio verso l'esterno, piano: servono 5-10 minuti.",
+          "Se fa male fermati, aspetta che il muscolo ceda, poi riprendi.",
+          "Di solito rientra tra 70 e 110 gradi. Riporta la mano sull'addome."
+        ]
+      },
+      {
+        "nome": "FARES",
+        "quando": "Utile quando il braccio è già lontano dal corpo.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino."
+          ],
+          [
+            "Tu",
+            "In piedi accanto, rivolto verso la spalla."
+          ]
+        ],
+        "passi": [
+          "Prendi il polso con le due mani, gomito dritto, braccio lungo il fianco.",
+          "Tira in modo leggero e continuo, senza controtrazione.",
+          "Fai piccole oscillazioni in su e in giù, brevi e regolari.",
+          "Porta piano il braccio in fuori, continuando a oscillare.",
+          "Superati i 90 gradi ruota il palmo verso l'alto e prosegui.",
+          "Di solito rientra intorno ai 120 gradi."
+        ]
+      },
+      {
+        "nome": "Manipolazione della scapola",
+        "quando": "Spesso richiede meno sedazione.",
+        "posizione": [
+          [
+            "Paziente",
+            "Prono con il braccio che pende, oppure seduto con la spalla sana appoggiata."
+          ],
+          [
+            "Aiuto",
+            "Trazione dolce sul braccio."
+          ],
+          [
+            "Tu",
+            "Dietro la scapola."
+          ]
+        ],
+        "passi": [
+          "Un aiuto tiene una trazione leggera sul braccio, in avanti.",
+          "Trova la punta inferiore della scapola con i pollici.",
+          "Spingila verso la colonna.",
+          "Con l'altra mano tieni ferma la parte alta e ruotala verso l'esterno.",
+          "Il rientro può essere quasi impercettibile: controlla."
+        ]
+      },
+      {
+        "nome": "Trazione e controtrazione",
+        "quando": "Quando serve più forza. Con sedazione.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino, freni del letto bloccati."
+          ],
+          [
+            "Aiuto",
+            "Tiene il lenzuolo."
+          ],
+          [
+            "Tu",
+            "Trazione sul braccio."
+          ]
+        ],
+        "passi": [
+          "Passa un lenzuolo sotto l'ascella e attorno al torace: lo tiene l'aiuto, dal lato opposto.",
+          "Porta il braccio in fuori di circa 45 gradi, gomito piegato.",
+          "Tira lungo l'asse del braccio, in modo continuo, mentre l'aiuto resiste.",
+          "Aggiungi piccole rotazioni, dentro e fuori.",
+          "Non avere fretta: serve qualche minuto."
+        ]
+      },
+      {
+        "nome": "Stimson",
+        "quando": "Se non hai un aiuto. Con sedazione serve comunque una persona che sorvegli.",
+        "passi": [
+          "Metti il paziente prono, con il braccio che pende dal letto.",
+          "Applica un peso al polso, senza farglielo stringere in mano.",
+          "Aspetta 15-20 minuti.",
+          "Se non rientra, aggiungi la manipolazione della scapola."
+        ],
+        "attenzione": "Non usarla in gravidanza, o se il paziente non può stare prono."
+      }
+    ],
+    "titoloCriteri": "È rientrata?",
+    "criteri": [
+      { "nome": "Segni", "testo": "Scatto o scivolamento, dolore che cala subito, spalla di nuovo rotonda." },
+      { "nome": "Prova", "testo": "Con cautela tocca la spalla opposta con la mano." },
+      { "nome": "Radiografia", "testo": "Sempre, in due proiezioni: testa centrata e nessuna frattura nuova." },
+      { "nome": "Nervo ascellare", "testo": "Ripeti la sensibilità sul deltoide e scrivila." },
+      { "nome": "Tutore", "testo": "Braccio al collo, poi controllo ortopedico." }
+    ],
+    "interpretazione": [],
+    "limiti": [
+      "Evita Ippocrate con il piede nell'ascella e Kocher con forza: rischio di frattura e lesione dei nervi."
+    ],
+    "daVerificare": [
+      "FARES: angoli e oscillazioni sono conoscenza generale. Controllare sulla pubblicazione originale.",
+      "Peso e tempi della tecnica di Stimson.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Overview of Shoulder Dislocation Reduction Techniques. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/overview-of-shoulder-dislocation-reduction-techniques", "consultata": true },
+      { "testo": "Shoulder Dislocations. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations", "consultata": true },
+      { "testo": "Scapular manipulation e riduzione della spalla, PubMed 30222834 (estratto).", "url": "https://pubmed.ncbi.nlm.nih.gov/30222834/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-omero",
+    "titolo": "Riallineare una frattura di omero",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Braccio",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "omero",
+      "diafisi",
+      "coaptazione",
+      "U"
+    ],
+    "definizione": "Non cerca una riduzione perfetta: riporta il braccio dritto e lo sostiene. La gravità aiuta.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Nervo radiale: estende polso e pollice. Provalo prima e dopo."
+        ],
+        "schede": [
+          "prima-di-ridurre"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "È esposta.",
+          "Manca il polso radiale.",
+          "Il nervo radiale funzionava e dopo la manovra non funziona più."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Riallineamento e doccia a U",
+        "quando": "Fratture della diafisi, prima del tutore funzionale.",
+        "posizione": [
+          [
+            "Paziente",
+            "Seduto, inclinato verso il lato rotto."
+          ],
+          [
+            "Aiuto",
+            "Sostiene il polso, gomito a 90 gradi."
+          ],
+          [
+            "Tu",
+            "Trazione dal gomito e modellamento."
+          ]
+        ],
+        "passi": [
+          "Lascia pendere il braccio: il peso allinea i monconi.",
+          "Tira piano verso il basso dal gomito.",
+          "Correggi l'angolo più comune, in varo: spingi dal lato esterno sull'apice, verso il torace.",
+          "Posiziona la doccia dall'ascella, sotto il gomito, fino sopra la spalla.",
+          "Modellala concava verso l'esterno, contro il varo, mentre indurisce.",
+          "Fissa il braccio al torace con un tutore."
+        ],
+        "attenzione": "Imbottisci bene l'ascella e il gomito."
+      }
+    ],
+    "titoloCriteri": "Allineamento accettabile (adulto, diafisi)",
+    "criteri": [
+      { "nome": "In avanti o indietro", "testo": "Fino a 20 gradi." },
+      { "nome": "Varo o valgo", "testo": "Fino a 30 gradi." },
+      { "nome": "Rotazione", "testo": "Fino a 15 gradi." },
+      { "nome": "Accorciamento", "testo": "Fino a 3 cm." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Humeral shaft, nonoperative treatment. AO Surgery Reference (estratto).", "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/simple-fracture-transverse-less-than30/nonoperative-treatment", "consultata": true },
+      { "testo": "Humeral shaft fractures. EFORT Open Rev 2021;6:24-34, PMC7845564 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7845564", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-gomito",
+    "titolo": "Ridurre una lussazione di gomito",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Gomito",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "lussazione gomito",
+      "olecrano"
+    ],
+    "definizione": "Quasi sempre l'olecrano va indietro. Riduci presto: il gomito si gonfia in fretta.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Radiografia in due proiezioni: cerca fratture di capitello, coronoide ed epicondili.",
+          "Arteria brachiale, nervo mediano e ulnare."
+        ],
+        "schede": [
+          "prima-di-ridurre"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Ci sono fratture associate o un deficit di arterie o nervi. Se la mano è ischemica, però, riduci subito.",
+          "È esposta: va in sala.",
+          "Non rientra: può esserci un frammento incarcerato."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Trazione con il paziente supino",
+        "quando": "La tecnica di base, con un aiuto.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino."
+          ],
+          [
+            "Aiuto",
+            "Tiene fermo il braccio."
+          ],
+          [
+            "Tu",
+            "Trazione dal polso, pollici sull'olecrano."
+          ]
+        ],
+        "passi": [
+          "Tieni il gomito piegato a circa 90 gradi, avambraccio con il palmo in alto.",
+          "L'aiuto blocca il braccio con due mani e tira in senso opposto.",
+          "Correggi prima lo spostamento di lato: riporta l'olecrano al centro.",
+          "Tira l'avambraccio dal polso, lento e continuo.",
+          "Spingi in avanti l'olecrano con i pollici e piega piano il gomito.",
+          "Uno scatto netto indica il rientro."
+        ],
+        "attenzione": "Non estendere il gomito con forza."
+      },
+      {
+        "nome": "Trazione con il paziente prono",
+        "quando": "Se sei quasi da solo.",
+        "posizione": [
+          [
+            "Paziente",
+            "Prono, avambraccio che pende."
+          ]
+        ],
+        "passi": [
+          "Il braccio pende dal letto, gomito a 90 gradi sul bordo.",
+          "Tira verso il basso dal polso.",
+          "Con l'altra mano spingi l'olecrano in basso e in avanti."
+        ]
+      }
+    ],
+    "titoloCriteri": "È rientrato?",
+    "criteri": [
+      { "nome": "Movimento", "testo": "Piega ed estendi tutto il gomito, ruota l'avambraccio: deve scorrere libero." },
+      { "nome": "Stabilità", "testo": "Annota a quale estensione tende a uscire di nuovo." },
+      { "nome": "Polsi e nervi", "testo": "Ripeti subito. Mediano assente dopo la manovra: può essere incarcerato." },
+      { "nome": "Radiografia", "testo": "Due proiezioni: articolazione congruente, nessun frammento." },
+      { "nome": "Doccia", "testo": "Dietro, gomito a circa 90 gradi, con tutore." },
+      { "nome": "Osservazione", "testo": "Controlla arteria e compartimenti prima di dimettere." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Tecnica con il paziente prono: conoscenza generale.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "How To Reduce a Posterior Elbow Dislocation. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-elbow-dislocation", "consultata": true },
+      { "testo": "Elbow Dislocations. Merck Manual (estratto).", "url": "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/dislocations/elbow-dislocations", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-pronazione",
+    "titolo": "Ridurre la pronazione dolorosa",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Gomito",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "gomito della bambinaia",
+      "bambino",
+      "sublussazione capitello radiale"
+    ],
+    "definizione": "Il bambino è stato tirato per la mano e non usa il braccio. La diagnosi è clinica.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Età tipica: 2-3 anni, quasi mai oltre i 7.",
+          "Tiene il braccio fermo, leggermente piegato, palmo in basso. Nessun gonfiore.",
+          "Palpa clavicola, gomito e polso.",
+          "Se la storia è tipica la radiografia non serve."
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Gomito gonfio, livido o dolore sull'osso: prima la radiografia.",
+          "La storia non torna, o ci sono altri segni: pensa al maltrattamento e chiama il pediatra."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Iperpronazione",
+        "quando": "Da provare per prima: in una revisione Cochrane falliva il primo tentativo circa 9 volte su 100, contro 26 della supinazione.",
+        "posizione": [
+          [
+            "Bambino",
+            "In braccio al genitore, gomito a 90 gradi."
+          ]
+        ],
+        "passi": [
+          "Appoggia un dito sul capitello radiale, all'esterno del gomito.",
+          "Prendi il polso con l'altra mano.",
+          "Ruota l'avambraccio con il palmo verso il basso, fino in fondo, con un gesto unico.",
+          "Senti un piccolo scatto sotto il dito."
+        ]
+      },
+      {
+        "nome": "Supinazione e flessione",
+        "quando": "Se la prima non riesce.",
+        "passi": [
+          "Stesso appoggio sul capitello radiale.",
+          "Ruota l'avambraccio con il palmo verso l'alto.",
+          "Piega completamente il gomito."
+        ]
+      }
+    ],
+    "titoloCriteri": "È rientrata?",
+    "criteri": [
+      { "nome": "Uso del braccio", "testo": "Offrigli un gioco e ricontrolla ogni 5-10 minuti." },
+      { "nome": "Se lo usa", "testo": "Nessuna radiografia e nessun gesso. Spiega di non tirarlo per le mani." },
+      { "nome": "Se non lo usa", "testo": "Riprova una volta. Se ancora non lo muove: radiografia e ortopedico." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Le prove Cochrane sono di bassa qualità.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Manipulative interventions for reducing pulled elbow in young children. Cochrane, PMC6483272 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6483272", "consultata": true },
+      { "testo": "Nursemaid Elbow. StatPearls, NBK430777 (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK430777/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-avambraccio-bambino",
+    "titolo": "Ridurre l'avambraccio nel bambino",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Avambraccio",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "bambino",
+      "legno verde",
+      "greenstick",
+      "radio e ulna"
+    ],
+    "definizione": "Le ossa del bambino si correggono crescendo, ma la rotazione no. Decidi con l'ortopedico se va ridotta.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Radiografia di tutto l'avambraccio, con gomito e polso.",
+          "L'asse del radio passa per il centro del condilo? Se no, è una Monteggia."
+        ],
+        "schede": [
+          "prima-di-ridurre",
+          "avambraccio-bambino"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Monteggia o Galeazzi.",
+          "Esposta, o con deficit di nervi o arterie.",
+          "Bambino oltre i 10 anni con frattura completa delle due ossa."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Legno verde",
+        "quando": "Un lato dell'osso è rotto, l'altro è piegato. La deformità è soprattutto di rotazione.",
+        "passi": [
+          "Guarda dove punta l'apice dell'angolo.",
+          "Apice verso il palmo: ruota l'avambraccio in pronazione.",
+          "Apice verso il dorso: ruota in supinazione.",
+          "In pratica: porta il pollice verso l'apice.",
+          "Aggiungi una pressione dolce sull'apice.",
+          "Tieni la posizione mentre un aiuto fa il gesso."
+        ]
+      },
+      {
+        "nome": "Frattura completa",
+        "quando": "Monconi spostati. Di solito in sala o con sedazione.",
+        "posizione": [
+          [
+            "Bambino",
+            "Supino, gomito a 90 gradi."
+          ],
+          [
+            "Aiuto",
+            "Controtrazione sul braccio."
+          ]
+        ],
+        "passi": [
+          "L'aiuto blocca il braccio, gomito a 90 gradi.",
+          "Tira in linea per qualche minuto.",
+          "Accentua l'angolo per sganciare i monconi.",
+          "Riporta il moncone distale in linea con quello prossimale.",
+          "Correggi la rotazione e controlla con l'amplificatore."
+        ]
+      },
+      {
+        "nome": "Gesso",
+        "passi": [
+          "Sopra il gomito, gomito a 90 gradi.",
+          "Modellalo su tre punti: due da un lato, uno sull'apice opposto.",
+          "Sezione ovale, non rotonda: schiaccia tra dorso e palmo.",
+          "Bordo ulnare dritto.",
+          "Se è gonfio, apri il gesso per tutta la lunghezza."
+        ]
+      }
+    ],
+    "titoloCriteri": "Che cosa si può accettare",
+    "criteri": [
+      { "nome": "Meno di 9-10 anni", "testo": "Fino a 15 gradi di angolo e 45 di rotazione." },
+      { "nome": "Da 9-10 anni", "testo": "Fino a 10 gradi di angolo (15 se vicino al polso) e 30 di rotazione." },
+      { "nome": "Spostamento a baionetta", "testo": "Accettabile se l'angolo è sotto 20 gradi e restano almeno 2 anni di crescita." },
+      { "nome": "Controllo", "testo": "Radiografia a 7-10 giorni: è il momento in cui si scompone di nuovo." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "I limiti di angolazione cambiano da una fonte all'altra: usare quelli dell'ortopedia pediatrica di riferimento.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Forearm and distal radius fractures in children, PubMed 9689186 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/9689186/", "consultata": true },
+      { "testo": "Guide to paediatric forearm fractures. RACGP (estratto).", "url": "https://www1.racgp.org.au/getattachment/0a53f530-9d3d-406b-af81-c8fcdc815e59/Guide-to-paediatric-forearm-fractures.aspx", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-polso",
+    "titolo": "Ridurre una frattura di polso",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Polso e mano",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "Colles",
+      "Smith",
+      "radio distale",
+      "ematoma block",
+      "tre punti"
+    ],
+    "definizione": "Trazione, sgancio, spinta. Poi un gesso ben modellato, con il polso neutro.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Radiografia in due proiezioni: spostata verso il dorso (Colles) o verso il palmo (Smith)?",
+          "Nervo mediano: sensibilità di pollice, indice e medio.",
+          "È raccomandata un'anestesia regionale, fatta da chi è addestrato."
+        ],
+        "schede": [
+          "prima-di-ridurre",
+          "frattura-polso"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "È esposta.",
+          "Il nervo mediano peggiora.",
+          "C'è un frammento articolare del bordo (Barton), o è spostata verso il palmo: è instabile.",
+          "Non resta in posizione dopo un buon tentativo."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "1. Trazione",
+        "quando": "Le trappole recuperano meglio l'accorciamento, la trazione manuale l'inclinazione dorsale.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino, braccio in fuori."
+          ],
+          [
+            "Aiuto",
+            "Controtrazione sopra il gomito."
+          ]
+        ],
+        "passi": [
+          "Appendi le dita alle trappole, gomito a 90 gradi, peso sul braccio. Oppure tira a mano, con un aiuto che tiene il gomito.",
+          "Mantieni la trazione 5-10 minuti."
+        ]
+      },
+      {
+        "nome": "2a. Colles: spostata verso il dorso",
+        "passi": [
+          "Metti i pollici sul dorso del frammento, le dita sul lato palmare dell'avambraccio.",
+          "Accentua la deformità: porta il polso indietro per sganciare i monconi.",
+          "Continua a tirare e spingi il frammento in avanti e in basso, verso il palmo.",
+          "Aggiungi una leggera inclinazione verso l'ulna.",
+          "Palpa il bordo dorsale: il gradino deve sparire."
+        ]
+      },
+      {
+        "nome": "2b. Smith: spostata verso il palmo",
+        "passi": [
+          "Trazione in linea.",
+          "Spingi il frammento verso il dorso con i pollici sul lato palmare.",
+          "Ruota l'avambraccio in supinazione."
+        ],
+        "attenzione": "È instabile: riduci per proteggere cute e nervo, poi decide l'ortopedico."
+      },
+      {
+        "nome": "3. Gesso o doccia",
+        "passi": [
+          "Polso neutro: evita la flessione forzata, che comprime il mediano.",
+          "Modella su tre punti. Colles: dorso del frammento distale, lato palmare a metà avambraccio, dorso vicino al gomito.",
+          "Tieni la pressione finché indurisce, con il palmo della mano e non con le dita.",
+          "Lascia libere le nocche e tutto il pollice.",
+          "Se è gonfio usa una doccia, o apri il gesso."
+        ]
+      }
+    ],
+    "titoloCriteri": "Radiografia dopo la manovra",
+    "criteri": [
+      { "nome": "Inclinazione palmare", "testo": "Normale circa 11-12 gradi. L'obiettivo minimo è non lasciarla verso il dorso." },
+      { "nome": "Inclinazione radiale", "testo": "Sotto 15 gradi è un cattivo allineamento." },
+      { "nome": "Gradino articolare", "testo": "Oltre 2 mm: parla con l'ortopedico." },
+      { "nome": "Può scomporsi di nuovo se", "testo": "Comminuzione dorsale, più di 20 gradi verso il dorso, accorciamento oltre 5 mm, frattura articolare, stiloide ulnare rotta." },
+      { "nome": "Controllo", "testo": "Radiografia dopo circa una settimana." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Durata della trazione e peso.",
+      "Smith: posizione dell'avambraccio nel gesso.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Riduzione delle fratture del radio distale: trazione manuale o a dita. EFORT Open Rev 2018;3:114, PMC5941650 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5941650", "consultata": true },
+      { "testo": "Distal Radius Fracture Reduction. University of Virginia (estratto).", "url": "https://med.virginia.edu/orthopaedic-surgery/wp-content/uploads/sites/242/2015/11/Distal-Radius-Fracture-Reduction.pdf", "consultata": true },
+      { "testo": "BOAST: The Management of Distal Radial Fractures. British Orthopaedic Association, dicembre 2017.", "url": "https://www.boa.ac.uk/resource/boast-16-pdf.html", "consultata": true },
+      { "testo": "Criteri di instabilità di Lafontaine, PMC6692154 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6692154", "consultata": true },
+      { "testo": "Parametri radiografici del radio distale. J Orthop Surg Res 2023, s13018-023-03733-5 (estratto).", "url": "https://josr-online.biomedcentral.com/articles/10.1186/s13018-023-03733-5", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-metacarpo",
+    "titolo": "Ridurre una frattura di metacarpo",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Polso e mano",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "Jahss",
+      "pugile",
+      "boxer",
+      "metacarpale"
+    ],
+    "definizione": "La rotazione conta più dell'angolo: un dito che si accavalla va sempre corretto.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Fai chiudere il pugno: le dita devono puntare tutte verso il polso.",
+          "Ferita sulla nocca dopo un pugno: consideralo un morso umano, serve l'antibiotico."
+        ],
+        "schede": [
+          "prima-di-ridurre",
+          "metacarpi"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Dito ruotato che non si corregge.",
+          "Frattura esposta o morso.",
+          "Più metacarpi rotti, o frattura articolare."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Manovra di Jahss (collo del 4° o 5°)",
+        "quando": "Angolo importante o rotazione.",
+        "passi": [
+          "Blocco del nervo o dell'ematoma.",
+          "Piega a 90 gradi la nocca e l'articolazione successiva del dito.",
+          "Spingi verso il dorso lungo la falange: solleva la testa del metacarpo.",
+          "Con l'altra mano premi in basso sul dorso della diafisi.",
+          "Correggi la rotazione usando il dito come leva.",
+          "Controlla di nuovo l'allineamento delle dita a pugno chiuso."
+        ],
+        "attenzione": "Non ingessare il dito nella posizione della manovra: rischia cute e articolazioni."
+      },
+      {
+        "nome": "Doccia ulnare",
+        "quando": "Per 4° e 5° metacarpo.",
+        "passi": [
+          "Polso leggermente esteso.",
+          "Nocche piegate a 70-90 gradi.",
+          "Dita dritte.",
+          "Premi sul dorso della frattura e sotto la testa mentre indurisce."
+        ]
+      }
+    ],
+    "titoloCriteri": "Va ridotta?",
+    "criteri": [
+      { "nome": "Rotazione", "testo": "Sempre da correggere." },
+      { "nome": "5° metacarpo, collo", "testo": "Sotto 45 gradi la riduzione di solito non serve." },
+      { "nome": "Controllo", "testo": "Radiografia frontale, laterale e obliqua dopo la manovra." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Angoli accettabili per 2°, 3° e 4° metacarpo: non trovati in una fonte letta.",
+      "Dopo la manovra di Jahss l'angolo spesso si perde in parte: controllare.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Metacarpal Neck Fractures. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/metacarpal-neck-fractures", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-dita",
+    "titolo": "Ridurre una lussazione delle dita",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Polso e mano",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "interfalangea",
+      "IFP",
+      "IFD",
+      "dito lussato",
+      "placca volare"
+    ],
+    "definizione": "La più comune è l'articolazione di mezzo spostata verso il dorso. Prima la radiografia.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Tre proiezioni del dito, non della mano.",
+          "Blocco digitale."
+        ],
+        "schede": [
+          "prima-di-ridurre",
+          "dita-mano"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "È esposta.",
+          "Un tentativo ben fatto non riesce: può essersi interposto un tessuto.",
+          "Nocca (metacarpo-falangea) con una fossetta nella cute del palmo: non tirare, di solito va in sala.",
+          "Frattura articolare o dito instabile dopo la manovra."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Interfalangea spostata verso il dorso",
+        "quando": "La più comune.",
+        "passi": [
+          "Tieni ferma la falange prossimale.",
+          "Estendi leggermente il dito, senza strappare.",
+          "Spingi con il pollice la base della falange media in avanti e verso il palmo.",
+          "Piega il dito mentre rientra."
+        ],
+        "attenzione": "Non tirare soltanto in linea: la placca volare può infilarsi nell'articolazione."
+      },
+      {
+        "nome": "Interfalangea spostata verso il palmo",
+        "quando": "Rara. Spesso è rotto il tendine estensore.",
+        "passi": [
+          "Piega nocca e interfalangea: rilassa i tendini.",
+          "Trazione leggera.",
+          "Spingi la base della falange media verso il dorso."
+        ],
+        "attenzione": "Dopo la manovra: stecca in estensione e visita dal chirurgo della mano."
+      },
+      {
+        "nome": "Interfalangea distale",
+        "passi": [
+          "Trazione leggera.",
+          "Spingi la base della falange distale al suo posto.",
+          "Controlla che estenda la punta del dito."
+        ]
+      }
+    ],
+    "titoloCriteri": "Dopo la riduzione",
+    "criteri": [
+      { "nome": "Movimento attivo", "testo": "Fai piegare e stendere il dito con l'anestetico ancora attivo: deve restare in sede." },
+      { "nome": "Estensore centrale", "testo": "Estende contro resistenza la falange media?" },
+      { "nome": "Collaterali", "testo": "Prova di lato, in lieve flessione." },
+      { "nome": "Stecca", "testo": "Spostata verso il dorso: lieve flessione per poco tempo, poi movimento presto con le dita unite." },
+      { "nome": "Radiografia", "testo": "Sempre: congruente, nessun frammento grande." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Durata della stecca.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Common Finger Fractures and Dislocations. Am Fam Physician 2012;85(8):805 (estratto).", "url": "https://www.aafp.org/pubs/afp/issues/2012/0415/p805.html", "consultata": true },
+      { "testo": "Lussazioni delle dita non riducibili, PMC10948195 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948195", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-anca",
+    "titolo": "Ridurre una lussazione di anca",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Anca",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "Allis",
+      "Captain Morgan",
+      "Whistler",
+      "protesi lussata"
+    ],
+    "definizione": "Anca naturale: riduci prima possibile, meglio entro 6 ore. Il rischio è la necrosi della testa.",
+    "flusso": [
+      {
+        "titolo": "La prima domanda",
+        "urgente": true,
+        "rami": [
+          { "se": "Anca naturale", "allora": "Trauma violento: prima valuta tutto il paziente, poi riduci con urgenza." },
+          { "se": "Protesi", "allora": "Chiama l'ortopedico, se possibile chi l'ha operato, prima di ridurre. La fretta è minore, salvo deficit." }
+        ],
+        "schede": [
+          "lussazione-anca",
+          "shock-emorragico"
+        ]
+      },
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Radiografia del bacino, e del femore fino al ginocchio.",
+          "Nervo sciatico: solleva e abbassa il piede?",
+          "Sedazione profonda: senza, non rientra."
+        ],
+        "schede": [
+          "prima-di-ridurre"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Frattura del collo del femore o della diafisi: la manovra può scomporla.",
+          "Frattura della testa o dell'acetabolo: decidi con l'ortopedico.",
+          "Due tentativi falliti: sala operatoria."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Allis",
+        "quando": "Lussazione posteriore: gamba corta, ruotata in dentro.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino, letto basso e frenato."
+          ],
+          [
+            "Aiuto",
+            "Blocca il bacino."
+          ],
+          [
+            "Tu",
+            "In piedi sopra il paziente, o accanto."
+          ]
+        ],
+        "passi": [
+          "L'aiuto spinge il bacino contro il letto, sulle due spine iliache.",
+          "Piega anca e ginocchio a 90 gradi.",
+          "Prendi la tibia vicino al ginocchio e tira verso il soffitto.",
+          "Aumenta la trazione piano, senza strappi.",
+          "Ruota il femore dentro e fuori, poco alla volta.",
+          "Se non rientra, un secondo aiuto tira la coscia verso l'esterno con un lenzuolo."
+        ],
+        "attenzione": "Se sali sul letto, un collega ti sostiene."
+      },
+      {
+        "nome": "Captain Morgan",
+        "quando": "Stessa lussazione, con meno sforzo per te.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino, bacino bloccato dall'aiuto."
+          ],
+          [
+            "Tu",
+            "Di fianco, un piede sul letto."
+          ]
+        ],
+        "passi": [
+          "Appoggia il piede sul letto, sotto il gluteo del lato lussato.",
+          "Metti il ginocchio del paziente sopra il tuo, che resta appena sotto il cavo popliteo.",
+          "Tieni bassa la caviglia del paziente con una mano.",
+          "Solleva il tuo tallone: la spinta viene dalla tua gamba, non dalla schiena.",
+          "Aggiungi piccole rotazioni."
+        ],
+        "attenzione": "Non fare leva con la caviglia: puoi danneggiare il ginocchio."
+      },
+      {
+        "nome": "Lussazione anteriore",
+        "quando": "Gamba in fuori e ruotata all'esterno. Rara: con l'ortopedico.",
+        "passi": [
+          "Trazione in linea con il femore.",
+          "Ruota verso l'esterno, poi porta la gamba in dentro.",
+          "Un aiuto spinge la testa verso l'acetabolo."
+        ]
+      }
+    ],
+    "titoloCriteri": "È rientrata?",
+    "criteri": [
+      { "nome": "Segni", "testo": "Scatto profondo, gambe di nuovo uguali, rotazione libera." },
+      { "nome": "Nervo sciatico", "testo": "Ripeti e scrivi. Deficit nuovo: ortopedico subito." },
+      { "nome": "Radiografia", "testo": "Bacino: spazio articolare uguale nei due lati." },
+      { "nome": "TC", "testo": "In tutte le anche naturali: frammenti dentro l'articolazione, acetabolo, testa." },
+      { "nome": "Posizione", "testo": "Gambe un po' allargate, con un cuscino in mezzo." },
+      { "nome": "Ricovero", "testo": "Quasi sempre." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Lussazione anteriore: ordine dei movimenti da controllare.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "How To Reduce a Posterior Hip Dislocation. MSD Manual.", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-hip-dislocation", "consultata": true },
+      { "testo": "Hip Dislocations. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/hip-dislocations", "consultata": true },
+      { "testo": "Lussazione traumatica dell'anca, PMC6162140 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162140", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-femore",
+    "titolo": "Riallineare una frattura di femore",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Coscia",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "diafisi femorale",
+      "trazione"
+    ],
+    "definizione": "La trazione riduce dolore e sanguinamento. È un gesto provvisorio in attesa della sala.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Prima la valutazione del trauma: una coscia può contenere molto sangue.",
+          "Polsi del piede e nervo sciatico.",
+          "Togli scarpa e vestiti e guarda tutta la cute."
+        ],
+        "schede": [
+          "shock-emorragico",
+          "prima-di-ridurre"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Polso assente dopo il riallineamento.",
+          "Frattura di bacino, ginocchio, gamba o caviglia dallo stesso lato: niente trazione con stecca sulla caviglia."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Riallineamento e trazione",
+        "quando": "Diafisi del femore.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino."
+          ],
+          [
+            "Aiuto",
+            "Tiene fermo il bacino."
+          ],
+          [
+            "Tu",
+            "Trazione dalla caviglia."
+          ]
+        ],
+        "passi": [
+          "Afferra caviglia e tallone, tira in linea con la gamba, piano.",
+          "Raddrizza e correggi la rotazione: la rotula guarda in alto.",
+          "Non lasciare la trazione finché la stecca o la trazione cutanea non è fissata.",
+          "Imbottisci tallone e malleoli.",
+          "Ricontrolla polsi e sensibilità."
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Peso della trazione e controindicazioni della stecca: seguire il protocollo.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Lower limb injuries. ACI, NSW Health (estratto).", "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/orthopaedic-and-musculoskeletal/lower-limb-injuries", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-rotula",
+    "titolo": "Ridurre una lussazione di rotula",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Ginocchio",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "rotula lussata"
+    ],
+    "definizione": "La rotula è fuori, sul lato esterno, e il ginocchio è piegato. Spesso rientra da sola.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "È la rotula o tutto il ginocchio? Se è instabile in tutte le direzioni pensa alla lussazione di ginocchio.",
+          "Polsi del piede.",
+          "Spesso basta un analgesico."
+        ],
+        "schede": [
+          "lussazione-ginocchio"
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Estensione e spinta",
+        "posizione": [
+          [
+            "Paziente",
+            "Seduto o supino, anca un po' piegata."
+          ],
+          [
+            "Tu",
+            "Una mano sul tallone, l'altra sulla rotula."
+          ]
+        ],
+        "passi": [
+          "Piega un po' l'anca: rilassa il quadricipite.",
+          "Estendi il ginocchio piano, sostenendo il tallone.",
+          "Mentre si estende, spingi il bordo esterno della rotula verso l'interno.",
+          "Rientra di solito quando il ginocchio è quasi dritto."
+        ]
+      }
+    ],
+    "titoloCriteri": "Dopo la riduzione",
+    "criteri": [
+      { "nome": "Estensione attiva", "testo": "Solleva la gamba tesa? Se no, pensa a una lesione del tendine." },
+      { "nome": "Radiografia", "testo": "Frontale, laterale e assiale: cerca frammenti." },
+      { "nome": "Ginocchio molto gonfio", "testo": "Emartro: possibile frammento osteocondrale. Controllo ortopedico, spesso risonanza." },
+      { "nome": "Tutore", "testo": "Ginocchio esteso, carico secondo il dolore." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Durata del tutore.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "How to Identify and Treat Patellar Dislocation Versus Knee Dislocation. ACEP Now (estratto).", "url": "https://www.acepnow.com/article/how-to-identify-and-treat-patellar-dislocation-versus-knee-dislocation/4/", "consultata": true },
+      { "testo": "Knee (Tibiofemoral) Dislocations. Merck Manual (estratto).", "url": "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-ginocchio",
+    "titolo": "Ridurre una lussazione di ginocchio",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Ginocchio",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "poplitea",
+      "lussazione tibiofemorale"
+    ],
+    "definizione": "Emergenza per la gamba: può essere lesa l'arteria poplitea. Riduci subito.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Polsi e piede: scrivi l'ora.",
+          "Nervo peroneo: solleva il piede?",
+          "Se la gamba è ischemica non aspettare la radiografia.",
+          "Chiama insieme ortopedico e chirurgo vascolare."
+        ],
+        "schede": [
+          "lussazione-ginocchio",
+          "lesione-vascolare",
+          "prima-di-ridurre"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Fossetta nella cute sul lato interno: è bloccata, non provare. Va in sala.",
+          "È esposta."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Trazione in linea",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino."
+          ],
+          [
+            "Aiuto",
+            "Blocca la coscia."
+          ],
+          [
+            "Tu",
+            "Trazione dalla caviglia, l'altra mano sulla tibia."
+          ]
+        ],
+        "passi": [
+          "L'aiuto tiene ferma la coscia.",
+          "Tira la gamba in linea, dalla caviglia.",
+          "Tibia in avanti: solleva il femore. Tibia indietro: solleva la tibia.",
+          "Di solito rientra facilmente.",
+          "Stecca con ginocchio piegato di circa 15 gradi."
+        ],
+        "attenzione": "Non iperestendere il ginocchio e non premere nel cavo popliteo."
+      }
+    ],
+    "titoloCriteri": "Dopo la riduzione",
+    "criteri": [
+      { "nome": "Polsi", "testo": "Ricontrolla subito, poi a intervalli regolari. Un polso presente non esclude la lesione." },
+      { "nome": "Indice caviglia-braccio", "testo": "0,9 o meno, oppure segni di ischemia: chirurgo vascolare e angio-TC." },
+      { "nome": "Compartimenti", "testo": "Sorveglia: rischio alto, soprattutto dopo ischemia." },
+      { "nome": "Radiografia", "testo": "Due proiezioni, cerca fratture." },
+      { "nome": "Ricovero", "testo": "Sempre." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Knee (Tibiofemoral) Dislocations. Merck Manual (estratto).", "url": "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations", "consultata": true },
+      { "testo": "How to Identify and Treat Patellar Dislocation Versus Knee Dislocation. ACEP Now (estratto).", "url": "https://www.acepnow.com/article/how-to-identify-and-treat-patellar-dislocation-versus-knee-dislocation/4/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-gamba",
+    "titolo": "Riallineare una frattura di gamba",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Gamba",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "tibia",
+      "perone",
+      "diafisi",
+      "femoropodalico"
+    ],
+    "definizione": "Usa la gravità: gamba che pende, trazione, controllo della rotazione. Poi stecca lunga.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Polsi, sensibilità e compartimenti.",
+          "Cute sull'osso: ogni ferita è una frattura esposta fino a prova contraria."
+        ],
+        "schede": [
+          "prima-di-ridurre",
+          "diafisi-tibia"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Dolore che non passa e aumenta muovendo le dita.",
+          "Polso assente dopo il riallineamento."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Trazione con la gamba che pende",
+        "posizione": [
+          [
+            "Paziente",
+            "Seduto o supino, ginocchio sul bordo."
+          ],
+          [
+            "Aiuto",
+            "Tiene il piede in trazione."
+          ],
+          [
+            "Tu",
+            "Correggi e modelli."
+          ]
+        ],
+        "passi": [
+          "Ginocchio piegato sul bordo del letto, la gamba pende.",
+          "Tira dal tallone e dal dorso del piede.",
+          "Correggi l'angolo con il palmo sull'apice.",
+          "Rotazione: secondo dito, centro della caviglia e tuberosità della tibia sulla stessa linea.",
+          "Confronta sempre con l'altra gamba.",
+          "Gesso o doccia prima sotto il ginocchio, poi estendi fino alla coscia."
+        ]
+      },
+      {
+        "nome": "Doccia o gesso lungo",
+        "passi": [
+          "Dalla radice della coscia alle dita.",
+          "Caviglia a 90 gradi, ginocchio piegato di 5-10 gradi.",
+          "Imbottisci testa del perone, malleoli e tallone.",
+          "Nei primi giorni usa una doccia, o apri il gesso per tutta la lunghezza."
+        ],
+        "attenzione": "Il nervo peroneo passa dietro la testa del perone: lì il gesso non deve premere."
+      }
+    ],
+    "titoloCriteri": "Allineamento accettabile (adulto)",
+    "criteri": [
+      { "nome": "Varo o valgo", "testo": "Meno di 5-10 gradi: per il varo molti non superano 5." },
+      { "nome": "In avanti o indietro", "testo": "Meno di 10-15 gradi." },
+      { "nome": "Rotazione", "testo": "Meno di 5-7 gradi." },
+      { "nome": "Accorciamento", "testo": "Non oltre 10-15 mm." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Allineamento accettabile: i valori variano tra gli autori.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Tibial shaft, nonoperative casting. AO Surgery Reference (estratto).", "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/simple-fracture-spiral/nonoperative-casting", "consultata": true },
+      { "testo": "Tibial shaft, fracture management with limited resources. AO Surgery Reference (estratto).", "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/basic-technique/fracture-management-with-limited-resources", "consultata": true },
+      { "testo": "Cast treatment of tibial fractures. Wheeless' Textbook (estratto).", "url": "https://www.wheelessonline.com/bones/tibia-fibula/cast-treatment-of-tibial-fractures/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "riduzione-caviglia",
+    "titolo": "Ridurre una caviglia",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Caviglia e piede",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "Quigley",
+      "malleolo",
+      "lussazione caviglia"
+    ],
+    "definizione": "Se la cute è tesa o il piede è pallido, si riduce prima di fare la radiografia.",
+    "flusso": [
+      {
+        "titolo": "Prima",
+        "urgente": true,
+        "punti": [
+          "Polso pedidio e tibiale posteriore, sensibilità di dorso e pianta.",
+          "Dove è andato il piede: indietro, di lato, in avanti?",
+          "Ginocchio piegato: rilassa il polpaccio."
+        ],
+        "schede": [
+          "prima-di-ridurre",
+          "frattura-caviglia"
+        ]
+      },
+      {
+        "titolo": "Fermati e chiama l'ortopedico se",
+        "urgente": true,
+        "punti": [
+          "Non rientra dopo un buon tentativo: il perone può essere bloccato dietro la tibia (Bosworth).",
+          "È esposta: riallinea, copri e chiama."
+        ]
+      }
+    ],
+    "manovre": [
+      {
+        "nome": "Trazione manuale",
+        "quando": "Per tutte.",
+        "posizione": [
+          [
+            "Paziente",
+            "Supino, ginocchio piegato, piede fuori dal letto."
+          ],
+          [
+            "Aiuto",
+            "Controtrazione sul polpaccio."
+          ],
+          [
+            "Tu",
+            "Una mano sul tallone, una sul dorso del piede."
+          ]
+        ],
+        "passi": [
+          "L'aiuto tiene il polpaccio, ginocchio piegato.",
+          "Prendi il tallone con una mano e il dorso del piede con l'altra.",
+          "Accentua un po' la deformità, poi tira in linea.",
+          "Se il piede è indietro: porta il tallone in avanti, poi solleva la punta del piede.",
+          "Se è in fuori: spingi il tallone verso l'interno e ruota il piede in dentro.",
+          "Se è in avanti: spingilo indietro mentre l'aiuto sostiene la gamba."
+        ]
+      },
+      {
+        "nome": "Quigley",
+        "quando": "Fratture dei due malleoli con il piede spostato in fuori. Utile se hai un solo aiuto.",
+        "passi": [
+          "Solleva la gamba tenendo l'alluce, o con una maglia tubolare attorno al piede.",
+          "Lascia ruotare la gamba verso l'esterno, ginocchio un po' piegato.",
+          "Il peso porta il piede in dentro e in avanti: la caviglia si riallinea da sola.",
+          "Fai la doccia mentre un aiuto tiene la posizione."
+        ]
+      },
+      {
+        "nome": "Doccia posteriore con staffa",
+        "passi": [
+          "Piede a 90 gradi: non lasciarlo a punta.",
+          "Doccia dietro, poi staffa a U sotto il tallone fino ai due lati della gamba.",
+          "Modella: una mano sopra il malleolo interno, sulla tibia, spinge in fuori; l'altra sul malleolo esterno spinge in dentro.",
+          "Tieni finché indurisce.",
+          "Lascia libere le dita."
+        ]
+      }
+    ],
+    "titoloCriteri": "Radiografia dopo la manovra",
+    "criteri": [
+      { "nome": "Astragalo", "testo": "Centrato sotto la tibia nelle due proiezioni." },
+      { "nome": "Spazio articolare", "testo": "Uguale sopra e ai due lati: è la proiezione del mortaio che lo mostra." },
+      { "nome": "Se non è centrato", "testo": "Ripeti adesso: non mandarlo in reparto o a casa così." },
+      { "nome": "Cute", "testo": "Riguardala dopo la manovra e il giorno dopo." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Tecnica di Quigley: passi da fonti didattiche non elencate qui, da controllare.",
+      "Direzione del modellamento per ogni tipo di frattura.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "How To Reduce an Ankle Dislocation. MSD Manual.", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-an-ankle-dislocation", "consultata": true },
+      { "testo": "Frattura-lussazione di Bosworth, PubMed 31966945 (estratto).", "url": "https://pubmed.ncbi.nlm.nih.gov/31966945/", "consultata": true },
+      { "testo": "BOAST: The Management of Ankle Fractures. British Orthopaedic Association, agosto 2016.", "url": "https://www.boa.ac.uk/resource/boast-12-pdf.html", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "gessi",
+    "titolo": "Quale gesso per quale lesione",
+    "categoria": "Manovra di riduzione",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "riduzione",
+      "manovra",
+      "gesso",
+      "doccia",
+      "stecca",
+      "valva",
+      "tutore",
+      "posizione"
+    ],
+    "definizione": "Tipo di immobilizzazione e posizione per le lesioni più comuni in pronto soccorso.",
+    "flusso": [
+      {
+        "titolo": "Regole per tutti i gessi",
+        "urgente": false,
+        "punti": [
+          "Nel trauma recente usa una doccia, o apri il gesso per tutta la lunghezza e fino alla cute.",
+          "Blocca l'articolazione sopra e quella sotto la frattura, quando è una diafisi.",
+          "Cotone in due strati, di più sulle sporgenze ossee.",
+          "Acqua tiepida: calda può ustionare.",
+          "Modella con il palmo, mai con le dita.",
+          "Tre punti di pressione tengono la riduzione, non la quantità di gesso."
+        ]
+      },
+      {
+        "titolo": "Prima di lasciarlo andare",
+        "urgente": false,
+        "punti": [
+          "Dita calde, rosa, che si muovono. Scrivilo.",
+          "Radiografia dentro il gesso, se hai ridotto.",
+          "Istruzioni scritte."
+        ],
+        "schede": [
+          "dimissione-gesso",
+          "sindrome-compartimentale"
+        ]
+      }
+    ],
+    "manovre": [],
+    "titoloCriteri": "Tabella",
+    "criteri": [
+      { "nome": "Clavicola, omero prossimale", "testo": "Braccio al collo, con fascia al torace se fa male." },
+      { "nome": "Diafisi omerale", "testo": "Doccia a U, poi tutore funzionale." },
+      { "nome": "Gomito", "testo": "Doccia posteriore sopra il gomito, circa 90 gradi. Nel bambino gonfio, meno flessione." },
+      { "nome": "Avambraccio, due ossa", "testo": "Sopra il gomito, 90 gradi." },
+      { "nome": "Radio distale", "testo": "Antibrachiale, polso neutro, nocche e pollice liberi." },
+      { "nome": "Scafoide", "testo": "Antibrachiale o con il pollice incluso: segui l'uso del reparto." },
+      { "nome": "4° e 5° metacarpo", "testo": "Doccia ulnare, nocche piegate a 70-90 gradi, dita dritte." },
+      { "nome": "2° e 3° metacarpo", "testo": "Doccia radiale, stessa posizione." },
+      { "nome": "Dito a martello", "testo": "Stecca in estensione della punta, giorno e notte." },
+      { "nome": "Femore", "testo": "Trazione, non gesso." },
+      { "nome": "Rotula, tendini del ginocchio", "testo": "Tutore o gesso con ginocchio esteso." },
+      { "nome": "Gamba", "testo": "Sopra il ginocchio, piegato di 5-10 gradi, caviglia a 90." },
+      { "nome": "Caviglia", "testo": "Doccia posteriore con staffa, piede a 90 gradi." },
+      { "nome": "Tendine d'Achille", "testo": "Piede a punta (equino): è l'unica eccezione comune ai 90 gradi." },
+      { "nome": "Piede", "testo": "Doccia sotto il ginocchio, piede a 90 gradi." }
+    ],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Tabella: in gran parte conoscenza generale, da confrontare con le abitudini del reparto.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "BOAST: The Management of Distal Radial Fractures. British Orthopaedic Association, dicembre 2017.", "url": "https://www.boa.ac.uk/resource/boast-16-pdf.html", "consultata": true },
+      { "testo": "Tibial shaft, nonoperative casting. AO Surgery Reference (estratto).", "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/tibial-shaft/simple-fracture-spiral/nonoperative-casting", "consultata": true },
+      { "testo": "Humeral shaft, nonoperative treatment. AO Surgery Reference (estratto).", "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/adult-trauma/humeral-shaft/simple-fracture-transverse-less-than30/nonoperative-treatment", "consultata": true },
+      { "testo": "Metacarpal Neck Fractures. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/metacarpal-neck-fractures", "consultata": true },
+      { "testo": "How To Reduce an Ankle Dislocation. MSD Manual.", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-an-ankle-dislocation", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]

@@ -574,3 +574,112 @@ function creaEsami(dati) {
   cambiaEsame();                                     // stato iniziale
   return riquadro;                                   // restituisce il riquadro
 }
+
+
+// ===== 10. ESAME OBIETTIVO DA COPIARE IN CARTELLA =====
+// Le voci che si ripetono in tutte le lesioni di un arto o della colonna.
+// Ogni voce ha un nome e le risposte possibili: la prima è quella normale.
+const ESAME_BASE = {
+  superiore: [
+    ["Lato", ["destro", "sinistro"]],
+    ["Cute", ["integra", "escoriata", "ferita che può comunicare con la frattura", "tesa o a rischio"]],
+    ["Polso radiale", ["presente", "ridotto rispetto all'altro lato", "assente"]],
+    ["Riempimento capillare delle dita", ["sotto 2 secondi", "rallentato"]],
+    ["Nervo radiale: estende polso e pollice, sente il dorso del primo spazio", ["integro", "deficit di forza", "deficit di sensibilità", "deficit completo"]],
+    ["Nervo mediano: oppone il pollice, sente il polpastrello dell'indice", ["integro", "deficit di forza", "deficit di sensibilità", "deficit completo"]],
+    ["Interosseo anteriore: fa il segno OK", ["integro", "deficit"]],
+    ["Nervo ulnare: allarga e incrocia le dita, sente il mignolo", ["integro", "deficit di forza", "deficit di sensibilità", "deficit completo"]],
+    ["Compartimenti", ["morbidi", "tesi", "dolore allo stiramento passivo delle dita"]],
+  ],
+  inferiore: [
+    ["Lato", ["destro", "sinistro"]],
+    ["Cute", ["integra", "escoriata", "ferita che può comunicare con la frattura", "tesa o a rischio", "flittene"]],
+    ["Polso pedidio", ["presente", "ridotto rispetto all'altro lato", "assente"]],
+    ["Polso tibiale posteriore", ["presente", "ridotto rispetto all'altro lato", "assente"]],
+    ["Riempimento capillare delle dita", ["sotto 2 secondi", "rallentato"]],
+    ["Peroneo profondo: solleva l'alluce, sente il primo spazio", ["integro", "deficit di forza", "deficit di sensibilità", "deficit completo"]],
+    ["Peroneo superficiale: porta il piede in fuori, sente il dorso", ["integro", "deficit di forza", "deficit di sensibilità", "deficit completo"]],
+    ["Nervo tibiale: spinge il piede in basso, sente la pianta", ["integro", "deficit di forza", "deficit di sensibilità", "deficit completo"]],
+    ["Compartimenti", ["morbidi", "tesi", "dolore allo stiramento passivo delle dita"]],
+  ],
+  colonna: [
+    ["Dolore alla pressione delle spinose", ["assente", "presente"]],
+    ["Gradino o spazio tra le spinose", ["assente", "presente"]],
+    ["Forza degli arti superiori", ["5/5 e simmetrica", "ridotta a destra", "ridotta a sinistra", "ridotta da entrambi i lati"]],
+    ["Forza degli arti inferiori", ["5/5 e simmetrica", "ridotta a destra", "ridotta a sinistra", "ridotta da entrambi i lati"]],
+    ["Sensibilità", ["conservata", "livello sensitivo", "ridotta in un territorio"]],
+    ["Riflessi", ["normali e simmetrici", "ridotti", "aumentati"]],
+    ["Sensibilità perineale", ["conservata", "ridotta", "assente"]],
+    ["Tono dello sfintere anale", ["conservato", "ridotto", "assente"]],
+    ["Minzione", ["regolare", "ritenzione", "incontinenza"]],
+  ],
+};
+
+// Compone il testo del referto con le sole voci compilate.
+function scriviReferto(titolo, voci, scelte) {
+  const frasi = voci.map(([nome], i) => (scelte[i] ? nome.split(":")[0] + ": " + scelte[i] + "." : "")); // "Polso radiale: presente."
+  const compilate = frasi.filter(Boolean);           // scarta le voci vuote
+  return compilate.length > 0 ? "Esame obiettivo, " + titolo + ". " + compilate.join(" ") : ""; // testo finale
+}
+
+// Crea il riquadro con le voci da compilare e il testo da copiare.
+function creaReferto(dati, titolo) {
+  const riquadro = crea("section", "", "blocco strumento"); // il riquadro
+  const voci = [...ESAME_BASE[dati.base], ...(dati.voci || [])]; // voci comuni più quelle della lesione
+  function disegna() {                               // disegna (o ridisegna) tutto
+    const scelte = voci.map(() => "");               // nessuna risposta all'inizio: niente è dato per normale
+    const mancanti = crea("p", "", "introduzione");  // quante voci mancano
+    mancanti.setAttribute("role", "status");         // letto quando cambia
+    const testo = crea("textarea");                  // il testo del referto, che si può correggere
+    testo.rows = 6;                                  // altezza
+    const etichetta = creaEtichetta("Testo per la cartella: rileggilo e correggilo prima di usarlo", testo); // la sua etichetta
+    etichetta.className = "testo-referto";           // per lo stile
+    const aggiorna = () => {                         // a ogni risposta
+      testo.value = scriviReferto(titolo, voci, scelte); // riscrive il testo
+      const n = scelte.filter((s) => !s).length;     // voci ancora vuote
+      mancanti.textContent = n === 0 ? "Esame completo." : n === 1 ? "Manca 1 voce: non comparirà nel testo." : "Mancano " + n + " voci: non compariranno nel testo."; // lo dice
+    };
+    const domande = voci.map(([nome, opzioni], i) => creaDomanda(nome, (r) => { scelte[i] = r; aggiorna(); }, opzioni)); // una domanda per voce
+    const copia = crea("button", "Copia il testo", "pulsante"); // il pulsante per copiare
+    copia.type = "button";                           // un pulsante semplice
+    copia.addEventListener("click", async () => {    // al clic:
+      try {                                          // prova a copiare
+        await navigator.clipboard.writeText(testo.value); // negli appunti
+        copia.textContent = "Copiato";               // conferma
+      } catch (errore) {                             // se il browser non lo permette
+        testo.select();                              // seleziona il testo
+        copia.textContent = "Premi Ctrl + C";        // e spiega come copiare
+      }
+      setTimeout(() => { copia.textContent = "Copia il testo"; }, 2500); // dopo poco torna come prima
+    });
+    const azzera = crea("button", "Azzera", "pulsante chiaro"); // per un altro paziente
+    azzera.type = "button";                          // un pulsante semplice
+    azzera.addEventListener("click", () => { disegna(); riquadro.querySelector("input").focus(); }); // ricomincia
+    const comandi = crea("div", "", "comandi");      // i pulsanti
+    comandi.append(copia, azzera);                   // insieme
+    const dettagli = crea("details");                // parte che si apre e si chiude
+    dettagli.open = Boolean(dati.aperto);            // di norma chiusa, per non allungare la scheda
+    dettagli.append(crea("summary", "Esame obiettivo da compilare"), ...domande, mancanti, etichetta, comandi); // compone
+    riquadro.replaceChildren(dettagli);              // la mostra
+    aggiorna();                                      // testo iniziale
+  }
+  disegna();                                         // primo disegno
+  dati = { ...dati, aperto: true };                  // dopo "Azzera" resta aperta
+  return riquadro;                                   // restituisce il riquadro
+}
+
+
+// ===== 11. MANOVRE DI RIDUZIONE =====
+
+// Crea il riquadro di una manovra: quando usarla, posizione, passi e attenzioni.
+function creaManovra(m) {
+  const riquadro = crea("section", "", "blocco manovra"); // il riquadro
+  riquadro.append(crea("h2", m.nome));               // il nome
+  if (m.quando) riquadro.append(crea("p", m.quando, "introduzione")); // quando sceglierla
+  if (m.posizione) riquadro.append(creaCriteri(m.posizione.map(([nome, testo]) => ({ nome, testo })))); // chi sta dove
+  const passi = crea("ol", "", "azioni");            // i passi numerati
+  m.passi.forEach((p) => passi.append(crea("li", p))); // uno per riga
+  riquadro.append(passi);                            // li aggiunge
+  if (m.attenzione) riquadro.append(creaEsito(m.attenzione, "stop")); // il riquadro giallo
+  return riquadro;                                   // restituisce il riquadro
+}

@@ -161,7 +161,9 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   if (scheda.albero) pagina.append(creaAlbero(scheda.albero)); // domande guidate
   if (scheda.punteggio) pagina.append(creaPunteggio(scheda.punteggio)); // punteggio
   if (scheda.esami) pagina.append(creaEsami(scheda.esami)); // esami del sangue
+  if (scheda.referto) pagina.append(creaReferto(scheda.referto, scheda.nomeReferto || scheda.titolo.toLowerCase())); // esame obiettivo da copiare
   if (scheda.flusso) pagina.append(creaBlocco(creaFlusso(scheda.flusso, ["emergenze", "percorsi"].includes(scheda.sezione.file)))); // percorso con i passaggi
+  if (scheda.manovre) scheda.manovre.forEach((m) => pagina.append(creaManovra(m))); // manovre di riduzione
   if (scheda.immagini) scheda.immagini.forEach((dati) => pagina.append(creaBlocco(creaFigura(dati)))); // figure
 
   if (scheda.criteri.length > 0) {                   // criteri, esecuzione o misure

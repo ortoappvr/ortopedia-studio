@@ -15,7 +15,8 @@
 // Il colore e l'immagine di ogni sezione sono in css/stile.css, alla voce "tinte".
 const SEZIONI = [
   { nome: "Percorsi di PS", file: "percorsi", descrizione: "Che cosa fare, passo per passo, trauma per trauma." },
-  { nome: "Regole per il PS", file: "regole", descrizione: "Domande guidate per decidere." },
+  { nome: "Manovre di riduzione", file: "riduzioni", descrizione: "Preparazione, manovra, gesso e controlli." },
+  { nome: "Esame e regole per il PS", file: "regole", descrizione: "Domande guidate per decidere." },
   { nome: "Che cosa succede?", file: "sintomi", descrizione: "Parti dal problema: una domanda alla volta." },
   { nome: "Emergenze", file: "emergenze", descrizione: "Cosa valutare, cosa fare subito e chi chiamare." },
   { nome: "Classificazioni", file: "classificazioni", descrizione: "Criteri, interpretazione e limiti." },
@@ -34,11 +35,12 @@ const SEZIONI = [
 //   sezioni    collegamenti alle sezioni
 const ESIGENZE = [
   {
-    nome: "Pronto soccorso", file: "ps", descrizione: "Prima le emergenze, poi scegli dove fa male.",
+    nome: "Pronto soccorso", file: "ps", descrizione: "Valutazione, radiografia, riduzione e gesso. Scegli dove fa male.",
     gruppi: [
       { titolo: "Prima di tutto: c'è un'emergenza?", tipo: "urgenti", schede: ["shock-emorragico", "lesione-vascolare", "sindrome-compartimentale", "frattura-esposta", "infezione-articolare", "deficit-neurologico"] },
-      { titolo: "Dove fa male?", tipo: "zone", schede: ["Colonna", "Spalla", "Gomito", "Polso e mano", "Anca", "Ginocchio", "Caviglia e piede"] },
-      { titolo: "Strumenti", tipo: "strumenti", schede: ["canadian-cspine", "ottawa-caviglia", "ottawa-ginocchio", "tetano", "antibiotico-pediatrico"] },
+      { titolo: "Dove fa male?", tipo: "zone", schede: ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede"] },
+      { titolo: "Manovre di riduzione", tipo: "rapido", schede: ["prima-di-ridurre", "riduzione-spalla", "riduzione-omero", "riduzione-gomito", "riduzione-pronazione", "riduzione-avambraccio-bambino", "riduzione-polso", "riduzione-metacarpo", "riduzione-dita", "riduzione-anca", "riduzione-femore", "riduzione-rotula", "riduzione-ginocchio", "riduzione-gamba", "riduzione-caviglia", "gessi"] },
+      { titolo: "Strumenti", tipo: "strumenti", schede: ["esame-superiore", "esame-inferiore", "esame-colonna", "canadian-cspine", "tlics", "ottawa-ginocchio", "ottawa-caviglia", "tetano", "antibiotico-pediatrico", "frattura-bambino"] },
       { titolo: "Prima di mandarlo a casa", tipo: "rapido", schede: ["dimissione-gesso"] },
       { titolo: "Per approfondire", tipo: "sezioni", schede: ["classificazioni", "anatomia", "test-clinici"] },
     ],
@@ -80,7 +82,7 @@ const IN_EVIDENZA = ["news2", "esami-sangue", "insulina", "antibiotico-pediatric
 const PER_STUDIARE = ["anatomia", "classificazioni", "test-clinici", "elettroliti"];
 
 // I distretti, dall'alto in basso come sul corpo. "Generale" vale per più distretti.
-const DISTRETTI = ["Colonna", "Spalla", "Gomito", "Polso e mano", "Bacino", "Anca", "Ginocchio", "Caviglia e piede", "Generale"];
+const DISTRETTI = ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede", "Generale"];
 
 // "let" crea un nome il cui valore può cambiare.
 let schede = [];                       // tutte le schede lette dai file
@@ -386,12 +388,25 @@ function paginaSezione(sez) {
   ];
 }
 
+// Divide le schede di un distretto: prima cosa fare, poi le manovre, poi il resto.
+function creaGruppiDistretto(elenco) {
+  const parti = [                                             // titolo del gruppo e sezioni che contiene
+    ["Che cosa fare", ["percorsi", "emergenze", "sintomi"]],
+    ["Manovre di riduzione", ["riduzioni"]],
+    ["Strumenti e studio", SEZIONI.map((s) => s.file).filter((f) => !["percorsi", "emergenze", "sintomi", "riduzioni"].includes(f))],
+  ];
+  return parti.flatMap(([titolo, file]) => {                  // per ogni gruppo
+    const gruppo = elenco.filter((s) => file.includes(s.sezione.file)); // le sue schede
+    return gruppo.length > 0 ? [crea("h2", titolo), creaElencoSchede(gruppo, etichettaSezione)] : []; // salta i gruppi vuoti
+  });
+}
+
 // La pagina di un distretto: le schede con il colore della loro sezione.
 function paginaDistretto(nome) {
   const elenco = schede.filter((s) => s.distretto === nome);  // le schede del distretto
   const da = provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []; // se arrivi dal pronto soccorso, puoi tornarci
   return [creaPercorso(da), creaTestata(nome, quante(elenco.length), indirizzoDistretto(nome)), ...(elenco.length > 0 // se ce ne sono
-    ? [creaElencoSchede(elenco, etichettaSezione)]            // le elenca
+    ? creaGruppiDistretto(elenco)                             // le divide in gruppi
     : [crea("p", "Non ci sono ancora schede per questo distretto.", "introduzione")])]; // altrimenti lo dice
 }
 

@@ -69,6 +69,10 @@
   --tinta: #0b5a75;
 }
 
+.tinta-riduzioni {             /* manovre: arancione bruciato */
+  --tinta: #a63c06;
+}
+
 .tinta-anatomia {              /* blu */
   --tinta: #2431c9;
 }
@@ -138,6 +142,7 @@
   background-position: 100% 80%;
 }
 
+.tinta-riduzioni::before,
 .tinta-reparto::before,
 .tinta-sintomi::before,
 .tinta-distretto-ginocchio::before {
@@ -935,6 +940,41 @@ ul + .rami {                   /* alternative dopo un elenco */
 .passo.completato::after {     /* la sua fermata */
   border-color: #086b52;       /* verde */
   background: #086b52;         /* piena */
+}
+
+.strumento summary {           /* il titolo che apre l'esame obiettivo */
+  min-height: 2.75rem;         /* facile da toccare */
+  padding: 0.35rem 0;          /* spazio interno */
+  font-size: 1.375rem;         /* come i titoletti */
+  font-weight: 750;            /* marcato */
+  cursor: pointer;             /* manina */
+}
+
+.testo-referto {               /* il testo da copiare */
+  display: grid;               /* etichetta sopra, testo sotto */
+  gap: 0.4rem;                 /* spazio */
+  margin-top: 1rem;            /* spazio sopra */
+  font-weight: 700;            /* etichetta marcata */
+}
+
+.testo-referto textarea {      /* il riquadro del testo */
+  width: 100%;                 /* tutta la larghezza */
+  padding: 0.9rem 1.1rem;      /* spazio interno */
+  border: 2px solid var(--testo-tenue); /* bordo ben visibile */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  color: inherit;              /* colore del testo */
+  font: inherit;               /* stesso carattere */
+  font-weight: 400;            /* testo normale */
+  resize: vertical;            /* si può allungare */
+}
+
+.manovra .criteri {            /* chi sta dove */
+  margin: 0.5rem 0 1.25rem;    /* spazio */
+}
+
+.manovra .introduzione {       /* quando usarla */
+  margin-bottom: 0.5rem;       /* spazio sotto */
 }
 
 /* Domande guidate: una alla volta. */

@@ -6,14 +6,15 @@ Il formato JSON non ammette commenti, quindi la spiegazione dei campi è qui.
 
 | File | Sezione del sito |
 |---|---|
-| `percorsi.json` | Percorsi di PS |
+| `percorsi.json` | Percorsi di PS, uno per ogni lesione |
+| `riduzioni.json` | Manovre di riduzione e gessi |
 | `sintomi.json` | Che cosa succede? (pagina Reparto) |
 | `emergenze.json` | Emergenze |
 | `elettroliti.json` | Elettroliti |
 | `anatomia.json` | Anatomia radiologica |
 | `classificazioni.json` | Classificazioni |
 | `test-clinici.json` | Test clinici |
-| `regole.json` | Regole per il PS |
+| `regole.json` | Esame e regole per il PS |
 | `calcolatori.json` | Calcolatori |
 
 Le pagine «Pronto soccorso» e «Reparto» sono nell'elenco `ESIGENZE` in `js/app.js`: lì decidi quali schede mostrano.
@@ -68,6 +69,10 @@ I tre esiti sono `seSi`, `seNo` e `seEscluso`.
 **`dosePediatrica`**: per ogni farmaco `mgKg` (mg per kg), `massimo` (mg, mai superato), `quando` e `ripetizione`. Facoltativi: `mgMl` (concentrazione massima), `mgMinuto` (velocità massima) e `minutiMinimi`.
 
 **`flusso`**: passaggi di un'emergenza, con `titolo`, `urgente` (`true` o `false`), `punti`, `rami` (coppie `se` e `allora`) e `schede` (codici delle schede da collegare). Nel passaggio «Chi chiamare» i numeri di telefono compaiono da soli.
+
+**`referto`**: esame obiettivo da compilare e copiare. `base` è `superiore`, `inferiore` o `colonna`: le voci comuni sono in `ESAME_BASE`, in `js/strumenti.js`. `voci` aggiunge quelle della lesione: ogni voce è una coppia, nome e lista delle risposte. `aperto` (`true`) la mostra già aperta. Se il titolo ha un nome proprio, aggiungi alla scheda `nomeReferto`.
+
+**`manovre`**: tecniche di riduzione. Ogni manovra ha `nome` e `passi`. Facoltativi: `quando`, `posizione` (coppie: chi, dove) e `attenzione` (riquadro giallo).
 
 **`albero`**: domande guidate, una alla volta.
 - `inizio`: il nome del primo nodo.

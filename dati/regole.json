@@ -1,5 +1,190 @@
 [
   {
+    "id": "esame-superiore",
+    "titolo": "Esame dell'arto superiore",
+    "nomeBreve": "Esame arto superiore",
+    "inBreve": "Nervi, polsi e referto da copiare",
+    "categoria": "Esame ortopedico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "mediano",
+      "ulnare",
+      "radiale",
+      "obiettivo",
+      "neurovascolare",
+      "referto"
+    ],
+    "definizione": "Esame di circolazione e nervi, uguale per ogni trauma del braccio e della mano. Si completa in due minuti.",
+    "referto": {
+      "base": "superiore",
+      "aperto": true,
+      "voci": [
+        [
+          "Nervo ascellare: contrae il deltoide, sente il lato della spalla",
+          [
+            "integro",
+            "deficit di forza",
+            "deficit di sensibilità",
+            "deficit completo"
+          ]
+        ],
+        [
+          "Articolazione sopra e sotto",
+          [
+            "non dolenti",
+            "dolenti"
+          ]
+        ]
+      ]
+    },
+    "nomeReferto": "arto superiore",
+    "titoloCriteri": "Come provare ogni nervo",
+    "criteri": [
+      { "nome": "Ascellare", "testo": "Contrae il deltoide. Sensibilità sul lato esterno della spalla." },
+      { "nome": "Muscolocutaneo", "testo": "Piega il gomito. Sensibilità sul lato esterno dell'avambraccio." },
+      { "nome": "Radiale", "testo": "Estende il polso. Sensibilità tra pollice e indice, sul dorso." },
+      { "nome": "Interosseo posteriore", "testo": "Estende pollice e dita. Non ha cute propria." },
+      { "nome": "Mediano", "testo": "Oppone il pollice al mignolo. Sensibilità sul polpastrello dell'indice." },
+      { "nome": "Interosseo anteriore", "testo": "Fa un cerchio con pollice e indice (segno OK). Non ha cute propria." },
+      { "nome": "Ulnare", "testo": "Allarga le dita, incrocia indice e medio. Sensibilità sul polpastrello del mignolo." }
+    ],
+    "interpretazione": [
+      "Se un nervo o un polso è dubbio, ripetilo e fallo controllare da un collega. Un deficit va sempre comunicato all'ortopedico."
+    ],
+    "limiti": [
+      "Nel bambino piccolo osserva come gioca e prova il gioco carta, sasso, forbice, OK."
+    ],
+    "daVerificare": [
+      "Movimenti e zone di sensibilità dei nervi: anatomia nota, ma non presa da una fonte letta."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Peripheral Nerve Injury. British Orthopaedic Association, dicembre 2021 (estratto).", "url": "https://www.boa.ac.uk/resource/boast-peripheral-nerve-injury.html", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "esame-inferiore",
+    "titolo": "Esame dell'arto inferiore",
+    "nomeBreve": "Esame arto inferiore",
+    "inBreve": "Nervi, polsi e referto da copiare",
+    "categoria": "Esame ortopedico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "peroneo",
+      "tibiale",
+      "sciatico",
+      "obiettivo",
+      "neurovascolare",
+      "referto"
+    ],
+    "definizione": "Esame di circolazione, nervi e compartimenti, uguale per ogni trauma della gamba e del piede.",
+    "referto": {
+      "base": "inferiore",
+      "aperto": true,
+      "voci": [
+        [
+          "Rotazione e lunghezza",
+          [
+            "simmetriche",
+            "arto accorciato e ruotato in fuori",
+            "arto accorciato e ruotato in dentro"
+          ]
+        ],
+        [
+          "Articolazione sopra e sotto",
+          [
+            "non dolenti",
+            "dolenti"
+          ]
+        ],
+        [
+          "Solleva la gamba tesa",
+          [
+            "sì",
+            "no",
+            "non valutabile per dolore"
+          ]
+        ]
+      ]
+    },
+    "nomeReferto": "arto inferiore",
+    "titoloCriteri": "Come provare ogni nervo",
+    "criteri": [
+      { "nome": "Femorale", "testo": "Estende il ginocchio. Sensibilità davanti alla coscia." },
+      { "nome": "Sciatico", "testo": "Prova insieme peroneo e tibiale." },
+      { "nome": "Peroneo profondo", "testo": "Solleva l'alluce. Sensibilità tra primo e secondo dito." },
+      { "nome": "Peroneo superficiale", "testo": "Porta il piede in fuori. Sensibilità sul dorso del piede." },
+      { "nome": "Tibiale", "testo": "Spinge il piede in basso, piega l'alluce. Sensibilità sotto la pianta." },
+      { "nome": "Surale", "testo": "Solo sensibilità: bordo esterno del piede." },
+      { "nome": "Indice caviglia-braccio", "testo": "Pressione alla caviglia divisa per quella al braccio: 0,9 o meno è sospetto." }
+    ],
+    "interpretazione": [
+      "Se un nervo o un polso è dubbio, ripetilo e fallo controllare da un collega. Un deficit va sempre comunicato all'ortopedico."
+    ],
+    "limiti": [],
+    "daVerificare": [
+      "Movimenti e zone di sensibilità dei nervi: anatomia nota, ma non presa da una fonte letta."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Peripheral Nerve Injury. British Orthopaedic Association, dicembre 2021 (estratto).", "url": "https://www.boa.ac.uk/resource/boast-peripheral-nerve-injury.html", "consultata": true },
+      { "testo": "Knee (Tibiofemoral) Dislocations. Merck Manual (estratto).", "url": "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "esame-colonna",
+    "titolo": "Esame della colonna",
+    "nomeBreve": "Esame colonna",
+    "inBreve": "Livelli, riflessi e referto da copiare",
+    "categoria": "Esame ortopedico",
+    "distretto": "Colonna",
+    "paroleChiave": [
+      "miotomi",
+      "dermatomi",
+      "ASIA",
+      "midollo",
+      "cauda",
+      "referto"
+    ],
+    "definizione": "Esame neurologico rapido dopo un trauma della colonna, o con dolore e deficit.",
+    "referto": {
+      "base": "colonna",
+      "aperto": true
+    },
+    "nomeReferto": "colonna",
+    "titoloCriteri": "Livelli da provare",
+    "criteri": [
+      { "nome": "C5", "testo": "Piega il gomito." },
+      { "nome": "C6", "testo": "Estende il polso." },
+      { "nome": "C7", "testo": "Estende il gomito." },
+      { "nome": "C8", "testo": "Chiude le dita." },
+      { "nome": "T1", "testo": "Allarga le dita." },
+      { "nome": "L2", "testo": "Piega l'anca." },
+      { "nome": "L3", "testo": "Estende il ginocchio." },
+      { "nome": "L4", "testo": "Solleva il piede." },
+      { "nome": "L5", "testo": "Solleva l'alluce." },
+      { "nome": "S1", "testo": "Spinge il piede in basso." },
+      { "nome": "Sensibilità", "testo": "T4 capezzoli, T10 ombelico." },
+      { "nome": "S4-S5", "testo": "Sensibilità perineale e contrazione anale: vanno sempre provate." }
+    ],
+    "interpretazione": [
+      "Un deficit nuovo o che peggiora è un'urgenza: ortopedico o neurochirurgo subito, poi risonanza."
+    ],
+    "limiti": [
+      "Muovi il paziente in blocco finché la colonna non è stata esclusa."
+    ],
+    "daVerificare": [
+      "Livelli dei muscoli e della sensibilità: conoscenza generale. Per la classificazione completa usare il modulo ASIA originale."
+    ],
+    "fonti": [
+      { "testo": "Fratture toracolombari, raccomandazioni ESTES 2023, s00068-023-02247-3 (estratto).", "url": "https://link.springer.com/10.1007/s00068-023-02247-3", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
     "id": "canadian-cspine",
     "titolo": "Regola canadese per il collo (Canadian C-Spine)",
     "nomeBreve": "Trauma al collo",
@@ -117,6 +302,99 @@
       { "testo": "Stiell IG, et al. The Canadian C-Spine Rule for radiography in alert and stable trauma patients. JAMA. 2001;286(15):1841 (riassunto).", "url": "https://jamanetwork.com/journals/jama/article-abstract/194296", "consultata": true },
       { "testo": "A Pragmatic Evaluation of the Canadian C-Spine Rule by Paramedics, protocollo (criteri di inclusione ed esclusione).", "url": "https://cdn.clinicaltrials.gov/large-docs/66/NCT02786966/Prot_SAP_000.pdf", "consultata": true },
       { "testo": "Canadian C-spine rules. Radiopaedia (estratto).", "url": "https://radiopaedia.org/articles/canadian-c-spine-rules-3?lang=gb", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "tlics",
+    "titolo": "TLICS: fratture toracolombari",
+    "nomeBreve": "TLICS",
+    "inBreve": "Frattura vertebrale: operare o no?",
+    "categoria": "Punteggio",
+    "distretto": "Colonna",
+    "paroleChiave": [
+      "vertebra",
+      "burst",
+      "amielica",
+      "toracolombare"
+    ],
+    "definizione": "Punteggio che aiuta a scegliere tra trattamento conservativo e intervento. Serve la TC, a volte la risonanza.",
+    "punteggio": {
+      "nome": "TLICS",
+      "titolo": "Rispondi con TC e visita",
+      "voci": [
+        {
+          "nome": "Forma della frattura",
+          "opzioni": [
+            { "testo": "Compressione", "punti": 1 },
+            { "testo": "Scoppio (burst)", "punti": 2 },
+            { "testo": "Traslazione o rotazione", "punti": 3 },
+            { "testo": "Distrazione", "punti": 4 }
+          ]
+        },
+        {
+          "nome": "Legamenti posteriori",
+          "opzioni": [
+            { "testo": "Integri", "punti": 0 },
+            { "testo": "Dubbi", "punti": 2 },
+            { "testo": "Lesi", "punti": 3 }
+          ]
+        },
+        {
+          "nome": "Esame neurologico",
+          "opzioni": [
+            { "testo": "Normale", "punti": 0 },
+            { "testo": "Radice", "punti": 2 },
+            { "testo": "Midollo, lesione completa", "punti": 2 },
+            { "testo": "Midollo, lesione incompleta", "punti": 3 },
+            { "testo": "Cauda equina", "punti": 3 }
+          ]
+        }
+      ],
+      "esiti": [
+        {
+          "fino": 3,
+          "stato": "no",
+          "titolo": "di solito trattamento conservativo",
+          "azioni": [
+            "Conferma con l'ortopedico o il neurochirurgo.",
+            "Prima di alzarlo decidi se serve il busto e programma una radiografia in piedi."
+          ]
+        },
+        {
+          "fino": 4,
+          "stato": "stop",
+          "titolo": "zona intermedia",
+          "azioni": [
+            "Decide il chirurgo vertebrale, caso per caso."
+          ]
+        },
+        {
+          "fino": 99,
+          "stato": "si",
+          "titolo": "di solito intervento",
+          "azioni": [
+            "Chiama il chirurgo vertebrale di riferimento.",
+            "Colonna protetta e movimenti in blocco."
+          ]
+        }
+      ]
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Riguarda il trauma in T1-L5. Non vale per fratture da osteoporosi, metastasi o rachide cervicale."
+    ],
+    "daVerificare": [
+      "Punti per legamenti e per esame neurologico: valori noti della classificazione, non letti nell'originale. Controllarli prima dell'uso.",
+      "Con 4 punti la scelta dipende dal chirurgo."
+    ],
+    "fonti": [
+      { "testo": "Traumatic Thoracolumbar Spine Injuries: What the Spine Surgeon Wants to Know. RadioGraphics 2013;33(7) (estratto).", "url": "https://pubs.rsna.org/doi/abs/10.1148/rg.337135018", "consultata": true },
+      { "testo": "Classificazione delle fratture toracolombari, PMC5219967 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5219967", "consultata": true },
+      { "testo": "A new classification of thoracolumbar injuries (TLICS), PubMed 16227897 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/16227897/", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -358,6 +636,47 @@
     "fonti": [
       { "testo": "Profilassi del tetano nel trattamento di routine delle ferite. Manuale MSD, versione italiana, dalle indicazioni CDC 2025.", "url": "https://www.msdmanuals.com/it/professionale/multimedia/table/profilassi-del-tetano-nel-trattamento-di-routine-delle-ferite", "consultata": true },
       { "testo": "Tetanus Gamma, posologia. Codifa (estratto: 250 UI, fino a 500 UI in casi particolari).", "url": "https://www.codifa.it/farmaci/t/tetanus-gamma-immunoglobulina-umana-antitetanica-immunoglobuline-specifiche", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "frattura-bambino",
+    "titolo": "Fratture della cartilagine di crescita (Salter-Harris)",
+    "nomeBreve": "Salter-Harris",
+    "inBreve": "Bambino: la frattura tocca la cartilagine?",
+    "categoria": "Classificazione",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "bambino",
+      "fisi",
+      "epifisi",
+      "pediatrica"
+    ],
+    "definizione": "Classifica le fratture del bambino che passano per la cartilagine di crescita.",
+    "titoloCriteri": "I cinque tipi",
+    "criteri": [
+      { "nome": "I", "testo": "Solo attraverso la cartilagine. La radiografia può essere normale: conta il dolore preciso sulla fisi." },
+      { "nome": "II", "testo": "Cartilagine e metafisi. È la più comune." },
+      { "nome": "III", "testo": "Cartilagine ed epifisi: entra nell'articolazione." },
+      { "nome": "IV", "testo": "Metafisi, cartilagine ed epifisi: entra nell'articolazione." },
+      { "nome": "V", "testo": "Schiacciamento della cartilagine. Spesso si riconosce solo dopo." }
+    ],
+    "interpretazione": [
+      "Tipo I e II: di solito gesso, dopo riduzione dolce se serve.",
+      "Tipo III e IV: articolari. Chiama l'ortopedico, spesso serve l'intervento.",
+      "Riduci una volta sola e con delicatezza: ogni tentativo può danneggiare la cartilagine."
+    ],
+    "limiti": [
+      "Il bambino con dolore sulla fisi e radiografia normale si tratta come frattura.",
+      "Se la storia non spiega la frattura, o il bambino non cammina ancora, pensa al maltrattamento: chiama il pediatra."
+    ],
+    "daVerificare": [
+      "Tutta la scheda è conoscenza generale: l'articolo originale non è stato letto.",
+      "Tempi e frequenza dei controlli."
+    ],
+    "fonti": [
+      { "testo": "Salter RB, Harris WR. Injuries involving the epiphyseal plate. J Bone Joint Surg Am 1963;45:587-622.", "url": "", "consultata": false }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
