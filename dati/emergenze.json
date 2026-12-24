@@ -1,0 +1,258 @@
+[
+  {
+    "id": "sindrome-compartimentale",
+    "titolo": "Sindrome compartimentale acuta",
+    "categoria": "Emergenza",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "fasciotomia",
+      "gesso stretto",
+      "dolore sproporzionato",
+      "pressione compartimentale",
+      "avambraccio",
+      "gamba"
+    ],
+    "definizione": "Aumento di pressione in un compartimento muscolare che blocca il flusso di sangue ai tessuti. È un'emergenza chirurgica.",
+    "flusso": [
+      {
+        "titolo": "Cosa valutare",
+        "urgente": false,
+        "punti": [
+          "Dolore sproporzionato rispetto alla lesione.",
+          "Dolore allo stiramento passivo dei muscoli del compartimento.",
+          "Parestesie o ridotta sensibilità.",
+          "Bisogno crescente di oppioidi, o scarsa risposta."
+        ]
+      },
+      {
+        "titolo": "Subito",
+        "urgente": true,
+        "punti": [
+          "Apri tutte le medicazioni circolari, i bendaggi e i gessi, fino a vedere la cute.",
+          "Sistema l'arto secondo il protocollo (vedi DA VERIFICARE).",
+          "Rivaluta entro 30 minuti."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico di guardia, subito: non aspettare la rivalutazione.",
+          "Un chirurgo esperto, in grado di decidere.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Decisione",
+        "urgente": false,
+        "rami": [
+          { "se": "Se la diagnosi è posta", "allora": "Decompressione chirurgica immediata di tutti i compartimenti coinvolti." },
+          { "se": "Se i segni sono dubbi o il paziente non è valutabile", "allora": "Ripeti l'esame ogni ora, considera la misura della pressione compartimentale insieme alla pressione arteriosa e chiedi la valutazione di un chirurgo esperto." },
+          { "se": "Se la differenza tra pressione diastolica e compartimentale è sotto 30 mmHg", "allora": "Il rischio è aumentato: lo specialista ortopedico decide tra decompressione e monitoraggio." },
+          { "se": "Se la pressione compartimentale supera 40 mmHg", "allora": "Considera la decompressione urgente." }
+        ]
+      },
+      {
+        "titolo": "Cosa scrivere in cartella",
+        "urgente": false,
+        "punti": [
+          "Ora della visita, ora e meccanismo del trauma.",
+          "Dolore, stato neurologico e vascolare, stato di coscienza.",
+          "Dose e frequenza degli analgesici, e la risposta.",
+          "Anche i segni assenti, e il motivo della decisione."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Dopo la fasciotomia: confronto con il chirurgo plastico entro 24 ore e nuova esplorazione entro 72 ore."
+    ],
+    "limiti": [
+      "Presentazione tardiva e sindrome compartimentale del piede seguono indicazioni diverse: decide lo specialista."
+    ],
+    "daVerificare": [
+      "Posizione dell'arto: la BOASt 2025 dice di sollevarlo, la versione precedente di tenerlo a livello del cuore.",
+      "Presenza dei polsi: aggiungere, da una fonte controllata, che cosa significa nella diagnosi.",
+      "Protocollo del proprio ospedale: da confrontare con questo schema."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities. British Orthopaedic Association, aggiornamento luglio 2025.", "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html", "consultata": true },
+      { "testo": "Compartment syndrome. South East Scotland Major Trauma Guidelines (estratto).", "url": "https://rightdecisions.scot.nhs.uk/south-east-scotland-major-trauma-guidelines/orthopaedicsplastics/compartment-syndrome", "consultata": true },
+      { "testo": "BOASt sulla sindrome compartimentale, versione precedente (estratto).", "url": "https://www.boa.ac.uk/asset/2A3DBE24%2DB921%2D4395%2D92631F3BE3160528", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "infezione-articolare",
+    "titolo": "Infezione articolare acuta",
+    "categoria": "Emergenza",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "artrite settica",
+      "articolazione calda",
+      "artrocentesi",
+      "protesi infetta",
+      "liquido sinoviale",
+      "febbre"
+    ],
+    "definizione": "Un'articolazione calda, gonfia e dolente, con movimento limitato e comparsa recente, è artrite settica fino a prova contraria.",
+    "flusso": [
+      {
+        "titolo": "Cosa valutare",
+        "urgente": false,
+        "punti": [
+          "Articolazione calda, gonfia, dolente, con movimento limitato, da circa 2 settimane o meno.",
+          "La febbre può mancare: non esclude la diagnosi.",
+          "Segni di sepsi.",
+          "Presenza di una protesi."
+        ]
+      },
+      {
+        "titolo": "Situazioni che cambiano il percorso",
+        "urgente": true,
+        "rami": [
+          { "se": "Se il paziente è in sepsi", "allora": "Attiva subito il protocollo sepsi: l'artrocentesi non deve ritardare gli antibiotici." },
+          { "se": "Se c'è una protesi", "allora": "Chiama sempre l'ortopedico prima di aspirare." },
+          { "se": "Se è l'anca", "allora": "Chiama presto l'ortopedico: l'aspirazione richiede di solito una guida ecografica o radioscopica e spesso serve un drenaggio aperto urgente." }
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico di guardia.",
+          "Rianimatore, se il paziente è instabile.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Prelievi, prima degli antibiotici",
+        "urgente": false,
+        "punti": [
+          "Liquido sinoviale: Gram, coltura e ricerca di cristalli, inviato fresco.",
+          "Emocolture.",
+          "Emocromo, VES, PCR, elettroliti, funzione renale ed epatica.",
+          "Radiografia: utile solo come punto di partenza."
+        ]
+      },
+      {
+        "titolo": "Dopo i prelievi",
+        "urgente": false,
+        "punti": [
+          "Antibiotici secondo il protocollo locale.",
+          "Drenaggio dell'articolazione fino a svuotarla, ripetuto quanto serve: con ago o in artroscopia."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Gram o coltura negativi non escludono l'artrite settica.",
+      "La terapia con warfarin non impedisce l'artrocentesi, secondo la linea guida."
+    ],
+    "limiti": [
+      "La linea guida riguarda adulti con articolazione nativa. Bambini e protesi seguono percorsi diversi."
+    ],
+    "daVerificare": [
+      "La linea guida è del 2006: cercare un aggiornamento o il protocollo del proprio ospedale.",
+      "Artrocentesi con anticoagulanti orali diretti (DOAC): non trattata dalla fonte.",
+      "Scelta e durata degli antibiotici: non inserite, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Coakley G, et al. BSR & BHPR, BOA, RCGP and BSAC guidelines for management of the hot swollen joint in adults. Rheumatology (Oxford). 2006;45(8):1039-1041.", "url": "https://scispace.com/pdf/bsr-bhpr-boa-rcgp-and-bsac-guidelines-for-management-of-the-48icqkcoim.pdf", "consultata": true },
+      { "testo": "Septic arthritis. UK Clinical Guidelines for Operations (estratto: antibiotici nel paziente in sepsi).", "url": "https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/musculoskeletal/septic-arthritis/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "embolia-grassosa",
+    "titolo": "Sindrome da embolia grassosa",
+    "categoria": "Emergenza",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "frattura di femore",
+      "ossa lunghe",
+      "petecchie",
+      "insufficienza respiratoria",
+      "Gurd",
+      "Wilson",
+      "confusione"
+    ],
+    "definizione": "Complicanza delle fratture di ossa lunghe e bacino: il grasso entrato in circolo danneggia polmoni, cervello e cute.",
+    "flusso": [
+      {
+        "titolo": "Quando sospettarla",
+        "urgente": false,
+        "punti": [
+          "Tra 24 e 72 ore dopo la frattura, con un picco intorno alle 48.",
+          "Difficoltà respiratoria o saturazione che scende: l'ipossia può comparire ore prima dei sintomi.",
+          "Confusione o alterazione dello stato di coscienza.",
+          "Petecchie."
+        ]
+      },
+      {
+        "titolo": "Subito",
+        "urgente": true,
+        "punti": [
+          "Ossigeno ad alto flusso.",
+          "Monitoraggio continuo della saturazione e dei parametri vitali.",
+          "Emogasanalisi arteriosa.",
+          "Mantieni il volume circolante."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore, subito: può servire la ventilazione meccanica.",
+          "Ortopedico di guardia.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Esami",
+        "urgente": false,
+        "punti": [
+          "Emocromo: piastrine ed emoglobina possono scendere. VES e coagulazione.",
+          "Radiografia del torace.",
+          "TC del cranio se ci sono segni neurologici: può essere normale. La RMN è più sensibile.",
+          "Escludi altre cause, per prima l'embolia polmonare."
+        ]
+      },
+      {
+        "titolo": "Trattamento",
+        "urgente": false,
+        "punti": [
+          "È di supporto: ossigenazione, volume e ventilazione se serve.",
+          "Steroidi ed eparina non si sono dimostrati efficaci come trattamento."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri di Gurd e Wilson",
+    "criteri": [
+      { "nome": "Maggiori", "testo": "Insufficienza respiratoria, coinvolgimento cerebrale, petecchie." },
+      { "nome": "Minori", "testo": "Tachicardia, febbre, alterazioni retiniche, ittero, segni renali, piastrine basse, anemia, VES alta, grasso nel sangue." },
+      { "nome": "Diagnosi", "testo": "Almeno 1 criterio maggiore e 4 minori." }
+    ],
+    "interpretazione": [
+      "È una diagnosi di esclusione: segni ed esami non sono specifici.",
+      "La stabilizzazione precoce delle fratture di ossa lunghe riduce il rischio."
+    ],
+    "limiti": [
+      "I criteri di Gurd e Wilson sono i più usati, ma non sono mai stati validati clinicamente."
+    ],
+    "daVerificare": [
+      "Protocollo del proprio ospedale per il paziente ipossico: da confrontare con questo schema."
+    ],
+    "fonti": [
+      { "testo": "Shaikh N. Emergency management of fat embolism syndrome. J Emerg Trauma Shock. 2009;2(1):29-33. PMID 19561953.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2700578", "consultata": true },
+      { "testo": "Fat Embolism Syndrome: A Qualitative Review of its Incidence, Presentation, Pathogenesis and Management. Malays Orthop J. 2021;15(1):1-11 (riassunto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8043637", "consultata": true },
+      { "testo": "Fat embolism syndrome, PMC3665122 (estratto: stabilizzazione precoce).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3665122", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]

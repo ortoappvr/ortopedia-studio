@@ -1,0 +1,56 @@
+[
+  {
+    "id": "equivalenza-steroidi",
+    "titolo": "Equivalenza tra corticosteroidi",
+    "categoria": "Calcolatore",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "cortisone",
+      "steroidi",
+      "glucocorticoidi",
+      "conversione",
+      "dose equivalente"
+    ],
+    "definizione": "Converte la dose di un corticosteroide in quella di un altro con effetto glucocorticoide simile.",
+    "equivalenze": {
+      "titolo": "Converti una dose",
+      "massimo": 2000,
+      "farmaci": [
+        { "nome": "Prednisone", "mg": 5 },
+        { "nome": "Prednisolone", "mg": 5 },
+        { "nome": "Metilprednisolone", "mg": 4 },
+        { "nome": "Desametasone", "mg": 0.75 },
+        { "nome": "Idrocortisone", "mg": 20 }
+      ]
+    },
+    "titoloCriteri": "Dosi equivalenti",
+    "criteri": [
+      { "nome": "Prednisone", "testo": "5 mg" },
+      { "nome": "Prednisolone", "testo": "5 mg" },
+      { "nome": "Metilprednisolone", "testo": "4 mg" },
+      { "nome": "Desametasone", "testo": "0,75 mg" },
+      { "nome": "Idrocortisone", "testo": "20 mg" }
+    ],
+    "interpretazione": [
+      "Il calcolo è una proporzione tra le dosi della tabella: tutte equivalgono tra loro.",
+      "Il risultato è approssimativo e serve a orientarsi, non a prescrivere."
+    ],
+    "limiti": [
+      "Vale solo per la via orale ed endovenosa. Non usarlo per infiltrazioni o iniezioni intramuscolari.",
+      "Considera solo l'effetto glucocorticoide: durata d'azione ed effetto mineralcorticoide sono diversi.",
+      "Non indica come ridurre la dose né quando sospendere la terapia."
+    ],
+    "daVerificare": [
+      "Betametasone: non inserito, le fonti riportano 0,6 oppure 0,75 mg.",
+      "Deflazacort: non inserito, da controllare sulla scheda tecnica AIFA.",
+      "Confrontare la tabella con quella in uso nella propria farmacia ospedaliera."
+    ],
+    "fonti": [
+      { "testo": "Comparison of systemic corticosteroids, tabella 1. J Perinatol. 2021;41(8):1783-1796. doi:10.1038/s41372-021-01083-w.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8133053/table/Tab1", "consultata": true },
+      { "testo": "Corticosteroid equivalency table, PMC10080509, tabella 3.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10080509/table/Tab3", "consultata": true },
+      { "testo": "Comparison of Glucocorticoid Properties, tabella 1. 2021;37(3):152-160. doi:10.1177/8755122521995587.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8113662/table/table1-8755122521995587", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]

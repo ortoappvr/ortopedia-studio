@@ -1,0 +1,124 @@
+[
+  {
+    "id": "ottawa-caviglia",
+    "titolo": "Regole di Ottawa: caviglia e piede",
+    "categoria": "Regola decisionale",
+    "distretto": "Caviglia e piede",
+    "paroleChiave": [
+      "Ottawa Ankle Rules",
+      "distorsione",
+      "trauma",
+      "radiografia",
+      "malleolo",
+      "mesopiede"
+    ],
+    "definizione": "Aiutano a decidere quando la radiografia serve dopo un trauma acuto di caviglia o piede. Sono fatte per escludere una frattura, non per confermarla.",
+    "regole": [
+      {
+        "titolo": "Serve la radiografia della caviglia?",
+        "domande": [
+          { "tipo": "esclusione", "testo": "È presente almeno una di queste condizioni: meno di 18 anni, gravidanza, intossicazione, trauma cranico, più lesioni dolorose, sensibilità ridotta?" },
+          { "tipo": "necessaria", "testo": "C'è dolore nella zona dei malleoli?" },
+          { "tipo": "criterio", "testo": "Dolore alla palpazione ossea dei 6 cm distali del margine posteriore, o della punta, del malleolo laterale?" },
+          { "tipo": "criterio", "testo": "Dolore alla palpazione ossea dei 6 cm distali del margine posteriore, o della punta, del malleolo mediale?" },
+          { "tipo": "criterio", "testo": "Non riesce a fare 4 passi, né subito dopo il trauma né in pronto soccorso?" }
+        ],
+        "seSi": "Radiografia della caviglia indicata secondo la regola.",
+        "seNo": "Radiografia della caviglia non necessaria secondo la regola. Valuta anche il piede.",
+        "seEscluso": "Regola non applicabile: la decisione sulla radiografia spetta al medico."
+      },
+      {
+        "titolo": "Serve la radiografia del piede?",
+        "domande": [
+          { "tipo": "esclusione", "testo": "È presente almeno una di queste condizioni: meno di 18 anni, gravidanza, intossicazione, trauma cranico, più lesioni dolorose, sensibilità ridotta?" },
+          { "tipo": "necessaria", "testo": "C'è dolore nel mesopiede?" },
+          { "tipo": "criterio", "testo": "Dolore alla palpazione ossea della base del quinto metatarso?" },
+          { "tipo": "criterio", "testo": "Dolore alla palpazione ossea dello scafoide?" },
+          { "tipo": "criterio", "testo": "Non riesce a fare 4 passi, né subito dopo il trauma né in pronto soccorso?" }
+        ],
+        "seSi": "Radiografia del piede indicata secondo la regola.",
+        "seNo": "Radiografia del piede non necessaria secondo la regola.",
+        "seEscluso": "Regola non applicabile: la decisione sulla radiografia spetta al medico."
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Nessun criterio presente: la probabilità di frattura è inferiore all'1,4% (stima con il 15% di fratture tra i pazienti visti).",
+      "Un criterio presente non significa frattura: la specificità è bassa.",
+      "La base del quinto metatarso e lo scafoide si palpano sempre, anche se il dolore sembra solo alla caviglia."
+    ],
+    "accuratezza": [
+      { "studio": "Bachmann 2003, revisione di 27 studi", "sensibilita": "quasi 100%", "specificita": "31,5% (23,8-44,4)" }
+    ],
+    "limiti": [
+      "Il giudizio clinico prevale sempre sulla regola.",
+      "La palpazione dipende da chi la esegue."
+    ],
+    "daVerificare": [
+      "Condizioni di esclusione: prese da un protocollo scozzese. Confrontare con quello del proprio pronto soccorso.",
+      "Uso sotto i 18 anni: esistono studi nei bambini, ma il protocollo consultato li esclude."
+    ],
+    "fonti": [
+      { "testo": "Bachmann LM, et al. Accuracy of Ottawa ankle rules to exclude fractures of the ankle and mid-foot: systematic review. BMJ. 2003;326(7386):417. PMID 12595378 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/12595378/", "consultata": true },
+      { "testo": "Ottawa Ankle Rules. Protocollo di medicina d'urgenza, NHS Scotland.", "url": "https://www.cem.scot.nhs.uk/adult/ottawa.pdf", "consultata": true },
+      { "testo": "Ottawa Rules Simplify the Management of Ankle Injuries. Am Fam Physician. 2003;68(4):745-746 (estratto).", "url": "https://www.aafp.org/pubs/afp/issues/2003/0815/p745a.html", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "ottawa-ginocchio",
+    "titolo": "Regola di Ottawa: ginocchio",
+    "categoria": "Regola decisionale",
+    "distretto": "Ginocchio",
+    "paroleChiave": [
+      "Ottawa Knee Rule",
+      "trauma",
+      "radiografia",
+      "rotula",
+      "perone"
+    ],
+    "definizione": "Aiuta a decidere quando la radiografia serve dopo un trauma acuto di ginocchio. È fatta per escludere una frattura, non per confermarla.",
+    "regole": [
+      {
+        "titolo": "Serve la radiografia del ginocchio?",
+        "domande": [
+          { "tipo": "esclusione", "testo": "Ha meno di 18 anni, oppure non è valutabile in modo affidabile (per esempio per intossicazione)?" },
+          { "tipo": "criterio", "testo": "Ha 55 anni o più?" },
+          { "tipo": "criterio", "testo": "Dolore alla palpazione della testa del perone?" },
+          { "tipo": "criterio", "testo": "Dolore isolato alla palpazione della rotula, senza dolore in altri punti ossei del ginocchio?" },
+          { "tipo": "criterio", "testo": "Non riesce a flettere il ginocchio a 90°?" },
+          { "tipo": "criterio", "testo": "Non riesce a fare 4 passi, né subito dopo il trauma né in pronto soccorso?" }
+        ],
+        "seSi": "Radiografia del ginocchio indicata secondo la regola.",
+        "seNo": "Radiografia del ginocchio non necessaria secondo la regola.",
+        "seEscluso": "Regola non applicabile: la decisione sulla radiografia spetta al medico."
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Nessun criterio presente: una frattura importante è molto improbabile.",
+      "Un criterio presente non significa frattura: la specificità è bassa.",
+      "«4 passi» significa due appoggi per ogni gamba, anche zoppicando."
+    ],
+    "accuratezza": [
+      { "studio": "Metanalisi 2023", "sensibilita": "98%", "specificita": "43%" }
+    ],
+    "limiti": [
+      "Il giudizio clinico prevale sempre sulla regola.",
+      "Non riguarda le lesioni di legamenti e menischi."
+    ],
+    "daVerificare": [
+      "Condizioni di esclusione: oltre all'età sotto i 18 anni, da completare con il protocollo del proprio pronto soccorso."
+    ],
+    "fonti": [
+      { "testo": "Diagnostic Accuracy of Ottawa Knee Rule for Diagnosis of Fracture in Patients with Knee Trauma. Arch Acad Emerg Med. 2023;11(1):e30 (riassunto).", "url": "https://distantreader.org/stacks/journals/aaem/aaem-1934.pdf", "consultata": true },
+      { "testo": "The Ottawa knee rules. Australian Family Physician, aprile 2012 (estratto).", "url": "https://www.racgp.org.au/afp/2012/april/the-ottawa-knee-rules", "consultata": true },
+      { "testo": "Bachmann LM, et al. The accuracy of the Ottawa knee rule to rule out knee fractures. Ann Intern Med. 2004;140(2):121-124. PMID 14734335 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/14734335/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]

@@ -11,55 +11,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Chiede ai motori di ricerca di non elencare il sito (non lo rende privato!) -->
   <meta name="robots" content="noindex">
+  <!-- Dice al browser che esistono sia la versione chiara sia quella scura -->
+  <meta name="color-scheme" content="light dark">
   <!-- Il titolo che compare nella linguetta del browser -->
   <title>Ortopedia Studio</title>
-  <!-- Per ora nessuna icona nella linguetta: evita un avviso di file mancante -->
-  <link rel="icon" href="data:,">
+  <!-- Icona della linguetta: lo stesso segno della testata, file in "immagini" -->
+  <link rel="icon" href="immagini/segno.svg" type="image/svg+xml">
   <!-- Collega il file che definisce l'aspetto grafico -->
   <link rel="stylesheet" href="css/stile.css">
-  <!-- Collega il file del comportamento; "defer" = eseguilo quando la pagina è pronta -->
+  <!-- Collega i tre file di comportamento, in ordine; "defer" = eseguili a pagina pronta -->
+  <script src="js/schede.js" defer></script>
+  <script src="js/strumenti.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 
 <!-- "body": tutto ciò che si vede nella pagina -->
 <body>
 
-  <!-- Testata: nome del sito e ricerca -->
-  <header class="testata">
-    <!-- Titolo principale della pagina -->
-    <h1>Ortopedia Studio</h1>
-    <!-- Etichetta della ricerca; "for" la collega al campo con id "ricerca" -->
-    <label for="ricerca">Cerca una classificazione, un test o un segno</label>
-    <!-- Campo in cui si scrive; il "placeholder" è l'esempio in grigio -->
-    <input id="ricerca" type="search" placeholder="Per esempio: collo femore" autocomplete="off">
+  <!-- Barra in alto, sempre visibile: nome del sito e ricerca -->
+  <header class="barra">
+    <!-- Nome del sito: cliccandolo si torna alla pagina iniziale -->
+    <a class="nome" href="#">
+      <!-- Il segno: una testa sferica nella sua cavità, come un'articolazione -->
+      <img src="immagini/segno.svg" alt="" width="32" height="32">
+      Ortopedia Studio
+    </a>
+    <!-- Etichetta della ricerca, letta dai lettori di schermo -->
+    <label class="solo-lettori" for="ricerca">Cerca nel sito</label>
+    <!-- Campo di ricerca; il "placeholder" è l'esempio in grigio -->
+    <input id="ricerca" type="search" placeholder="Cerca: collo femore, Lachman, prednisone…" autocomplete="off">
   </header>
 
-  <!-- Avvertenza sempre visibile -->
-  <p class="avvertenza">
-    Strumento di studio per specializzandi: non sostituisce la decisione clinica.
-    Non inserire dati di pazienti.
-  </p>
+  <!-- Avvertenza sempre presente -->
+  <p class="avvertenza">Strumento di studio: non sostituisce la decisione clinica. Non inserire dati di pazienti.</p>
 
-  <!-- Contenitore delle due colonne: distretti e schede -->
+  <!-- Le tre colonne: navigazione, elenco, scheda -->
   <div class="colonne">
 
-    <!-- "nav": zona di navigazione; "aria-label" la descrive ai lettori di schermo -->
-    <nav class="distretti" aria-label="Distretti anatomici">
-      <!-- Titolo della colonna -->
+    <!-- Prima colonna: sezioni e distretti; app.js riempie i due elenchi -->
+    <nav class="navigazione" aria-label="Sezioni e distretti">
+      <h2>Sezioni</h2>
+      <ul id="elenco-sezioni"></ul>
       <h2>Distretti</h2>
-      <!-- Elenco vuoto: lo riempie app.js -->
       <ul id="elenco-distretti"></ul>
     </nav>
 
-    <!-- "main": il contenuto principale -->
-    <main>
-      <!-- Numero di schede trovate; "aria-live" lo fa leggere quando cambia -->
-      <p id="conteggio" class="conteggio" aria-live="polite">Caricamento delle schede…</p>
-      <!-- Contenitore vuoto: app.js ci mette le schede -->
+    <!-- Seconda colonna: i titoli delle schede trovate -->
+    <section class="risultati" aria-label="Schede trovate">
+      <!-- Numero di schede; "aria-live" lo fa leggere quando cambia -->
+      <p id="conteggio" aria-live="polite">Caricamento delle schede…</p>
+      <!-- Contenitore vuoto: app.js ci mette i titoli -->
       <div id="elenco-schede"></div>
-    </main>
+    </section>
 
-  <!-- Chiude il contenitore delle due colonne -->
+    <!-- Terza colonna: la scheda aperta, oppure la pagina iniziale -->
+    <main id="dettaglio"></main>
+
+  <!-- Chiude le tre colonne -->
   </div>
 
   <!-- Messaggio mostrato solo se JavaScript è disattivato nel browser -->

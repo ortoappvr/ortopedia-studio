@@ -1,39 +1,62 @@
+// APP.JS: carica i dati e gestisce navigazione, ricerca, preferiti e apertura delle schede.
+
 // ===== 1. DATI DI PARTENZA =====
 
-// "const" crea un nome fisso. Questo è l'elenco dei distretti, dall'alto in basso come sul corpo.
-// "Generale" raccoglie ciò che vale per più distretti, come le fratture esposte.
+// Le sezioni del sito: il nome mostrato e il file che contiene le schede.
+const SEZIONI = [
+  { nome: "Emergenze", file: "emergenze" },
+  { nome: "Anatomia radiologica", file: "anatomia" },
+  { nome: "Classificazioni", file: "classificazioni" },
+  { nome: "Test clinici", file: "test-clinici" },
+  { nome: "Regole per il PS", file: "regole" },
+  { nome: "Calcolatori", file: "calcolatori" },
+];
+
+// I distretti, dall'alto in basso come sul corpo. "Generale" vale per più distretti.
 const DISTRETTI = ["Colonna", "Spalla", "Gomito", "Polso e mano", "Bacino", "Anca", "Ginocchio", "Caviglia e piede", "Generale"];
 
-// "let" crea un nome il cui valore può cambiare. Qui metteremo le schede lette dal file JSON.
-let schede = [];
+// "let" crea un nome il cui valore può cambiare.
+let schede = [];                       // tutte le schede lette dai file
+let sezioneScelta = "Tutte";           // la sezione selezionata
+let distrettoScelto = "Tutti";         // il distretto selezionato
+let preferiti = leggiPreferiti();      // i codici delle schede preferite
 
-// Il distretto scelto dall'utente. "Tutti" significa nessun filtro.
-let distrettoScelto = "Tutti";
-
-// Prendiamo dalla pagina gli elementi che ci servono, cercandoli per "id".
+// Elementi della pagina che ci servono, cercati per "id".
 const campoRicerca = document.getElementById("ricerca");             // il campo di ricerca
+const elencoSezioni = document.getElementById("elenco-sezioni");     // l'elenco delle sezioni
 const elencoDistretti = document.getElementById("elenco-distretti"); // l'elenco dei distretti
-const elencoSchede = document.getElementById("elenco-schede");       // il contenitore delle schede
-const conteggio = document.getElementById("conteggio");              // la scritta "3 schede"
+const elencoSchede = document.getElementById("elenco-schede");       // l'elenco dei titoli
+const conteggio = document.getElementById("conteggio");              // la scritta "19 schede"
+const dettaglio = document.getElementById("dettaglio");              // il pannello della scheda
 
 
-// ===== 2. PICCOLI AIUTANTI =====
-// Una "funzione" è un blocco di istruzioni con un nome, che si può riusare.
+// ===== 2. PREFERITI =====
+// Restano nella memoria di questo browser ("localStorage"): non vengono inviati a nessuno.
 
-// Crea un elemento della pagina, per esempio crea("p", "Ciao") crea un paragrafo.
-function crea(tag, testo, classe) {
-  const elemento = document.createElement(tag);  // crea l'elemento
-  if (testo) elemento.textContent = testo;       // se c'è un testo, lo inserisce (come testo, mai come codice)
-  if (classe) elemento.className = classe;       // se c'è una classe CSS, la assegna
-  return elemento;                               // restituisce l'elemento pronto
+// Legge i preferiti salvati.
+function leggiPreferiti() {
+  try {                                                        // prova a leggere
+    const letti = JSON.parse(localStorage.getItem("preferiti")); // trasforma il testo in un elenco
+    return Array.isArray(letti) ? letti : [];                  // se non è un elenco, parte da vuoto
+  } catch (errore) {                                           // se la memoria non è disponibile
+    return [];                                                 // parte da un elenco vuoto
+  }
 }
 
-// Crea un elenco puntato partendo da una lista di frasi.
-function creaElenco(frasi) {
-  const ul = crea("ul");                                  // crea l'elenco vuoto
-  frasi.forEach((frase) => ul.append(crea("li", frase))); // aggiunge un punto per ogni frase
-  return ul;                                              // restituisce l'elenco
+// Aggiunge o toglie una scheda dai preferiti.
+function cambiaPreferito(id) {
+  preferiti = preferiti.includes(id)                           // c'è già?
+    ? preferiti.filter((p) => p !== id)                        // sì: la toglie
+    : [...preferiti, id];                                      // no: la aggiunge
+  try {                                                        // prova a salvare
+    localStorage.setItem("preferiti", JSON.stringify(preferiti)); // salva come testo
+  } catch (errore) {                                           // se non è possibile
+    console.error(errore);                                     // lo scrive nella console (tasto F12)
+  }
 }
+
+
+// ===== 3. RICERCA E FILTRI =====
 
 // Rende confrontabili due testi: minuscolo e senza accenti ("Età" diventa "eta").
 function semplifica(testo) {
@@ -43,232 +66,182 @@ function semplifica(testo) {
     .replace(/[\u0300-\u036f]/g, "");  // cancella gli accenti
 }
 
-// Trasforma la data 2026-12-24 in 24/12/2026.
-function dataItaliana(data) {
-  return data.split("-").reverse().join("/"); // divide ai trattini, inverte, riunisce con le barre
+// Prepara una volta sola il testo in cui cercare, per ogni scheda.
+function testoRicerca(s) {
+  return semplifica([
+    s.titolo, s.categoria, s.sezione, s.distretto, s.definizione,         // campi principali
+    ...s.paroleChiave,                                                    // sinonimi
+    ...s.criteri.map((c) => c.nome + " " + c.testo),                      // criteri
+    ...(s.immagini || []).flatMap((m) => m.punti.map((p) => p.nome)),     // strutture nelle figure
+    ...(s.equivalenze ? s.equivalenze.farmaci.map((f) => f.nome) : []),   // farmaci del convertitore
+  ].join(" "));
+}
+
+// Dice se una scheda appartiene alla sezione indicata.
+function inSezione(s, sezione) {
+  if (sezione === "Tutte") return true;                       // "Tutte" le comprende tutte
+  if (sezione === "Preferiti") return preferiti.includes(s.id); // i preferiti
+  return s.sezione === sezione;                               // altrimenti confronta il nome
+}
+
+// Restituisce le schede che rispettano sezione, distretto e ricerca.
+function trovaSchede() {
+  const parole = semplifica(campoRicerca.value).split(/\s+/).filter(Boolean); // parole cercate, senza vuoti
+  return schede.filter((s) =>                                 // tiene solo le schede che...
+    inSezione(s, sezioneScelta)                               // ...sono nella sezione
+    && (distrettoScelto === "Tutti" || s.distretto === distrettoScelto) // ...e nel distretto
+    && parole.every((p) => s.testo.includes(p)));             // ...e contengono tutte le parole
 }
 
 
-// ===== 3. RICERCA E FILTRO =====
+// ===== 4. NAVIGAZIONE =====
 
-// Dice se una scheda contiene tutte le parole cercate.
-function corrisponde(scheda, ricerca) {
-  const testo = semplifica([               // unisce in un solo testo i campi in cui cercare
-    scheda.titolo,                         // il titolo
-    scheda.categoria,                      // classificazione, test clinico...
-    scheda.distretto,                      // il distretto
-    scheda.definizione,                    // la definizione
-    ...scheda.paroleChiave,                // i sinonimi ("..." apre la lista e ne prende ogni voce)
-    ...scheda.criteri.map((c) => c.testo), // il testo di ogni criterio
-    ...(scheda.immagini || []).flatMap((m) => m.punti.map((p) => p.nome)) // i nomi delle strutture nelle figure, se ci sono
-  ].join(" "));                            // separa i pezzi con uno spazio
-  const parole = semplifica(ricerca).split(/\s+/).filter(Boolean); // divide la ricerca in parole, scartando i vuoti
-  return parole.every((parola) => testo.includes(parola));         // vero solo se ci sono tutte
-}
-
-
-// ===== 4. DISEGNO DEI DISTRETTI =====
-
-// Riempie l'elenco dei distretti.
-function mostraDistretti() {
-  elencoDistretti.replaceChildren();              // svuota l'elenco
-  ["Tutti", ...DISTRETTI].forEach((nome) => {     // ripete per "Tutti" e per ogni distretto
-    const quante = nome === "Tutti"               // conta le schede:
-      ? schede.length                             // se è "Tutti", il totale
-      : schede.filter((s) => s.distretto === nome).length; // altrimenti solo quelle del distretto
-    const pulsante = crea("button");              // crea il pulsante
-    pulsante.type = "button";                     // un pulsante semplice, che non invia moduli
-    pulsante.append(crea("span", nome), crea("span", String(quante))); // ci mette nome e numero
-    pulsante.setAttribute("aria-pressed", String(nome === distrettoScelto)); // segnala se è quello scelto
-    pulsante.addEventListener("click", () => {    // cosa fare quando si clicca:
-      distrettoScelto = nome;                     // ricorda la scelta
-      elencoDistretti.querySelectorAll("button").forEach((b) => { // per ogni pulsante...
-        b.setAttribute("aria-pressed", String(b === pulsante));   // ...evidenzia solo quello cliccato
-      });
-      mostraSchede();                             // ridisegna le schede
+// Crea i pulsanti di un elenco. "alClic" riceve il nome della voce cliccata.
+function creaVoci(elenco, nomi, alClic) {
+  elenco.replaceChildren(...nomi.map((nome) => {              // per ogni nome
+    const pulsante = crea("button");                          // crea il pulsante
+    pulsante.type = "button";                                 // un pulsante semplice
+    pulsante.dataset.nome = nome;                             // ricorda a quale voce corrisponde
+    pulsante.append(crea("span", nome), crea("span"));        // nome e spazio per il numero
+    pulsante.addEventListener("click", () => {                // al clic:
+      alClic(nome);                                           // registra la scelta
+      aggiorna();                                             // aggiorna la pagina
     });
-    const riga = crea("li");                      // crea la riga dell'elenco
-    riga.append(pulsante);                        // ci mette il pulsante
-    elencoDistretti.append(riga);                 // aggiunge la riga alla pagina
+    const riga = crea("li");                                  // riga dell'elenco
+    riga.append(pulsante);                                    // con il pulsante
+    return riga;                                              // la restituisce
+  }));
+}
+
+// Aggiorna numeri ed evidenziazione di un elenco.
+function aggiornaVoci(elenco, scelta, conta) {
+  elenco.querySelectorAll("button").forEach((b) => {          // per ogni pulsante
+    b.lastElementChild.textContent = String(conta(b.dataset.nome)); // scrive il numero
+    b.setAttribute("aria-pressed", String(b.dataset.nome === scelta)); // evidenzia quello scelto
   });
 }
 
 
-// ===== 5. DISEGNO DI UNA SCHEDA =====
+// ===== 5. ELENCO DEI TITOLI =====
 
-// Crea la tabella di sensibilità e specificità.
-function creaTabella(righe) {
-  const contenitore = crea("div", "", "tabella");  // contenitore che può scorrere di lato
-  const tabella = crea("table");                   // la tabella
-  const testa = crea("tr");                        // la riga delle intestazioni
-  ["Studio", "Sensibilità (IC 95%)", "Specificità (IC 95%)"].forEach((titolo) => { // per ogni intestazione
-    const cella = crea("th", titolo);              // crea la cella
-    cella.scope = "col";                           // dichiara che descrive una colonna
-    testa.append(cella);                           // la aggiunge alla riga
-  });
-  tabella.append(testa);                           // mette le intestazioni nella tabella
-  righe.forEach((r) => {                           // per ogni studio
-    const riga = crea("tr");                       // crea una riga
-    riga.append(crea("td", r.studio), crea("td", r.sensibilita), crea("td", r.specificita)); // tre celle
-    tabella.append(riga);                          // aggiunge la riga
-  });
-  contenitore.append(tabella);                     // mette la tabella nel contenitore
-  return contenitore;                              // restituisce tutto
+// Crea il collegamento a una scheda.
+function creaCollegamento(s) {
+  const voce = crea("a", s.titolo, s.sezione === "Emergenze" ? "voce emergenza" : "voce"); // rosso se è un'emergenza
+  voce.href = "#" + s.id;                                     // l'indirizzo della scheda
+  voce.append(crea("small", s.distretto + (preferiti.includes(s.id) ? ", nei preferiti" : ""))); // distretto e preferito
+  if (location.hash === "#" + s.id) voce.setAttribute("aria-current", "page"); // evidenzia quella aperta
+  return voce;                                                // restituisce il collegamento
 }
 
-// Crea l'elenco delle fonti con i collegamenti.
-function creaFonti(fonti) {
-  const ul = crea("ul");                            // elenco vuoto
-  fonti.forEach((fonte) => {                        // per ogni fonte
-    const riga = crea("li", fonte.testo + " ");     // scrive la citazione
-    if (fonte.url) {                                // se c'è un indirizzo
-      const link = crea("a", "Apri la fonte");      // crea il collegamento
-      link.href = fonte.url;                        // imposta l'indirizzo
-      link.target = "_blank";                       // lo apre in una nuova scheda
-      link.rel = "noopener noreferrer";             // misura di sicurezza per i siti esterni
-      link.setAttribute("aria-label", "Apri la fonte: " + fonte.testo); // descrizione per i lettori di schermo
-      riga.append(link);                            // lo aggiunge alla riga
-    }
-    if (!fonte.consultata) {                        // "!" significa "non": se non è stata letta direttamente
-      riga.append(crea("strong", "DA VERIFICARE: originale non consultato.")); // lo segnala
-    }
-    ul.append(riga);                                // aggiunge la riga all'elenco
-  });
-  return ul;                                        // restituisce l'elenco
-}
+// Ridisegna numeri ed elenco.
+function aggiorna() {
+  aggiornaVoci(elencoSezioni, sezioneScelta, (n) => schede.filter((s) => inSezione(s, n)).length); // sezioni
+  aggiornaVoci(elencoDistretti, distrettoScelto, (n) => schede.filter((s) =>                       // distretti...
+    inSezione(s, sezioneScelta) && (n === "Tutti" || s.distretto === n)).length);                  // ...della sezione scelta
 
-// Crea una figura: immagine, numeri sulle strutture ed elenco dei nomi.
-function creaFigura(dati) {
-  const figura = crea("figure", "", "figura");       // "figure" raccoglie un'immagine e la sua descrizione
-  figura.append(crea("figcaption", dati.titolo));    // il titolo della figura
+  const trovate = trovaSchede();                              // le schede da mostrare
+  const gruppi = SEZIONI                                      // le divide per sezione
+    .map((sez) => ({ nome: sez.nome, voci: trovate.filter((s) => s.sezione === sez.nome) })) // nome e schede
+    .filter((g) => g.voci.length > 0);                        // scarta le sezioni vuote
+  elencoSchede.replaceChildren(...gruppi.flatMap((g) =>       // per ogni gruppo:
+    [crea("h3", g.nome), ...g.voci.map(creaCollegamento)]));  // titolo e collegamenti
 
-  const quadro = crea("div", "", "quadro");          // riquadro su cui posare i numeri
-  const immagine = crea("img");                      // l'immagine
-  immagine.src = "immagini/" + dati.file;            // dove si trova il file
-  immagine.alt = dati.descrizione;                   // descrizione per chi non può vedere l'immagine
-  immagine.loading = "lazy";                         // la carica solo quando serve
-  quadro.append(immagine);                           // la mette nel riquadro
-
-  const nomi = crea("ol");                           // elenco numerato dei nomi
-  dati.punti.forEach((p, i) => {                     // per ogni punto ("i" parte da 0)
-    const punto = crea("span", String(i + 1), "punto"); // crea il numero: i + 1, così si parte da 1
-    punto.style.left = p.x + "%";                    // distanza dal bordo sinistro, in percentuale
-    punto.style.top = p.y + "%";                     // distanza dal bordo superiore, in percentuale
-    punto.setAttribute("aria-hidden", "true");       // i lettori di schermo usano l'elenco, non i numeri
-    quadro.append(punto);                            // lo posa sull'immagine
-    nomi.append(crea("li", p.nome));                 // aggiunge il nome all'elenco
-  });
-
-  const casella = crea("input");                     // casella da spuntare
-  casella.type = "checkbox";                         // tipo: casella
-  casella.checked = true;                            // all'inizio è spuntata
-  casella.addEventListener("change", () => {         // quando cambia:
-    quadro.classList.toggle("senza-numeri", !casella.checked); // nasconde o mostra i numeri
-  });
-  const etichetta = crea("label", "", "mostra-numeri"); // etichetta cliccabile
-  etichetta.append(casella, " Mostra i numeri");     // casella e testo insieme
-
-  const credito = crea("p", dati.credito + " ", "credito"); // autore e licenza
-  const link = crea("a", "Pagina dell'immagine");    // collegamento alla pagina di origine
-  link.href = dati.url;                              // il suo indirizzo
-  link.target = "_blank";                            // si apre in una nuova scheda
-  link.rel = "noopener noreferrer";                  // misura di sicurezza per i siti esterni
-  credito.append(link);                              // lo aggiunge al credito
-
-  const legenda = crea("div", "", "legenda");        // colonna accanto all'immagine
-  legenda.append(etichetta, nomi, crea("p", dati.nota), credito); // casella, nomi, nota e credito
-  const corpo = crea("div", "", "figura-corpo");     // affianca immagine e legenda
-  corpo.append(quadro, legenda);                     // le mette insieme
-  figura.append(corpo);                              // completa la figura
-  return figura;                                     // la restituisce
-}
-
-// Crea una scheda completa.
-function creaScheda(scheda) {
-  const dettagli = crea("details", "", "scheda");    // "details" si apre e si chiude da solo
-  const riassunto = crea("summary");                 // la parte sempre visibile
-  riassunto.append(crea("h2", scheda.titolo));       // il titolo
-  riassunto.append(crea("span", scheda.categoria + ", " + scheda.distretto.toLowerCase(), "tipo")); // tipo e distretto
-  const corpo = crea("div", "", "contenuto");        // la parte che si apre
-
-  corpo.append(crea("h3", "Definizione"), crea("p", scheda.definizione)); // la definizione
-
-  if (scheda.immagini) {                             // solo se la scheda ha immagini
-    scheda.immagini.forEach((dati) => corpo.append(creaFigura(dati))); // aggiunge ogni figura
-  }
-
-  const criteri = crea("dl", "", "criteri");         // "dl" è un elenco di nomi e descrizioni
-  scheda.criteri.forEach((c) => {                    // per ogni criterio
-    criteri.append(crea("dt", c.nome), crea("dd", c.testo)); // aggiunge nome e descrizione
-  });
-  corpo.append(crea("h3", scheda.titoloCriteri), criteri); // titolo ("Criteri" o "Esecuzione") ed elenco
-
-  corpo.append(crea("h3", "Interpretazione"), creaElenco(scheda.interpretazione)); // l'interpretazione
-
-  if (scheda.accuratezza) {                          // solo se ci sono sensibilità e specificità
-    corpo.append(crea("h3", "Sensibilità e specificità"), creaTabella(scheda.accuratezza)); // la tabella
-  }
-
-  corpo.append(crea("h3", "Limiti"), creaElenco(scheda.limiti)); // i limiti
-
-  if (scheda.daVerificare.length > 0) {              // solo se c'è qualcosa da verificare
-    const riquadro = crea("div", "", "da-verificare"); // il riquadro color iodio
-    riquadro.append(crea("h3", "DA VERIFICARE"), creaElenco(scheda.daVerificare)); // titolo ed elenco
-    corpo.append(riquadro);                          // lo aggiunge alla scheda
-  }
-
-  corpo.append(crea("h3", "Fonti"), creaFonti(scheda.fonti)); // le fonti
-
-  const nota = crea("div", "", "nota-scheda");       // la nota finale
-  nota.append(crea("p", "Data di verifica: " + dataItaliana(scheda.dataVerifica) + ". " + scheda.statoVerifica)); // data e stato
-  nota.append(crea("p", "Contenuto di studio: non sostituisce la decisione clinica.")); // avvertenza
-  corpo.append(nota);                                // la aggiunge in fondo
-
-  dettagli.append(riassunto, corpo);                 // unisce parte visibile e parte apribile
-  return dettagli;                                   // restituisce la scheda
-}
-
-
-// ===== 6. DISEGNO DELL'ELENCO =====
-
-// Mostra le schede che rispettano distretto e ricerca.
-function mostraSchede() {
-  const ricerca = campoRicerca.value.trim();         // il testo scritto, senza spazi ai lati
-  const trovate = schede.filter((s) =>               // tiene solo le schede che...
-    (distrettoScelto === "Tutti" || s.distretto === distrettoScelto) // ...sono del distretto scelto ("||" = oppure)
-    && corrisponde(s, ricerca)                       // ...e contengono le parole ("&&" = e)
-  );
-  elencoSchede.replaceChildren(...trovate.map(creaScheda)); // sostituisce le schede nella pagina
-
-  if (trovate.length === 0) {                        // se non ha trovato nulla, spiega cosa fare
-    conteggio.textContent = ricerca                  // se c'era una ricerca:
-      ? "Nessuna scheda trovata. Prova con meno parole o scegli «Tutti» tra i distretti."
-      : "Non ci sono ancora schede per questo distretto."; // altrimenti il distretto è vuoto
-  } else {                                           // altrimenti scrive quante sono
+  if (trovate.length > 0) {                                   // se ha trovato qualcosa
     conteggio.textContent = trovate.length === 1 ? "1 scheda" : trovate.length + " schede"; // singolare o plurale
+  } else if (sezioneScelta === "Preferiti" && preferiti.length === 0) { // preferiti ancora vuoti
+    conteggio.textContent = "Non hai ancora preferiti. Apri una scheda e scegli «Aggiungi ai preferiti».";
+  } else if (campoRicerca.value.trim() !== "") {              // ricerca senza risultati
+    conteggio.textContent = "Nessuna scheda trovata. Prova con meno parole, o scegli «Tutte» e «Tutti».";
+  } else {                                                    // combinazione senza schede
+    conteggio.textContent = "Non ci sono ancora schede per questa scelta.";
   }
-  if (trovate.length === 1) {                        // se ce n'è una sola
-    elencoSchede.firstElementChild.open = true;      // la apre subito
+}
+
+
+// ===== 6. SCHEDA APERTA E PAGINA INIZIALE =====
+
+// Crea la pagina iniziale con i collegamenti rapidi.
+function creaIniziale() {
+  const pagina = document.createDocumentFragment();           // contenitore provvisorio
+  pagina.append(crea("h1", "Consultazione rapida"));          // titolo
+  pagina.append(crea("p", "Scegli una scheda dall'elenco, oppure parti da qui.", "tipo")); // spiegazione
+  ["Emergenze", "Regole per il PS", "Calcolatori"].forEach((nome) => { // le sezioni da avere subito a portata
+    const griglia = crea("div", "", "scorciatoie");           // griglia dei collegamenti
+    griglia.append(...schede.filter((s) => s.sezione === nome).map(creaCollegamento)); // uno per scheda
+    pagina.append(crea("h2", nome), griglia);                 // titolo e griglia
+  });
+  return pagina;                                              // la restituisce
+}
+
+// Mostra la scheda indicata nell'indirizzo (la parte dopo #), oppure la pagina iniziale.
+function mostraDettaglio(spostaLettura) {
+  const id = decodeURIComponent(location.hash.slice(1));      // toglie il cancelletto
+  const scheda = schede.find((s) => s.id === id);             // cerca la scheda
+  document.body.classList.toggle("scheda-aperta", Boolean(scheda)); // serve agli schermi piccoli
+  document.title = scheda ? scheda.titolo + " - Ortopedia Studio" : "Ortopedia Studio"; // titolo della linguetta
+  if (!scheda) {                                              // nessuna scheda aperta
+    dettaglio.replaceChildren(creaIniziale());                // pagina iniziale
+    return;                                                   // ha finito
+  }
+  dettaglio.replaceChildren(creaScheda(scheda, preferiti.includes(id), () => { // disegna la scheda
+    cambiaPreferito(id);                                      // al clic sui preferiti: salva
+    const stella = dettaglio.querySelector(".pulsante");      // il pulsante
+    const ora = preferiti.includes(id);                       // è nei preferiti adesso?
+    stella.textContent = ora ? "Nei preferiti" : "Aggiungi ai preferiti"; // aggiorna il testo
+    stella.setAttribute("aria-pressed", String(ora));         // e lo stato
+    aggiorna();                                               // aggiorna elenco e numeri
+  }));
+  if (spostaLettura) {                                        // se la scheda è stata aperta con un clic
+    window.scrollTo(0, 0);                                    // torna in cima
+    dettaglio.querySelector("h1").focus({ preventScroll: true }); // i lettori di schermo partono dal titolo
   }
 }
 
 
 // ===== 7. AVVIO =====
 
-// Legge il file dei contenuti e avvia la pagina. "async" = può aspettare una risposta.
+// Legge un file di schede e segna a quale sezione appartengono.
+async function leggiSezione(sezione) {
+  const risposta = await fetch("dati/" + sezione.file + ".json"); // chiede il file e aspetta
+  if (!risposta.ok) throw new Error("File mancante: " + sezione.file + ".json"); // se manca, segnala l'errore
+  const lette = await risposta.json().catch(() => {           // trasforma il testo in dati
+    throw new Error("Errore di scrittura in " + sezione.file + ".json"); // se il JSON è sbagliato
+  });
+  return lette.map((s) => ({ ...s, sezione: sezione.nome })); // aggiunge il nome della sezione
+}
+
+// Carica tutto e avvia la pagina.
 async function avvia() {
-  try {                                              // prova a fare quanto segue
-    const risposta = await fetch("dati/schede.json"); // chiede il file e aspetta ("await")
-    if (!risposta.ok) throw new Error("File non trovato"); // se il file manca, segnala l'errore
-    schede = await risposta.json();                  // trasforma il testo JSON in dati utilizzabili
-    mostraDistretti();                               // disegna i distretti
-    mostraSchede();                                  // disegna le schede
-    campoRicerca.addEventListener("input", mostraSchede); // a ogni lettera scritta, aggiorna le schede
-  } catch (errore) {                                 // se qualcosa va storto
-    conteggio.textContent = location.protocol === "file:" // se la pagina è stata aperta con un doppio clic:
+  try {                                                       // prova a fare quanto segue
+    schede = (await Promise.all(SEZIONI.map(leggiSezione))).flat(); // legge tutti i file insieme
+    schede.forEach((s) => { s.testo = testoRicerca(s); });    // prepara il testo per la ricerca
+    creaVoci(elencoSezioni, ["Tutte", "Preferiti", ...SEZIONI.map((s) => s.nome)], (n) => { sezioneScelta = n; }); // sezioni
+    creaVoci(elencoDistretti, ["Tutti", ...DISTRETTI], (n) => { distrettoScelto = n; }); // distretti
+    aggiorna();                                               // disegna l'elenco
+    mostraDettaglio(false);                                   // disegna scheda o pagina iniziale
+
+    campoRicerca.addEventListener("input", () => {            // mentre scrivi nella ricerca:
+      if (document.body.classList.contains("scheda-aperta")   // se una scheda è aperta...
+          && window.matchMedia("(max-width: 1080px)").matches) { // ...su uno schermo piccolo
+        history.pushState(null, "", "#");                     // torna all'elenco
+        mostraDettaglio(false);                               // e lo mostra
+      }
+      aggiorna();                                             // aggiorna i risultati
+    });
+    campoRicerca.addEventListener("keydown", (evento) => {    // tasti premuti nella ricerca
+      const prima = elencoSchede.querySelector("a");          // il primo risultato
+      if (evento.key === "Enter" && prima && campoRicerca.value.trim()) location.hash = prima.hash; // Invio lo apre
+    });
+    window.addEventListener("hashchange", () => {             // quando cambia la parte dopo #:
+      aggiorna();                                             // evidenzia il titolo giusto
+      mostraDettaglio(true);                                  // mostra la scheda
+    });
+  } catch (errore) {                                          // se qualcosa va storto
+    document.body.classList.remove("scheda-aperta");          // mostra l'elenco, dove c'è il messaggio
+    conteggio.textContent = location.protocol === "file:"     // pagina aperta con un doppio clic?
       ? "Le schede non si caricano aprendo il file con un doppio clic. Apri la pagina con Live Server da VS Code."
-      : "Impossibile leggere le schede. Controlla che dati/schede.json esista e non contenga errori di scrittura.";
-    console.error(errore);                           // scrive i dettagli tecnici nella console del browser (tasto F12)
+      : "Impossibile leggere le schede. " + errore.message + ".";
+    console.error(errore);                                    // dettagli tecnici nella console (tasto F12)
   }
 }
 

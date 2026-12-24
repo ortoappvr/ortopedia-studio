@@ -1,0 +1,294 @@
+[
+  {
+    "id": "test-neer",
+    "titolo": "Test di Neer (spalla)",
+    "categoria": "Test clinico",
+    "distretto": "Spalla",
+    "paroleChiave": [
+      "conflitto subacromiale",
+      "impingement",
+      "cuffia dei rotatori",
+      "sovraspinato"
+    ],
+    "definizione": "Riproduce il dolore del conflitto subacromiale sollevando il braccio. Da non confondere con la classificazione di Neer.",
+    "titoloCriteri": "Esecuzione",
+    "criteri": [
+      { "nome": "1. Posizione", "testo": "Paziente seduto o in piedi. L'esaminatore sta di fianco o dietro." },
+      { "nome": "2. Scapola", "testo": "Con una mano stabilizzare la scapola." },
+      { "nome": "3. Braccio", "testo": "Con l'altra mano mettere il braccio in rotazione interna." },
+      { "nome": "4. Movimento", "testo": "Sollevare passivamente il braccio in avanti, fino alla massima elevazione." }
+    ],
+    "interpretazione": [
+      "Positivo: dolore nella parte anteriore della spalla.",
+      "Un dolore posteriore può indicare un conflitto interno."
+    ],
+    "accuratezza": [
+      { "studio": "Hegedus 2012, metanalisi", "sensibilita": "72%", "specificita": "60%" }
+    ],
+    "limiti": [
+      "La revisione consultata sconsiglia di fare diagnosi con un solo test della spalla: vanno combinati con anamnesi ed esame completo.",
+      "Può essere positivo anche nel conflitto interno, non solo in quello subacromiale."
+    ],
+    "daVerificare": [
+      "Intervalli di confidenza: non riportati nel riassunto consultato."
+    ],
+    "fonti": [
+      { "testo": "Hegedus EJ, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med. 2012;46(14):964-978. PMID 22773322 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/22773322/", "consultata": true },
+      { "testo": "Shoulder Impingement Syndrome. StatPearls, NCBI Bookshelf (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK554518/", "consultata": true },
+      { "testo": "Internal Impingement of the Shoulder: A Risk of False Positive Test Outcomes in External Impingement Tests? (riassunto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5585665/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "test-hawkins",
+    "titolo": "Test di Hawkins-Kennedy",
+    "categoria": "Test clinico",
+    "distretto": "Spalla",
+    "paroleChiave": [
+      "conflitto subacromiale",
+      "impingement",
+      "cuffia dei rotatori",
+      "sovraspinato"
+    ],
+    "definizione": "Riproduce il dolore del conflitto subacromiale ruotando internamente il braccio flesso a 90°.",
+    "titoloCriteri": "Esecuzione",
+    "criteri": [
+      { "nome": "1. Posizione", "testo": "Paziente seduto o in piedi." },
+      { "nome": "2. Braccio", "testo": "Portare la spalla a 90° di flessione in avanti e il gomito a 90° di flessione." },
+      { "nome": "3. Movimento", "testo": "Ruotare passivamente la spalla verso l'interno." }
+    ],
+    "interpretazione": [
+      "Positivo: dolore alla spalla durante la rotazione interna."
+    ],
+    "accuratezza": [
+      { "studio": "Hegedus 2012, metanalisi", "sensibilita": "79%", "specificita": "59%" }
+    ],
+    "limiti": [
+      "La revisione consultata sconsiglia di fare diagnosi con un solo test della spalla: vanno combinati con anamnesi ed esame completo.",
+      "Può essere positivo anche nel conflitto interno, non solo in quello subacromiale."
+    ],
+    "daVerificare": [
+      "Accuratezza: un'altra metanalisi riporta valori diversi (sensibilità 58%, specificità 67%)."
+    ],
+    "fonti": [
+      { "testo": "Hegedus EJ, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Br J Sports Med. 2012;46(14):964-978. PMID 22773322 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/22773322/", "consultata": true },
+      { "testo": "Comprehensive Shoulder Evaluation Strategies. StatPearls, NCBI Bookshelf (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK538309/", "consultata": true },
+      { "testo": "Internal Impingement of the Shoulder: A Risk of False Positive Test Outcomes in External Impingement Tests? (riassunto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5585665/", "consultata": true },
+      { "testo": "Metanalisi sui test clinici di spalla, PMC5267375 (riassunto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5267375", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "test-phalen",
+    "titolo": "Test di Phalen",
+    "categoria": "Test clinico",
+    "distretto": "Polso e mano",
+    "paroleChiave": [
+      "tunnel carpale",
+      "nervo mediano",
+      "parestesie",
+      "STC"
+    ],
+    "definizione": "Provoca i sintomi della sindrome del tunnel carpale mantenendo il polso in flessione.",
+    "titoloCriteri": "Esecuzione",
+    "criteri": [
+      { "nome": "1. Posizione", "testo": "Il paziente appoggia tra loro i dorsi delle mani, con i polsi in flessione massima." },
+      { "nome": "2. Tempo", "testo": "Mantenere la posizione fino a 60 secondi." },
+      { "nome": "3. Domanda", "testo": "Chiedere se e dove compaiono formicolio, intorpidimento o dolore." }
+    ],
+    "interpretazione": [
+      "Positivo: compaiono parestesie nel territorio del nervo mediano, cioè pollice, indice e medio."
+    ],
+    "accuratezza": [
+      { "studio": "Dabbagh 2023, metanalisi", "sensibilita": "57% (44-68)", "specificita": "67% (52-79)" }
+    ],
+    "limiti": [
+      "L'accuratezza varia molto tra gli studi: sensibilità dal 12% al 92%.",
+      "Da solo non basta: gli autori consigliano di combinarlo con esame sensitivo-motorio, diagramma della mano e questionari."
+    ],
+    "daVerificare": [],
+    "fonti": [
+      { "testo": "Dabbagh A, et al. Diagnostic Test Accuracy of Provocative Maneuvers for the Diagnosis of Carpal Tunnel Syndrome. Phys Ther. 2023;103(6). doi:10.1093/ptj/pzad029 (riassunto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10294560", "consultata": true },
+      { "testo": "Phalen test positive. MedGen, NCBI (estratto).", "url": "https://www.ncbi.nlm.nih.gov/medgen/660310", "consultata": true },
+      { "testo": "Accuracy of Provocative Tests for Carpal Tunnel Syndrome (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8991863/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "test-tinel",
+    "titolo": "Segno di Tinel al polso",
+    "categoria": "Test clinico",
+    "distretto": "Polso e mano",
+    "paroleChiave": [
+      "tunnel carpale",
+      "nervo mediano",
+      "percussione",
+      "parestesie",
+      "STC"
+    ],
+    "definizione": "Provoca i sintomi della sindrome del tunnel carpale percuotendo il nervo mediano al polso.",
+    "titoloCriteri": "Esecuzione",
+    "criteri": [
+      { "nome": "1. Posizione", "testo": "Polso appoggiato, con il palmo verso l'alto." },
+      { "nome": "2. Percussione", "testo": "Percuotere in modo rapido e ripetuto la faccia volare del polso, sopra il nervo mediano." },
+      { "nome": "3. Domanda", "testo": "Chiedere se compaiono sensazioni verso le dita." }
+    ],
+    "interpretazione": [
+      "Positivo: formicolio o scossa nel territorio del nervo mediano."
+    ],
+    "accuratezza": [
+      { "studio": "Dabbagh 2023, metanalisi", "sensibilita": "45% (34-57)", "specificita": "78% (60-89)" }
+    ],
+    "limiti": [
+      "Un segno negativo non esclude la diagnosi: la sensibilità è bassa.",
+      "L'accuratezza varia molto tra gli studi: sensibilità dal 17% al 97%."
+    ],
+    "daVerificare": [],
+    "fonti": [
+      { "testo": "Dabbagh A, et al. Diagnostic Test Accuracy of Provocative Maneuvers for the Diagnosis of Carpal Tunnel Syndrome. Phys Ther. 2023;103(6). doi:10.1093/ptj/pzad029 (riassunto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10294560", "consultata": true },
+      { "testo": "Median Nerve Injury. StatPearls, NCBI Bookshelf (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK553109/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "lachman",
+    "titolo": "Test di Lachman",
+    "categoria": "Test clinico",
+    "distretto": "Ginocchio",
+    "paroleChiave": [
+      "LCA",
+      "ACL",
+      "legamento crociato anteriore",
+      "instabilità",
+      "lassità",
+      "trauma distorsivo"
+    ],
+    "definizione": "Valuta l'integrità del legamento crociato anteriore (LCA) misurando quanto la tibia trasla in avanti rispetto al femore.",
+    "titoloCriteri": "Esecuzione",
+    "criteri": [
+      { "nome": "1. Posizione", "testo": "Paziente supino, con la muscolatura della coscia rilassata." },
+      { "nome": "2. Ginocchio", "testo": "Flettere il ginocchio a 20-30°, con l'arto in lieve rotazione esterna." },
+      { "nome": "3. Femore", "testo": "Con una mano afferrare e stabilizzare il femore distale." },
+      { "nome": "4. Tibia", "testo": "Con l'altra mano afferrare la tibia prossimale, con il pollice sulla tuberosità tibiale." },
+      { "nome": "5. Trazione", "testo": "Portare la tibia in avanti tenendo fermo il femore. Valutare quanto si sposta e come si arresta." },
+      { "nome": "6. Confronto", "testo": "Ripetere allo stesso modo sul ginocchio sano." }
+    ],
+    "interpretazione": [
+      "Positivo: traslazione anteriore maggiore rispetto al lato sano e assenza di un arresto netto.",
+      "Arresto di tipo A: netto e duro. Arresto di tipo B: molle o assente."
+    ],
+    "accuratezza": [
+      { "studio": "Benjaminse 2006, metanalisi", "sensibilita": "85% (83-87)", "specificita": "94% (92-95)" },
+      { "studio": "Sokal 2022, metanalisi: tutte le lesioni", "sensibilita": "81% (73-87)", "specificita": "85% (73-92)" },
+      { "studio": "Sokal 2022: lesioni complete", "sensibilita": "68% (54-79)", "specificita": "79% (51-93)" }
+    ],
+    "limiti": [
+      "La metanalisi del 2022 conclude che l'accuratezza del test era stata sovrastimata in passato.",
+      "La contrazione dei muscoli flessori, per dolore o difesa, può nascondere la lassità.",
+      "Una lesione del crociato posteriore può falsare il risultato: la tibia parte già spostata all'indietro."
+    ],
+    "daVerificare": [
+      "Gradi in millimetri (1+, 2+, 3+): le fonti usano limiti diversi, quindi non sono stati inseriti."
+    ],
+    "fonti": [
+      { "testo": "Benjaminse A, Gokeler A, van der Schans CP. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. J Orthop Sports Phys Ther. 2006;36(5):267-288. PMID 16715828 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/16715828/", "consultata": true },
+      { "testo": "Sokal PA, Norris R, Maddox TW, Oldershaw RA. The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated. Knee Surg Sports Traumatol Arthrosc. 2022;30(10):3287-3303. PMID 35150292.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9464183/", "consultata": true },
+      { "testo": "Lachman Test. StatPearls, NCBI Bookshelf (estratti).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK554415/", "consultata": true },
+      { "testo": "Anterior Cruciate Ligament Knee Injury. StatPearls, NCBI Bookshelf (estratti).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/", "consultata": true },
+      { "testo": "The influence of anesthesia-body mass index and chronicity of the injury on the reliability of diagnostic tests for anterior cruciate ligament rupture (estratto: posizione delle mani).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8743609/", "consultata": true },
+      { "testo": "Torg JS, Conrad W, Kalen V. Clinical diagnosis of anterior cruciate ligament instability in the athlete. Am J Sports Med. 1976;4(2):84-93.", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "cassetto-anteriore",
+    "titolo": "Cassetto anteriore (ginocchio)",
+    "categoria": "Test clinico",
+    "distretto": "Ginocchio",
+    "paroleChiave": [
+      "LCA",
+      "ACL",
+      "legamento crociato anteriore",
+      "instabilità",
+      "lassità"
+    ],
+    "definizione": "Valuta il legamento crociato anteriore tirando in avanti la tibia con il ginocchio flesso a 90°.",
+    "titoloCriteri": "Esecuzione",
+    "criteri": [
+      { "nome": "1. Posizione", "testo": "Paziente supino, ginocchio flesso a 90° e piede appoggiato al lettino." },
+      { "nome": "2. Piede", "testo": "Bloccare il piede, se serve sedendosi leggermente sopra." },
+      { "nome": "3. Tibia", "testo": "Afferrare la tibia prossimale con entrambe le mani." },
+      { "nome": "4. Trazione", "testo": "Tirare la tibia in avanti e valutare quanto si sposta." },
+      { "nome": "5. Confronto", "testo": "Ripetere sul ginocchio sano." }
+    ],
+    "interpretazione": [
+      "Positivo: traslazione anteriore della tibia eccessiva rispetto al femore."
+    ],
+    "accuratezza": [
+      { "studio": "Sokal 2022, metanalisi", "sensibilita": "83% (77-88)", "specificita": "85% (64-95)" },
+      { "studio": "Benjaminse 2006, solo lesioni croniche", "sensibilita": "92% (88-95)", "specificita": "91% (87-94)" }
+    ],
+    "limiti": [
+      "Nelle lesioni acute è poco affidabile: la metanalisi del 2006 lo trova valido solo nelle croniche.",
+      "Una lesione del crociato posteriore può falsare il risultato, perché la tibia parte già spostata all'indietro."
+    ],
+    "daVerificare": [
+      "Gradi in millimetri: non inseriti, da controllare su una fonte."
+    ],
+    "fonti": [
+      { "testo": "Sokal PA, Norris R, Maddox TW, Oldershaw RA. The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated. Knee Surg Sports Traumatol Arthrosc. 2022;30(10):3287-3303. PMID 35150292.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9464183/", "consultata": true },
+      { "testo": "Benjaminse A, Gokeler A, van der Schans CP. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. J Orthop Sports Phys Ther. 2006;36(5):267-288. PMID 16715828 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/16715828/", "consultata": true },
+      { "testo": "Anterior Cruciate Ligament Knee Injury. StatPearls, NCBI Bookshelf (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "mcmurray",
+    "titolo": "Test di McMurray",
+    "categoria": "Test clinico",
+    "distretto": "Ginocchio",
+    "paroleChiave": [
+      "menisco",
+      "lesione meniscale",
+      "menisco mediale",
+      "menisco laterale",
+      "scatto",
+      "blocco articolare"
+    ],
+    "definizione": "Cerca una lesione meniscale ruotando la tibia mentre il ginocchio si estende dalla flessione completa.",
+    "titoloCriteri": "Esecuzione",
+    "criteri": [
+      { "nome": "1. Posizione", "testo": "Paziente supino, ginocchio completamente flesso." },
+      { "nome": "2. Mani", "testo": "Una mano tiene il tallone, l'altra palpa la rima articolare." },
+      { "nome": "3. Menisco mediale", "testo": "Ruotare la tibia all'esterno." },
+      { "nome": "4. Menisco laterale", "testo": "Ruotare la tibia all'interno." },
+      { "nome": "5. Movimento", "testo": "Mantenendo la rotazione, estendere lentamente il ginocchio fino a 90°." }
+    ],
+    "interpretazione": [
+      "Positivo: scatto avvertito sulla rima articolare durante il movimento."
+    ],
+    "accuratezza": [
+      { "studio": "Smith 2015, metanalisi", "sensibilita": "61% (45-74)", "specificita": "84% (69-92)" }
+    ],
+    "limiti": [
+      "La sensibilità è bassa: un test negativo non esclude la lesione.",
+      "Gli studi della metanalisi sono di qualità generalmente scarsa."
+    ],
+    "daVerificare": [
+      "Stress in valgo o varo: alcune descrizioni lo aggiungono, altre lo escludono."
+    ],
+    "fonti": [
+      { "testo": "Smith BE, et al. Metanalisi sui test clinici per le lesioni meniscali. 2015. PMID 25724195 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/25724195/", "consultata": true },
+      { "testo": "Validity of the McMurray's Test and Modified Versions of the Test. 2009;17(1):22-35 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2704345/", "consultata": true },
+      { "testo": "Knee Meniscal Tears. StatPearls, NCBI Bookshelf (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK431067/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]

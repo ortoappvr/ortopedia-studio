@@ -1,42 +1,67 @@
-# Come è fatto `schede.json`
+# Come sono fatti i file delle schede
 
 Il formato JSON non ammette commenti, quindi la spiegazione dei campi è qui.
 
+## I file
+
+| File | Sezione del sito |
+|---|---|
+| `emergenze.json` | Emergenze |
+| `anatomia.json` | Anatomia radiologica |
+| `classificazioni.json` | Classificazioni |
+| `test-clinici.json` | Test clinici |
+| `regole.json` | Regole per il PS |
+| `calcolatori.json` | Calcolatori |
+
+Per aggiungere una sezione: crea il file e aggiungi una riga all'elenco `SEZIONI` in `js/app.js`.
+
+## Campi di ogni scheda
+
 | Campo | Cosa contiene |
 |---|---|
-| `id` | Nome breve e unico, minuscolo e senza spazi |
+| `id` | Nome breve e unico, minuscolo e senza spazi. È anche l'indirizzo: `#garden` |
 | `titolo` | Titolo mostrato nella pagina |
 | `categoria` | `Classificazione`, `Test clinico`... |
-| `distretto` | Uno dei nomi elencati all'inizio di `js/app.js`, scritto in modo identico |
+| `distretto` | Uno dei nomi dell'elenco `DISTRETTI` in `js/app.js`, scritto in modo identico |
 | `paroleChiave` | Sinonimi usati dalla ricerca |
 | `definizione` | Che cos'è, in una o due frasi |
-| `immagini` | Facoltativo: elenco di figure (vedi sotto) |
-| `titoloCriteri` | `Criteri`, `Esecuzione` oppure `Misure` |
-| `criteri` | Elenco di coppie `nome` e `testo` |
-| `interpretazione` | Elenco di frasi |
+| `titoloCriteri`, `criteri` | Titolo della tabella ed elenco di coppie `nome` e `testo`. Se non serve: `[]` |
+| `interpretazione`, `limiti` | Elenchi di frasi |
 | `accuratezza` | Facoltativo: `studio`, `sensibilita`, `specificita` |
-| `limiti` | Elenco di frasi |
 | `daVerificare` | Ciò che manca o non è certo. Se non c'è nulla: `[]` |
 | `fonti` | `testo`, `url` e `consultata` (`true` solo se la fonte è stata letta davvero) |
 | `dataVerifica` | Data nel formato `AAAA-MM-GG` |
 | `statoVerifica` | Chi ha controllato i dati e come |
 
-## Le figure
+## Parti facoltative
+
+**`immagini`**: elenco di figure.
 
 | Campo | Cosa contiene |
 |---|---|
 | `file` | Nome del file nella cartella `immagini`, scritto in modo identico |
-| `titolo` | Titolo della figura |
+| `titolo`, `nota` | Titolo della figura e informazioni utili |
 | `descrizione` | Descrizione per chi non può vedere l'immagine |
-| `nota` | Informazioni utili sull'immagine |
 | `credito`, `url` | Autore, licenza e pagina di origine |
-| `punti` | Elenco di `nome`, `x` e `y`. `x` è la distanza dal bordo sinistro e `y` da quello superiore, da 0 a 100 |
+| `punti` | `nome`, `x` e `y`. `x` è la distanza dal bordo sinistro, `y` da quello superiore, da 0 a 100 |
 
 Usa solo immagini con una licenza che ne permetta la pubblicazione, senza dati di pazienti.
+
+**`regole`**: domande con risposta Sì o No. Ogni domanda ha un `tipo`:
+- `esclusione`: con un Sì la regola non si può usare;
+- `necessaria`: con un No la regola si ferma e l'esito è negativo;
+- `criterio`: basta un Sì perché l'esito sia positivo.
+
+I tre esiti sono `seSi`, `seNo` e `seEscluso`.
+
+**`equivalenze`**: farmaci con la dose equivalente in `mg`. `massimo` è il valore più alto accettato.
+
+**`flusso`**: passaggi di un'emergenza, con `titolo`, `urgente` (`true` o `false`), `punti` e `rami` (coppie `se` e `allora`).
 
 ## Regole di scrittura
 
 - I testi vanno tra virgolette doppie: `"testo"`.
 - Tra un campo e l'altro ci vuole la virgola, ma non dopo l'ultimo.
 - Per le virgolette dentro un testo usa « ».
+- I numeri usano il punto, non la virgola: `0.75`.
 - `true` e `false` si scrivono senza virgolette.
