@@ -132,10 +132,6 @@ function creaCriteri(criteri) {
 function creaScheda(scheda, preferita, alClicPreferiti) {
   const pagina = document.createDocumentFragment();  // contenitore provvisorio, non visibile
 
-  const indietro = crea("a", "Torna all'elenco", "indietro"); // collegamento per gli schermi piccoli
-  indietro.href = "#";                               // riporta all'elenco
-  pagina.append(indietro);                           // lo aggiunge
-
   const testa = crea("div", "", "titolo-scheda");    // titolo e pulsante dei preferiti
   const titolo = crea("h1", scheda.titolo);          // il titolo
   titolo.tabIndex = -1;                              // permette ad app.js di spostarci la lettura
@@ -144,7 +140,7 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   stella.setAttribute("aria-pressed", String(preferita)); // segnala se è già tra i preferiti
   stella.addEventListener("click", alClicPreferiti); // cosa fare al clic: lo decide app.js
   testa.append(titolo, stella);                      // li mette insieme
-  pagina.append(testa, crea("p", scheda.categoria + ", " + scheda.distretto.toLowerCase(), "tipo")); // più tipo e distretto
+  pagina.append(testa);                               // li aggiunge
 
   pagina.append(crea("p", scheda.definizione, "definizione")); // la definizione
 

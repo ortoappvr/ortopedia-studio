@@ -28,7 +28,7 @@
 <!-- "body": tutto ciò che si vede nella pagina -->
 <body>
 
-  <!-- Barra in alto, sempre visibile: nome del sito e ricerca -->
+  <!-- Barra in alto, uguale in tutte le pagine: nome, menu e ricerca -->
   <header class="barra">
     <!-- Nome del sito: cliccandolo si torna alla pagina iniziale -->
     <a class="nome" href="#">
@@ -36,39 +36,19 @@
       <img src="immagini/segno.svg" alt="" width="32" height="32">
       Ortopedia Studio
     </a>
+    <!-- Menu delle sezioni: lo riempie app.js. Sui telefoni è nascosto: si usa la pagina iniziale -->
+    <nav id="menu" aria-label="Sezioni"></nav>
     <!-- Etichetta della ricerca, letta dai lettori di schermo -->
     <label class="solo-lettori" for="ricerca">Cerca nel sito</label>
     <!-- Campo di ricerca; il "placeholder" è l'esempio in grigio -->
-    <input id="ricerca" type="search" placeholder="Cerca: collo femore, Lachman, prednisone…" autocomplete="off">
+    <input id="ricerca" type="search" placeholder="Cerca una scheda" autocomplete="off">
   </header>
 
-  <!-- Avvertenza sempre presente -->
-  <p class="avvertenza">Strumento di studio: non sostituisce la decisione clinica. Non inserire dati di pazienti.</p>
+  <!-- La pagina: app.js ci mette di volta in volta il contenuto giusto -->
+  <main id="pagina"><p>Caricamento…</p></main>
 
-  <!-- Le tre colonne: navigazione, elenco, scheda -->
-  <div class="colonne">
-
-    <!-- Prima colonna: sezioni e distretti; app.js riempie i due elenchi -->
-    <nav class="navigazione" aria-label="Sezioni e distretti">
-      <h2>Sezioni</h2>
-      <ul id="elenco-sezioni"></ul>
-      <h2>Distretti</h2>
-      <ul id="elenco-distretti"></ul>
-    </nav>
-
-    <!-- Seconda colonna: i titoli delle schede trovate -->
-    <section class="risultati" aria-label="Schede trovate">
-      <!-- Numero di schede; "aria-live" lo fa leggere quando cambia -->
-      <p id="conteggio" aria-live="polite">Caricamento delle schede…</p>
-      <!-- Contenitore vuoto: app.js ci mette i titoli -->
-      <div id="elenco-schede"></div>
-    </section>
-
-    <!-- Terza colonna: la scheda aperta, oppure la pagina iniziale -->
-    <main id="dettaglio"></main>
-
-  <!-- Chiude le tre colonne -->
-  </div>
+  <!-- Avvertenza in fondo a tutte le pagine -->
+  <footer class="avvertenza">Strumento di studio: non sostituisce la decisione clinica. Non inserire dati di pazienti.</footer>
 
   <!-- Messaggio mostrato solo se JavaScript è disattivato nel browser -->
   <noscript>Per usare il sito attiva JavaScript nelle impostazioni del browser.</noscript>
