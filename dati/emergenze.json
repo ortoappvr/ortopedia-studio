@@ -85,84 +85,248 @@
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
   },
   {
-    "id": "infezione-articolare",
-    "titolo": "Infezione articolare acuta",
+    "id": "lesione-vascolare",
+    "titolo": "Lesione vascolare di un arto",
     "categoria": "Emergenza",
     "distretto": "Generale",
     "paroleChiave": [
-      "artrite settica",
-      "articolazione calda",
-      "artrocentesi",
-      "protesi infetta",
-      "liquido sinoviale",
-      "febbre"
+      "arteria",
+      "ischemia",
+      "polso assente",
+      "lussazione di ginocchio",
+      "angio-TC",
+      "emorragia",
+      "laccio",
+      "tourniquet"
     ],
-    "definizione": "Un'articolazione calda, gonfia e dolente, con movimento limitato e comparsa recente, è artrite settica fino a prova contraria.",
+    "definizione": "Lesione di un'arteria associata a frattura, lussazione o trauma di un arto. Non esiste un tempo di ischemia sicuro.",
     "flusso": [
       {
         "titolo": "Cosa valutare",
         "urgente": false,
         "punti": [
-          "Articolazione calda, gonfia, dolente, con movimento limitato, da circa 2 settimane o meno.",
-          "La febbre può mancare: non esclude la diagnosi.",
-          "Segni di sepsi.",
-          "Presenza di una protesi."
+          "Polsi, sempre confrontati con l'altro lato. Scrivi reperti e ora.",
+          "Segni diretti: emorragia pulsante, ematoma che si espande, polso assente, fremito o soffio. Richiedono esplorazione chirurgica urgente.",
+          "Parestesie e funzione dei nervi periferici.",
+          "Lesioni a rischio: lussazione di ginocchio, frattura scomposta del piatto tibiale."
         ]
       },
       {
-        "titolo": "Situazioni che cambiano il percorso",
+        "titolo": "Subito",
         "urgente": true,
-        "rami": [
-          { "se": "Se il paziente è in sepsi", "allora": "Attiva subito il protocollo sepsi: l'artrocentesi non deve ritardare gli antibiotici." },
-          { "se": "Se c'è una protesi", "allora": "Chiama sempre l'ortopedico prima di aspirare." },
-          { "se": "Se è l'anca", "allora": "Chiama presto l'ortopedico: l'aspirazione richiede di solito una guida ecografica o radioscopica e spesso serve un drenaggio aperto urgente." }
+        "punti": [
+          "Controlla l'emorragia: pressione diretta, tamponamento della ferita o laccio il più distale possibile.",
+          "Non clampare alla cieca.",
+          "Arto deformato senza polso: riallinea e immobilizza con urgenza, poi ricontrolla i polsi e scrivi il risultato."
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia.",
+          "Ortopedico e chirurgo vascolare (o plastico), insieme e di persona.",
           "Rianimatore, se il paziente è instabile.",
           "Numeri di telefono: usa quelli del tuo reparto."
         ]
       },
       {
-        "titolo": "Prelievi, prima degli antibiotici",
+        "titolo": "Decisione",
         "urgente": false,
-        "punti": [
-          "Liquido sinoviale: Gram, coltura e ricerca di cristalli, inviato fresco.",
-          "Emocolture.",
-          "Emocromo, VES, PCR, elettroliti, funzione renale ed epatica.",
-          "Radiografia: utile solo come punto di partenza."
+        "rami": [
+          { "se": "Se il paziente è instabile e sanguina", "allora": "Rianimazione e chirurgia nello stesso momento." },
+          { "se": "Se dopo il riallineamento l'arto è ancora mal perfuso, o il polso non è uguale all'altro lato", "allora": "Considera presente la lesione vascolare fino a prova contraria: angio-TC." },
+          { "se": "Se la lesione è confermata", "allora": "Rivascolarizzazione d'emergenza, da iniziare entro un'ora dall'arrivo in ospedale." }
         ]
       },
       {
-        "titolo": "Dopo i prelievi",
+        "titolo": "Dopo la rivascolarizzazione",
         "urgente": false,
         "punti": [
-          "Antibiotici secondo il protocollo locale.",
-          "Drenaggio dell'articolazione fino a svuotarla, ripetuto quanto serve: con ago o in artroscopia."
+          "Valuta sempre la fasciotomia; se non si fa, scrivi il motivo e chi ha deciso.",
+          "Sorveglianza in un reparto capace di controllare un arto critico."
         ]
       }
     ],
     "titoloCriteri": "Criteri",
     "criteri": [],
     "interpretazione": [
-      "Gram o coltura negativi non escludono l'artrite settica.",
-      "La terapia con warfarin non impedisce l'artrocentesi, secondo la linea guida."
+      "Cute rosea, riempimento capillare o segnale Doppler non bastano a escludere una lesione vascolare."
     ],
     "limiti": [
-      "La linea guida riguarda adulti con articolazione nativa. Bambini e protesi seguono percorsi diversi."
+      "Le fratture sovracondiloidee del bambino seguono indicazioni proprie."
     ],
     "daVerificare": [
-      "La linea guida è del 2006: cercare un aggiornamento o il protocollo del proprio ospedale.",
-      "Artrocentesi con anticoagulanti orali diretti (DOAC): non trattata dalla fonte.",
-      "Scelta e durata degli antibiotici: non inserite, seguire il protocollo locale."
+      "Paziente già ricoverato: la regola di un'ora è scritta per l'arrivo in ospedale. Definire con i chirurghi vascolari come applicarla in reparto.",
+      "Protocollo del proprio ospedale: da confrontare con questo schema."
     ],
     "fonti": [
-      { "testo": "Coakley G, et al. BSR & BHPR, BOA, RCGP and BSAC guidelines for management of the hot swollen joint in adults. Rheumatology (Oxford). 2006;45(8):1039-1041.", "url": "https://scispace.com/pdf/bsr-bhpr-boa-rcgp-and-bsac-guidelines-for-management-of-the-48icqkcoim.pdf", "consultata": true },
-      { "testo": "Septic arthritis. UK Clinical Guidelines for Operations (estratto: antibiotici nel paziente in sepsi).", "url": "https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/musculoskeletal/septic-arthritis/", "consultata": true }
+      { "testo": "BOASt: Diagnosis and management of arterial injuries associated with musculoskeletal trauma. British Orthopaedic Association, giugno 2026.", "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html", "consultata": true },
+      { "testo": "Vascular trauma associated with fractures/dislocations. South East Scotland Major Trauma Guidelines (estratto).", "url": "https://www.rightdecisions.scot.nhs.uk/south-east-scotland-major-trauma-guidelines/generalvascularurology/vascular-trauma-associated-with-fracturesdislocations", "consultata": true },
+      { "testo": "Vascular trauma associated with fractures/dislocations. North of Scotland Major Trauma Guidelines (estratto).", "url": "https://rightdecisions.scot.nhs.uk/north-of-scotland-major-trauma-guidelines/generalvascularurology/vascular-trauma-associated-with-fractures-dislocations", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "shock-emorragico",
+    "titolo": "Shock emorragico",
+    "categoria": "Emergenza",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "emorragia",
+      "sanguinamento",
+      "ipotensione",
+      "trasfusione",
+      "emorragia massiva",
+      "bacino",
+      "femore",
+      "anemia acuta"
+    ],
+    "definizione": "Perdita di sangue tale da non garantire più ossigeno agli organi. La priorità è fermare il sanguinamento mentre si rianima.",
+    "flusso": [
+      {
+        "titolo": "Quando sospettarlo",
+        "urgente": false,
+        "punti": [
+          "Tachicardia, ipotensione, cute pallida e fredda, sudorazione.",
+          "Agitazione o confusione, diuresi ridotta.",
+          "La pressione può essere ancora normale nelle fasi iniziali.",
+          "Cerca la sede: ferita, drenaggi, coscia, bacino, torace e addome."
+        ]
+      },
+      {
+        "titolo": "Subito",
+        "urgente": true,
+        "punti": [
+          "Chiama aiuto e attiva il protocollo di emorragia massiva.",
+          "Ferma il sanguinamento visibile: pressione diretta, tamponamento o laccio il più distale possibile. Non clampare alla cieca.",
+          "Ossigeno, due accessi venosi di grosso calibro, monitoraggio.",
+          "Mantieni caldo il paziente."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore, ortopedico e centro trasfusionale.",
+          "Chirurgo vascolare o radiologo interventista, secondo la sede.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Prelievi",
+        "urgente": false,
+        "punti": [
+          "Gruppo sanguigno e prove di compatibilità.",
+          "Emogasanalisi con lattati ed emoglobina.",
+          "Emocromo, coagulazione con fibrinogeno, calcio, funzione renale."
+        ]
+      },
+      {
+        "titolo": "Trattamento",
+        "urgente": false,
+        "punti": [
+          "Se il sanguinamento non si controlla, rianimazione e chirurgia nello stesso momento.",
+          "Emocomponenti secondo il protocollo locale.",
+          "Controlla se il paziente prende anticoagulanti o antiaggreganti e chiedi come antagonizzarli."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Questo schema è volutamente senza dosi e obiettivi numerici: vedi il riquadro qui sotto."
+    ],
+    "daVerificare": [
+      "Acido tranexamico: dose e tempo massimo di somministrazione, da prendere dalla linea guida europea.",
+      "Obiettivi di pressione ed emoglobina, rapporto tra emocomponenti: da prendere dalla linea guida europea e dal protocollo locale.",
+      "Segni iniziali e ordine dei prelievi: conoscenze generali, non prese da una fonte consultata."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Diagnosis and management of arterial injuries associated with musculoskeletal trauma. British Orthopaedic Association, giugno 2026.", "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html", "consultata": true },
+      { "testo": "Rossaint R, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27:80.", "url": "https://link.springer.com/article/10.1186/s13054-023-04327-7", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "embolia-polmonare-tvp",
+    "titolo": "Embolia polmonare e trombosi venosa profonda",
+    "categoria": "Emergenza",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "TEV",
+      "TVP",
+      "EP",
+      "tromboembolia",
+      "Wells",
+      "D-dimero",
+      "angio-TC",
+      "dispnea",
+      "anticoagulante",
+      "eparina"
+    ],
+    "definizione": "Un trombo nelle vene profonde della gamba può staccarsi e raggiungere i polmoni. Il rischio è alto dopo fratture e chirurgia ortopedica.",
+    "flusso": [
+      {
+        "titolo": "Quando sospettarla",
+        "urgente": false,
+        "punti": [
+          "Embolia polmonare: dispnea improvvisa, dolore toracico, tachicardia, saturazione bassa, emottisi, sincope.",
+          "Trombosi venosa profonda: gamba gonfia, dolente, calda o arrossata, soprattutto da un solo lato."
+        ]
+      },
+      {
+        "titolo": "Subito",
+        "urgente": true,
+        "punti": [
+          "Parametri vitali, saturazione, ossigeno se serve.",
+          "ECG ed emogasanalisi.",
+          "Accesso venoso ed esami, compresa la funzione renale."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore, subito, se c'è ipotensione, sincope o ipossia grave.",
+          "Medico internista o cardiologo di guardia.",
+          "Ortopedico, prima di anticoagulare un paziente operato o fratturato da poco: va valutato il rischio di sanguinamento.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Se sospetti un'embolia polmonare",
+        "urgente": false,
+        "rami": [
+          { "se": "Wells oltre 4 punti: probabile", "allora": "Angio-TC polmonare immediata. Se non si può fare subito, anticoagulazione provvisoria nell'attesa, salvo controindicazioni." },
+          { "se": "Wells fino a 4 punti: poco probabile", "allora": "D-dimero. Se è positivo, angio-TC polmonare." }
+        ]
+      },
+      {
+        "titolo": "Se sospetti una trombosi venosa profonda",
+        "urgente": false,
+        "rami": [
+          { "se": "Wells 2 punti o più: probabile", "allora": "Ecografia delle vene prossimali entro 4 ore. Se non è possibile, anticoagulazione provvisoria ed ecografia entro 24 ore." },
+          { "se": "Wells fino a 1 punto: poco probabile", "allora": "D-dimero, con risultato entro 4 ore. Se è positivo, ecografia." }
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "La linea guida è scritta per la popolazione generale, non per il paziente appena operato."
+    ],
+    "daVerificare": [
+      "D-dimero dopo un intervento o una frattura: spesso è alto comunque. Decidere con gli specialisti se è utile in reparto.",
+      "Punteggio di Wells: qui ci sono solo le soglie. Le singole voci vanno prese dalla linea guida.",
+      "Embolia polmonare con instabilità emodinamica (trombolisi e alternative): indicazioni non inserite, decidono gli specialisti.",
+      "Farmaco, dose e momento dell'anticoagulazione: seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158). NICE, schema visivo e raccomandazioni (estratti).", "url": "https://www.nice.org.uk/guidance/ng158", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -251,6 +415,253 @@
       { "testo": "Shaikh N. Emergency management of fat embolism syndrome. J Emerg Trauma Shock. 2009;2(1):29-33. PMID 19561953.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2700578", "consultata": true },
       { "testo": "Fat Embolism Syndrome: A Qualitative Review of its Incidence, Presentation, Pathogenesis and Management. Malays Orthop J. 2021;15(1):1-11 (riassunto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8043637", "consultata": true },
       { "testo": "Fat embolism syndrome, PMC3665122 (estratto: stabilizzazione precoce).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3665122", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "infezione-articolare",
+    "titolo": "Infezione articolare acuta",
+    "categoria": "Emergenza",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "artrite settica",
+      "articolazione calda",
+      "artrocentesi",
+      "protesi infetta",
+      "liquido sinoviale",
+      "febbre"
+    ],
+    "definizione": "Un'articolazione calda, gonfia e dolente, con movimento limitato e comparsa recente, è artrite settica fino a prova contraria.",
+    "flusso": [
+      {
+        "titolo": "Cosa valutare",
+        "urgente": false,
+        "punti": [
+          "Articolazione calda, gonfia, dolente, con movimento limitato, da circa 2 settimane o meno.",
+          "La febbre può mancare: non esclude la diagnosi.",
+          "Segni di sepsi.",
+          "Presenza di una protesi."
+        ]
+      },
+      {
+        "titolo": "Situazioni che cambiano il percorso",
+        "urgente": true,
+        "rami": [
+          { "se": "Se il paziente è in sepsi", "allora": "Attiva subito il protocollo sepsi: l'artrocentesi non deve ritardare gli antibiotici." },
+          { "se": "Se c'è una protesi", "allora": "Chiama sempre l'ortopedico prima di aspirare." },
+          { "se": "Se è l'anca", "allora": "Chiama presto l'ortopedico: l'aspirazione richiede di solito una guida ecografica o radioscopica e spesso serve un drenaggio aperto urgente." }
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico di guardia.",
+          "Rianimatore, se il paziente è instabile.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Prelievi, prima degli antibiotici",
+        "urgente": false,
+        "punti": [
+          "Liquido sinoviale: Gram, coltura e ricerca di cristalli, inviato fresco.",
+          "Emocolture.",
+          "Emocromo, VES, PCR, elettroliti, funzione renale ed epatica.",
+          "Radiografia: utile solo come punto di partenza."
+        ]
+      },
+      {
+        "titolo": "Dopo i prelievi",
+        "urgente": false,
+        "punti": [
+          "Antibiotici secondo il protocollo locale.",
+          "Drenaggio dell'articolazione fino a svuotarla, ripetuto quanto serve: con ago o in artroscopia."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Gram o coltura negativi non escludono l'artrite settica.",
+      "La terapia con warfarin non impedisce l'artrocentesi, secondo la linea guida."
+    ],
+    "limiti": [
+      "La linea guida riguarda adulti con articolazione nativa. Bambini e protesi seguono percorsi diversi."
+    ],
+    "daVerificare": [
+      "La linea guida è del 2006: cercare un aggiornamento o il protocollo del proprio ospedale.",
+      "Artrocentesi con anticoagulanti orali diretti (DOAC): non trattata dalla fonte.",
+      "Scelta e durata degli antibiotici: non inserite, seguire il protocollo locale."
+    ],
+    "fonti": [
+      { "testo": "Coakley G, et al. BSR & BHPR, BOA, RCGP and BSAC guidelines for management of the hot swollen joint in adults. Rheumatology (Oxford). 2006;45(8):1039-1041.", "url": "https://scispace.com/pdf/bsr-bhpr-boa-rcgp-and-bsac-guidelines-for-management-of-the-48icqkcoim.pdf", "consultata": true },
+      { "testo": "Septic arthritis. UK Clinical Guidelines for Operations (estratto: antibiotici nel paziente in sepsi).", "url": "https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/musculoskeletal/septic-arthritis/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "febbre-postoperatoria",
+    "titolo": "Febbre postoperatoria",
+    "categoria": "Emergenza",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "temperatura",
+      "infezione del sito chirurgico",
+      "polmonite",
+      "infezione urinaria",
+      "sepsi",
+      "emocolture",
+      "ferita"
+    ],
+    "definizione": "Febbre dopo un intervento. Nei primi due giorni di solito non dipende da un'infezione; più passa il tempo, più l'infezione diventa probabile.",
+    "flusso": [
+      {
+        "titolo": "Prima domanda: il paziente sta male?",
+        "urgente": true,
+        "rami": [
+          { "se": "Se c'è ipotensione, confusione, dispnea, tachicardia marcata o un peggioramento rapido", "allora": "Attiva subito il protocollo sepsi e chiama il rianimatore, qualunque sia il giorno postoperatorio." }
+        ]
+      },
+      {
+        "titolo": "Visita completa",
+        "urgente": false,
+        "punti": [
+          "Ferita: arrossamento, secrezione, dolore che aumenta.",
+          "Torace, addome, vie urinarie, cateteri e accessi venosi.",
+          "Gambe: segni di trombosi.",
+          "Farmaci e trasfusioni recenti."
+        ]
+      },
+      {
+        "titolo": "Che giorno è?",
+        "urgente": false,
+        "rami": [
+          { "se": "Primi 2 giorni, paziente in buone condizioni", "allora": "Quasi sempre è la risposta all'intervento e passa da sola. Osserva e rivaluta: esami solo se c'è un segno che li giustifica." },
+          { "se": "Dopo 2 giorni", "allora": "Cerca un'infezione: emocromo, radiografia del torace, esame delle urine con coltura, emocolture, coltura della ferita se secerne." }
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": false,
+        "punti": [
+          "Ortopedico di guardia, se la ferita è sospetta o c'è una protesi.",
+          "Rianimatore, se il paziente è instabile.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Prima degli antibiotici",
+        "urgente": false,
+        "punti": [
+          "Se il paziente è stabile, fai prima i prelievi per le colture.",
+          "Se è in sepsi, gli antibiotici non devono aspettare."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Cause non infettive da non dimenticare: trombosi venosa, astinenza da alcol, gotta acuta, insufficienza surrenalica, tireotossicosi, farmaci.",
+      "In una casistica, le infezioni più frequenti nella febbre tardiva erano ferita (42%), vie urinarie (29%) e polmonite (12%)."
+    ],
+    "limiti": [
+      "Il giorno postoperatorio orienta ma non decide: conta di più la visita."
+    ],
+    "daVerificare": [
+      "Soglia di temperatura: cambia tra le fonti. Una considera normale una febbre lieve fino a 38,6 °C nelle prime 48-72 ore.",
+      "Protocollo del proprio ospedale: da confrontare con questo schema."
+    ],
+    "fonti": [
+      { "testo": "Postoperative Fever. StatPearls, NCBI Bookshelf (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482299/", "consultata": true },
+      { "testo": "Pile JC. Evaluating postoperative fever: a focused approach. Cleve Clin J Med. 2006;73(Suppl 1):S62 (estratto).", "url": "https://www.ccjm.org/content/73/3_suppl_1/S62.full.pdf", "consultata": true },
+      { "testo": "Post-operative fever in orthopaedic surgery: How effective is the 'fever workup?' J Orthop Surg. 2017 (riassunto).", "url": "https://doaj.org/article/89967a1f1a3c4203b9412e4adbd32a66", "consultata": true },
+      { "testo": "Evaluation of post-operative fever. Epocrates (estratto: esami dopo 48 ore).", "url": "https://www.epocrates.com/online/diseases/898/evaluation-of-post-operative-fever", "consultata": true },
+      { "testo": "Cause di febbre postoperatoria per periodo. BMJ Case Rep. 2022;15(1):e246904, tabella 1.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8744102/table/T1", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "deficit-neurologico",
+    "titolo": "Deficit neurologico acuto",
+    "categoria": "Emergenza",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "cauda equina",
+      "piede cadente",
+      "paralisi",
+      "nervo periferico",
+      "ictus",
+      "compressione midollare",
+      "ritenzione urinaria",
+      "anestesia a sella",
+      "sciatica"
+    ],
+    "definizione": "Perdita improvvisa di forza, sensibilità o controllo degli sfinteri. Capire subito da dove viene decide a chi rivolgersi.",
+    "flusso": [
+      {
+        "titolo": "Cosa valutare",
+        "urgente": false,
+        "punti": [
+          "Forza, sensibilità e riflessi, nei due lati. Scrivi l'ora di comparsa.",
+          "Regione perineale, vescica e intestino.",
+          "Polsi e tensione dei compartimenti dell'arto.",
+          "Volto, parola e stato di coscienza.",
+          "Gessi, bendaggi, interventi, manovre o blocchi anestetici recenti."
+        ]
+      },
+      {
+        "titolo": "Da dove viene?",
+        "urgente": true,
+        "rami": [
+          { "se": "Un arto operato, ingessato o fasciato", "allora": "Allenta i bendaggi, apri il gesso fino alla cute e riposiziona l'arto con delicatezza. Se non migliora, chiama l'ortopedico: può servire una revisione chirurgica." },
+          { "se": "Dolore con perdita progressiva della sensibilità", "allora": "Esplorazione urgente: è probabile un'ischemia critica. Vedi anche sindrome compartimentale e lesione vascolare." },
+          { "se": "Mal di schiena o sciatica con disturbi di vescica, intestino o funzione sessuale, sensibilità a sella ridotta, o deficit ai due arti inferiori", "allora": "Sospetta cauda equina: risonanza magnetica in emergenza, idealmente entro 4 ore dall'arrivo. La TC non la sostituisce." },
+          { "se": "Debolezza degli arti che progredisce, livello sensitivo, disturbo della marcia", "allora": "Sospetta compressione midollare: risonanza urgente di tutta la colonna." },
+          { "se": "Bocca storta, debolezza di un lato, difficoltà a parlare", "allora": "Attiva subito il percorso ictus." }
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico di guardia, o chirurgo vertebrale per colonna e cauda equina.",
+          "Neurologo o percorso ictus, per i segni cerebrali.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Quando controllare i nervi e scriverlo",
+        "urgente": false,
+        "punti": [
+          "Alla prima visita dopo il trauma.",
+          "Dopo ogni manovra, infiltrazione o gesso.",
+          "Prima e dopo ogni intervento che mette a rischio un nervo."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Cauda equina: nessun sintomo, da solo, è abbastanza sensibile. Se ne manca uno, il sospetto resta."
+    ],
+    "limiti": [
+      "Dopo un blocco anestetico il deficit può essere atteso, ma non va dato per scontato."
+    ],
+    "daVerificare": [
+      "Percorso ictus e percorso cauda equina del proprio ospedale: da inserire.",
+      "Compressione midollare: una fonte indica la risonanza entro 24 ore nel sospetto di metastasi. Con un deficit in peggioramento decidere con lo specialista."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Peripheral Nerve Injury. British Orthopaedic Association, dicembre 2021 (estratto).", "url": "https://www.boa.ac.uk/resource/boast-peripheral-nerve-injury.html", "consultata": true },
+      { "testo": "Complex peripheral nerve injuries. South East Scotland Major Trauma Guidelines (estratto).", "url": "https://rightdecisions.scot.nhs.uk/south-east-scotland-major-trauma-guidelines/orthopaedicsplastics/complex-peripheral-nerve-injuries", "consultata": true },
+      { "testo": "Complex peripheral nerve injury. North of Scotland Major Trauma Guidelines (estratto).", "url": "https://www.rightdecisions.scot.nhs.uk/north-of-scotland-major-trauma-guidelines/orthopaedicsplastics/complex-peripheral-nerve-injury", "consultata": true },
+      { "testo": "Metcalfe D, et al. Diagnosis of Cauda Equina Syndrome in the Emergency Department (estratto).", "url": "https://ora.ox.ac.uk/objects/uuid:457c7999-1233-473b-805c-413acd9cbd62/files/rcn69m505b", "consultata": true },
+      { "testo": "Cauda equina syndrome. British Association of Urological Surgeons (estratto).", "url": "https://www.baus.org.uk/trainees/cauda_equina_syndrome.aspx", "consultata": true },
+      { "testo": "National Suspected Cauda Equina Syndrome Pathway. GIRFT, febbraio 2023 (estratto).", "url": "https://spinal.co.uk/wp-content/uploads/2023/08/National-Suspected-Cauda-Equina-Pathway-February-2023-FINAL-V1-1.pdf", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."

@@ -141,6 +141,9 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   stella.addEventListener("click", alClicPreferiti); // cosa fare al clic: lo decide app.js
   testa.append(titolo, stella);                      // li mette insieme
   pagina.append(testa);                               // li aggiunge
+  if (scheda.statoVerifica.startsWith("Bozza")) {    // se nessun medico l'ha ancora controllata
+    pagina.append(crea("p", "Bozza: non ancora controllata da un medico. Non usarla per decidere.", "bozza")); // lo dice subito
+  }
 
   pagina.append(crea("p", scheda.definizione, "definizione")); // la definizione
 

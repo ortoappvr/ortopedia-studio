@@ -1,0 +1,714 @@
+[
+  {
+    "id": "iponatriemia",
+    "titolo": "Iponatriemia (sodio basso)",
+    "categoria": "Squilibrio elettrolitico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "Na",
+      "sodio",
+      "ipertonica",
+      "SIAD",
+      "mielinolisi",
+      "demielinizzazione osmotica",
+      "convulsioni"
+    ],
+    "definizione": "Sodio sotto 135 mmol/L. Il trattamento si decide sui sintomi, non solo sul numero.",
+    "flusso": [
+      {
+        "titolo": "Quanto è grave",
+        "urgente": false,
+        "punti": [
+          "Lieve: 130-135 mmol/L.",
+          "Moderata: 125-129 mmol/L.",
+          "Profonda: sotto 125 mmol/L."
+        ]
+      },
+      {
+        "titolo": "Sintomi ed ECG",
+        "urgente": false,
+        "punti": [
+          "Gravi: vomito persistente, convulsioni, coscienza ridotta (GCS 8 o meno), arresto cardiorespiratorio.",
+          "Moderatamente gravi: nausea senza vomito, confusione, cefalea."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore, subito, se i sintomi sono gravi.",
+          "Internista, nefrologo o endocrinologo.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Se i sintomi sono gravi o moderatamente gravi",
+        "urgente": true,
+        "punti": [
+          "Soluzione salina ipertonica 3%, 150 mL in vena in 20 minuti, qualunque sia la causa.",
+          "Ricontrolla il sodio. Si può ripetere fino a 2 volte, o finché il sodio è salito di 5 mmol/L.",
+          "Obiettivo nella prima ora: più 5 mmol/L. Raggiunto, ferma l'ipertonica.",
+          "Solo in un ambiente con monitoraggio stretto e un medico esperto."
+        ]
+      },
+      {
+        "titolo": "Limite di correzione",
+        "urgente": true,
+        "punti": [
+          "Non oltre 10 mmol/L nelle prime 24 ore.",
+          "Poi non oltre 8 mmol/L ogni 24 ore, fino a 130 mmol/L.",
+          "Se lo superi: ferma l'ipertonica e chiama subito uno specialista esperto."
+        ]
+      },
+      {
+        "titolo": "Controlli",
+        "urgente": false,
+        "punti": [
+          "Sodio a 6 e 12 ore, poi ogni giorno fino a stabilità.",
+          "Diuresi: se aumenta molto, il sodio può salire troppo in fretta."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Una correzione troppo rapida può causare demielinizzazione osmotica, un danno neurologico grave.",
+      "Nel paziente ortopedico controlla diuretici, liquidi ipotonici in vena, vomito, dolore e farmaci."
+    ],
+    "limiti": [
+      "Le dosi sono quelle della fonte indicata: prima di usarle, confrontale con il protocollo e la farmacia del tuo ospedale.",
+      "Riguarda solo gli adulti."
+    ],
+    "daVerificare": [
+      "Pazienti a rischio di demielinizzazione: una revisione consiglia un aumento più lento, 4-6 mmol/L in 24 ore. Decidere con lo specialista.",
+      "Trattamento senza sintomi gravi: dipende dalla causa, non è inserito."
+    ],
+    "fonti": [
+      { "testo": "Emergency management of severe and moderately severely symptomatic hyponatraemia in adult patients. Society for Endocrinology, 2022.", "url": "https://www.endocrinology.org/media/xhrhxhxm/emergency-management-of-severe-and-moderately-severely-symptomatic-hyponatraemia-in-adult-patients-2022.pdf", "consultata": true },
+      { "testo": "Revisione sull'iponatriemia, PMC10502587 (estratto: limiti nei pazienti a rischio).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10502587/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "ipernatriemia",
+    "titolo": "Ipernatriemia (sodio alto)",
+    "categoria": "Squilibrio elettrolitico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "Na",
+      "sodio",
+      "disidratazione",
+      "diabete insipido",
+      "deficit di acqua"
+    ],
+    "definizione": "Sodio sopra 145 mmol/L. Di solito significa che manca acqua, spesso in un anziano che non riesce a bere.",
+    "flusso": [
+      {
+        "titolo": "Quanto è grave",
+        "urgente": false,
+        "punti": [
+          "Lieve: 146-149 mmol/L.",
+          "Moderata: 150-159 mmol/L.",
+          "Grave: 160 mmol/L o più."
+        ]
+      },
+      {
+        "titolo": "Sintomi ed ECG",
+        "urgente": false,
+        "punti": [
+          "Sete intensa, stanchezza, confusione, crampi o scosse muscolari, nausea.",
+          "Nei casi gravi: coscienza ridotta e convulsioni."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Medico esperto per tutti i casi gravi.",
+          "Subito, se ci sono segni neurologici, anche comparsi durante la terapia: possibile edema cerebrale.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Trattamento",
+        "urgente": true,
+        "punti": [
+          "Tratta la causa: perdite, febbre, farmaci, diabete.",
+          "Stima il deficit di acqua."
+        ],
+        "rami": [
+          { "se": "Lieve o moderata", "allora": "Acqua per bocca o per via enterale. Se non è possibile, tratta come grave." },
+          { "se": "Grave, senza ipotensione", "allora": "Glucosata 5%, 1000 mL in vena in 6 ore." },
+          { "se": "Grave, con ipotensione", "allora": "Prima una soluzione bilanciata per ripristinare il volume, poi liquidi ipotonici." }
+        ]
+      },
+      {
+        "titolo": "Limite di correzione",
+        "urgente": true,
+        "punti": [
+          "Non oltre 10 mmol/L in 24 ore: è il limite prudente scelto per questo sito.",
+          "La fonte indica 0,5-1 mmol/L all'ora, con un massimo di 12 mmol/L nelle prime 24 ore: fermati prima, al limite di 10.",
+          "Completa la correzione in 36-72 ore o più, se il sodio di partenza è molto alto."
+        ]
+      },
+      {
+        "titolo": "Controlli",
+        "urgente": false,
+        "punti": [
+          "Sodio ogni 4 ore, finché la velocità è quella voluta."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Una correzione troppo rapida può causare edema cerebrale."
+    ],
+    "limiti": [
+      "Le dosi sono quelle della fonte indicata: prima di usarle, confrontale con il protocollo e la farmacia del tuo ospedale.",
+      "Riguarda solo gli adulti."
+    ],
+    "daVerificare": [
+      "Limite nelle 24 ore: 10 mmol/L è più basso di quello della fonte (12). Va confermato da un medico, insieme alla velocità della glucosata.",
+      "È il protocollo di una singola regione scozzese, non una linea guida nazionale."
+    ],
+    "fonti": [
+      { "testo": "Hypernatraemia guidelines. NHS Highland.", "url": "https://www.rightdecisions.scot.nhs.uk/tam-treatments-and-medicines-nhs-highland/adult-therapeutic-guidelines/fluid-and-electrolytes/hypernatraemia-guidelines/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "iperkaliemia",
+    "titolo": "Iperkaliemia (potassio alto)",
+    "categoria": "Squilibrio elettrolitico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "K",
+      "potassio",
+      "iperpotassiemia",
+      "calcio gluconato",
+      "insulina",
+      "glucosio",
+      "salbutamolo",
+      "aritmia",
+      "onde T"
+    ],
+    "definizione": "Potassio pari o superiore a 5,5 mmol/L. Può causare aritmie mortali, anche senza sintomi.",
+    "flusso": [
+      {
+        "titolo": "Quanto è grave",
+        "urgente": false,
+        "punti": [
+          "Lieve: 5,5-5,9 mmol/L.",
+          "Moderata: 6,0-6,4 mmol/L.",
+          "Grave: 6,5 mmol/L o più."
+        ]
+      },
+      {
+        "titolo": "Sintomi ed ECG",
+        "urgente": false,
+        "punti": [
+          "Spesso nessun sintomo.",
+          "ECG a 12 derivazioni urgente se il potassio è 6,0 o più.",
+          "ECG: onde T alte e appuntite, PR lungo, onde P piccole o assenti, QRS largo, bradicardia, blocchi, aritmie ventricolari.",
+          "Un ECG normale non esclude la necessità di trattare, se il potassio è 6,5 o più.",
+          "Monitoraggio continuo se è 6,5 o più, se l'ECG è alterato, o se tra 6,0 e 6,4 il paziente sta male."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore e nefrologo, subito, se è grave o l'ECG è alterato.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Proteggi il cuore, se l'ECG è alterato",
+        "urgente": true,
+        "punti": [
+          "Calcio gluconato 10%, 30 mL in vena in 10 minuti.",
+          "Ripeti l'ECG. Il calcio non abbassa il potassio."
+        ]
+      },
+      {
+        "titolo": "Sposta il potassio nelle cellule",
+        "urgente": true,
+        "punti": [
+          "Insulina rapida 10 unità con 25 g di glucosio in vena: raccomandata se grave, da considerare se moderata.",
+          "Se la glicemia di partenza è sotto 7,0 mmol/L (circa 126 mg/dL): poi glucosata 10% a 50 mL/ora per 5 ore.",
+          "Salbutamolo 10-20 mg per aerosol, in aggiunta. Mai da solo nei casi gravi.",
+          "L'insulina si prepara con una siringa da insulina e un doppio controllo della dose."
+        ]
+      },
+      {
+        "titolo": "Elimina il potassio e la causa",
+        "urgente": false,
+        "punti": [
+          "Sospendi potassio e farmaci che lo aumentano.",
+          "Chelanti del potassio secondo il protocollo locale.",
+          "Dialisi se non risponde o c'è insufficienza renale grave: decide il nefrologo."
+        ]
+      },
+      {
+        "titolo": "Controlli",
+        "urgente": false,
+        "punti": [
+          "Potassio a 1, 2, 4, 6 e 24 ore: può risalire.",
+          "Glicemia a 0, 30, 60, 90 e 120 minuti, poi ogni ora fino a 6 ore dall'insulina."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Se il valore non torna con il quadro clinico, ripeti il prelievo: può essere emolisi. Se l'ECG è alterato non aspettare."
+    ],
+    "limiti": [
+      "Le dosi sono quelle della fonte indicata: prima di usarle, confrontale con il protocollo e la farmacia del tuo ospedale.",
+      "Riguarda solo gli adulti."
+    ],
+    "daVerificare": [
+      "Calcio con sole onde T appuntite: una guida scozzese non lo considera automaticamente necessario. Seguire il protocollo locale.",
+      "Salbutamolo nel cardiopatico ischemico: un protocollo ospedaliero indica 10 mg. Confrontare con il proprio."
+    ],
+    "fonti": [
+      { "testo": "Management of Hyperkalaemia in Adults. UK Kidney Association, aggiornamento luglio 2026 (letta in parte).", "url": "https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf", "consultata": true },
+      { "testo": "Hyperkalaemia guideline. NHS Grampian, versione 2.2 (segni ECG).", "url": "https://www.nhsgrampian.org/globalassets/services/medicines-management/policies/guide_hyperkalaemia.pdf", "consultata": true },
+      { "testo": "Hyperkalaemia. Doncaster and Bassetlaw Teaching Hospitals (dose di salbutamolo).", "url": "https://www.dbth.nhs.uk/wp-content/uploads/2023/10/Hyperkalaemia-v3.5.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "ipokaliemia",
+    "titolo": "Ipokaliemia (potassio basso)",
+    "categoria": "Squilibrio elettrolitico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "K",
+      "potassio",
+      "ipopotassiemia",
+      "potassio cloruro",
+      "KCl",
+      "diuretici",
+      "onde U",
+      "aritmia"
+    ],
+    "definizione": "Potassio sotto 3,5 mmol/L. Può causare debolezza e aritmie, soprattutto nel cardiopatico.",
+    "flusso": [
+      {
+        "titolo": "Quanto è grave",
+        "urgente": false,
+        "punti": [
+          "Lieve: 3,0-3,5 mmol/L.",
+          "Moderata: 2,5-2,9 mmol/L.",
+          "Grave: sotto 2,5 mmol/L, oppure con sintomi o ECG alterato."
+        ]
+      },
+      {
+        "titolo": "Sintomi ed ECG",
+        "urgente": false,
+        "punti": [
+          "Debolezza, crampi, stitichezza. Nei casi gravi paralisi, difficoltà respiratoria, danno muscolare.",
+          "ECG: onde T piatte o invertite, sottoslivellamento del tratto ST, onde U, QT lungo, aritmie."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore o cardiologo, se è grave, ci sono aritmie o serve una via centrale.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Trattamento",
+        "urgente": false,
+        "punti": [
+          "Controlla il magnesio: se è basso, correggi prima quello.",
+          "Cerca la causa: diuretici, vomito, diarrea, insulina, broncodilatatori."
+        ],
+        "rami": [
+          { "se": "Lieve o moderata, senza sintomi", "allora": "Potassio per bocca, se possibile." },
+          { "se": "Grave, con sintomi o ECG alterato", "allora": "Potassio cloruro in vena, diluito e con pompa, con monitoraggio ECG." }
+        ]
+      },
+      {
+        "titolo": "Sicurezza del potassio in vena",
+        "urgente": true,
+        "punti": [
+          "Mai in bolo e mai non diluito.",
+          "Velocità abituale: non oltre 10 mmol all'ora.",
+          "In vena periferica, concentrazione non oltre 40 mmol/L.",
+          "Velocità o concentrazioni maggiori: solo se le prescrive un medico esperto, con monitoraggio ECG. Oltre 40 mmol/L serve una via centrale."
+        ]
+      },
+      {
+        "titolo": "Controlli",
+        "urgente": false,
+        "punti": [
+          "Ripeti il potassio dopo qualche ora: le fonti indicano 4 ore, oppure 6-12.",
+          "Controlla funzione renale e magnesio."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le dosi sono quelle della fonte indicata: prima di usarle, confrontale con il protocollo e la farmacia del tuo ospedale.",
+      "Con insufficienza renale il rischio di correggere troppo è alto: chiedi al nefrologo."
+    ],
+    "daVerificare": [
+      "Velocità massima: due protocolli ammettono fino a 20 mmol/ora con pompa nei casi gravi. Seguire quello locale."
+    ],
+    "fonti": [
+      { "testo": "Hypokalaemia. NHS Specialist Pharmacy Service (estratto).", "url": "https://sps.nhs.uk/articles/hypokalaemia/", "consultata": true },
+      { "testo": "Electrolyte disturbances: general prescribing advice. Queensland Health (estratto).", "url": "https://www.health.qld.gov.au/clinical-practice/guidelines-procedures/medicines/safety/electrolyte-disturbances/hypo", "consultata": true },
+      { "testo": "Hypokalaemia. NHS Scotland, Right Decisions (estratto).", "url": "https://www.rightdecisions.scot.nhs.uk/electrolyte-disturbance/hypokalaemia", "consultata": true },
+      { "testo": "Hypokalaemia guidelines. NHS Highland (estratto).", "url": "https://www.rightdecisions.scot.nhs.uk/tam-treatments-and-medicines-nhs-highland/adult-therapeutic-guidelines/fluid-and-electrolytes/treatment-of-low-electrolytes-guidelines/hypokalaemia-guidelines/", "consultata": true },
+      { "testo": "Guideline for the Management of Hypokalaemia in Adults. Gloucestershire Hospitals (estratto).", "url": "https://gloshospitals.nhs.uk/media/documents/Hypokalaemia_1Yw8KWP.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "ipocalcemia",
+    "titolo": "Ipocalcemia (calcio basso)",
+    "categoria": "Squilibrio elettrolitico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "Ca",
+      "calcio",
+      "tetania",
+      "Trousseau",
+      "Chvostek",
+      "calcio gluconato",
+      "QT lungo",
+      "vitamina D"
+    ],
+    "definizione": "Calcio basso, dopo la correzione per l'albumina. I sintomi dipendono anche da quanto rapidamente è sceso.",
+    "flusso": [
+      {
+        "titolo": "Quanto è grave",
+        "urgente": false,
+        "punti": [
+          "Lieve: sopra 1,9 mmol/L (circa 7,6 mg/dL) e senza sintomi.",
+          "Grave: sotto 1,9 mmol/L (circa 7,6 mg/dL), oppure con sintomi a qualunque valore sotto la norma."
+        ]
+      },
+      {
+        "titolo": "Sintomi ed ECG",
+        "urgente": false,
+        "punti": [
+          "Formicolio intorno alla bocca e alle dita, crampi, tetania.",
+          "Segni di Trousseau e di Chvostek.",
+          "Nei casi gravi: spasmo della laringe, convulsioni.",
+          "ECG: QT lungo, aritmie."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore, subito, se c'è spasmo della laringe, convulsioni o aritmia.",
+          "Endocrinologo o internista.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Se è grave",
+        "urgente": true,
+        "punti": [
+          "Calcio gluconato 10%, 10-20 mL in 50-100 mL di glucosata 5%, in vena in 10 minuti, con monitoraggio ECG. Si può ripetere finché passano i sintomi.",
+          "Poi infusione: 100 mL di calcio gluconato 10% in 1 litro di fisiologica o glucosata 5%, a 50-100 mL/ora, regolata sul calcio."
+        ]
+      },
+      {
+        "titolo": "Se è lieve",
+        "urgente": false,
+        "punti": [
+          "Calcio per bocca.",
+          "Cerca e correggi la causa, compresa la carenza di vitamina D."
+        ]
+      },
+      {
+        "titolo": "Esami",
+        "urgente": false,
+        "punti": [
+          "Calcio corretto, fosfato, magnesio, paratormone, vitamina D, funzione renale.",
+          "Se il magnesio è basso va corretto, altrimenti il calcio non risale."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le dosi sono quelle della fonte indicata: prima di usarle, confrontale con il protocollo e la farmacia del tuo ospedale.",
+      "Calcio gluconato e calcio cloruro non sono equivalenti: per correggere l'ipocalcemia usa il gluconato.",
+      "Chi prende digossina va monitorato in continuo durante il calcio in vena.",
+      "Con insufficienza renale grave o dialisi chiedi al nefrologo."
+    ],
+    "daVerificare": [
+      "La copia consultata è del 2013. Le dosi coincidono con una linea guida scozzese del 2025, ma va controllata la versione più recente."
+    ],
+    "fonti": [
+      { "testo": "Emergency Endocrine Guidance: Acute Hypocalcaemia. Society for Endocrinology, copia di Gloucestershire Hospitals.", "url": "https://gloshospitals.nhs.uk/media/documents/Emergency_Guidance_Acute_Hypocalcaemia_in_Adults.pdf", "consultata": true },
+      { "testo": "Emergency management of acute hypocalcaemia in adult patients, addendum. Endocr Connect. 2019;8(6):X1. PMID 32022081 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/32022081", "consultata": true },
+      { "testo": "Management of hypocalcaemia in secondary care. NHS Scotland, versione 3.0, gennaio 2025.", "url": "https://rightdecisions.scot.nhs.uk/media/tr1p2ucm/management-of-hypocalcaemia-in-secondary-care.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "ipercalcemia",
+    "titolo": "Ipercalcemia (calcio alto)",
+    "categoria": "Squilibrio elettrolitico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "Ca",
+      "calcio",
+      "metastasi",
+      "iperparatiroidismo",
+      "zoledronato",
+      "bifosfonati",
+      "tumore",
+      "QT corto"
+    ],
+    "definizione": "Calcio alto, dopo la correzione per l'albumina. In circa il 90% dei casi dipende da iperparatiroidismo primario o da un tumore.",
+    "flusso": [
+      {
+        "titolo": "Quanto è grave",
+        "urgente": false,
+        "punti": [
+          "Sotto 3,0 mmol/L (circa 12,0 mg/dL): spesso senza sintomi, di solito non urgente.",
+          "Tra 3,0 e 3,5 mmol/L (circa 14,0 mg/dL): può dare sintomi, di solito va trattata presto.",
+          "Oltre 3,5 mmol/L (circa 14,0 mg/dL): correzione urgente, rischio di aritmie e coma."
+        ]
+      },
+      {
+        "titolo": "Sintomi ed ECG",
+        "urgente": false,
+        "punti": [
+          "Sete, urine abbondanti, nausea, stitichezza, inappetenza.",
+          "Umore alterato, confusione, fino al coma.",
+          "ECG: QT corto, aritmie."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore, se c'è coma, aritmia o insufficienza renale grave.",
+          "Endocrinologo, internista o oncologo.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Trattamento",
+        "urgente": true,
+        "punti": [
+          "Reidratazione: fisiologica 0,9% in vena, 4-6 litri in 24 ore.",
+          "Nell'anziano e nel nefropatico controlla con attenzione il sovraccarico di liquidi: i volumi vanno ridotti.",
+          "Se non basta: bifosfonato in vena, per esempio acido zoledronico 4 mg in 15 minuti. Con insufficienza renale serve più cautela.",
+          "I diuretici dell'ansa non abbassano il calcio: solo se c'è sovraccarico."
+        ]
+      },
+      {
+        "titolo": "Esami",
+        "urgente": false,
+        "punti": [
+          "Calcio corretto, fosfato, paratormone, funzione renale, ECG.",
+          "Paratormone alto: pensa a iperparatiroidismo. Paratormone basso: cerca un tumore."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "In ortopedia: calcio alto con una frattura patologica o dolore osseo fa pensare a metastasi o mieloma.",
+      "Il bifosfonato ha il massimo effetto dopo 2-4 giorni."
+    ],
+    "limiti": [
+      "Le dosi sono quelle della fonte indicata: prima di usarle, confrontale con il protocollo e la farmacia del tuo ospedale."
+    ],
+    "daVerificare": [
+      "Volumi di liquidi nell'anziano fragile o cardiopatico: la fonte non dà un numero preciso."
+    ],
+    "fonti": [
+      { "testo": "Walsh J, Gittoes N, Selby P. Emergency management of acute hypercalcaemia in adult patients. Society for Endocrinology. Endocr Connect. 2016;5(5):G9-G11.", "url": "https://www.endocrinology.org/media/4277/emergency-guidance_acute-hypercalcaemia-in-adults.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "ipomagnesiemia",
+    "titolo": "Ipomagnesiemia (magnesio basso)",
+    "categoria": "Squilibrio elettrolitico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "Mg",
+      "magnesio",
+      "solfato di magnesio",
+      "inibitori di pompa",
+      "aritmia",
+      "alcol"
+    ],
+    "definizione": "Magnesio sotto 0,7 mmol/L. Spesso accompagna potassio e calcio bassi, e finché non si corregge gli altri non risalgono.",
+    "flusso": [
+      {
+        "titolo": "Quanto è grave",
+        "urgente": false,
+        "punti": [
+          "Lieve: da 0,5 a 0,7 mmol/L (circa 1,7 mg/dL).",
+          "Grave: sotto 0,5 mmol/L (circa 1,2 mg/dL), oppure con sintomi."
+        ]
+      },
+      {
+        "titolo": "Sintomi ed ECG",
+        "urgente": false,
+        "punti": [
+          "Spesso nessun sintomo, o stanchezza, crampi, debolezza.",
+          "Nei casi gravi: tetania, nistagmo, convulsioni, aritmie."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Rianimatore, se ci sono convulsioni o aritmie.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Trattamento",
+        "urgente": true,
+        "punti": [
+          "Cerca la causa: inibitori di pompa protonica, diuretici, diarrea, alcol."
+        ],
+        "rami": [
+          { "se": "Lieve", "allora": "Magnesio per bocca. Può causare diarrea." },
+          { "se": "Grave o con sintomi", "allora": "Solfato di magnesio in vena, in ospedale: dose iniziale 5 g (20 mmol), di solito a 1-2 g all'ora." }
+        ]
+      },
+      {
+        "titolo": "Controlli",
+        "urgente": false,
+        "punti": [
+          "Magnesio, potassio, calcio e funzione renale.",
+          "Continua per 1-2 giorni dopo che il valore è tornato normale."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le dosi sono quelle della fonte indicata: prima di usarle, confrontale con il protocollo e la farmacia del tuo ospedale.",
+      "Con insufficienza renale servono dosi più basse. Se è grave, acuta o in dialisi, chiedi allo specialista prima di iniziare."
+    ],
+    "daVerificare": [
+      "Dose e velocità cambiano tra le fonti: una usa 10-20 mmol in un'ora. Seguire il protocollo locale.",
+      "Soglia di gravità: 0,5 mmol/L per una fonte, 0,4 per un'altra."
+    ],
+    "fonti": [
+      { "testo": "Treating acute hypomagnesaemia in adults. NHS Specialist Pharmacy Service (estratto).", "url": "https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/", "consultata": true },
+      { "testo": "Electrolyte disturbances: general prescribing advice. Queensland Health (estratto).", "url": "https://www.health.qld.gov.au/clinical-practice/guidelines-procedures/medicines/safety/electrolyte-disturbances/hypo", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "ipofosfatemia",
+    "titolo": "Ipofosfatemia (fosfato basso)",
+    "categoria": "Squilibrio elettrolitico",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "P",
+      "fosforo",
+      "fosfato",
+      "rialimentazione",
+      "refeeding",
+      "malnutrizione",
+      "anziano fragile"
+    ],
+    "definizione": "Fosfato sotto 0,8 mmol/L. In ospedale pensa alla sindrome da rialimentazione, quando un paziente malnutrito ricomincia a mangiare.",
+    "flusso": [
+      {
+        "titolo": "Quanto è grave",
+        "urgente": false,
+        "punti": [
+          "Bassa: sotto 0,8 mmol/L (circa 2,5 mg/dL).",
+          "Grave: sotto 0,3 mmol/L (circa 0,9 mg/dL)."
+        ]
+      },
+      {
+        "titolo": "Sintomi ed ECG",
+        "urgente": false,
+        "punti": [
+          "Di solito compaiono solo sotto 0,3 mmol/L: debolezza muscolare, formicolii, convulsioni, aritmie.",
+          "Nei casi gravi: insufficienza respiratoria per debolezza dei muscoli."
+        ]
+      },
+      {
+        "titolo": "Chi è a rischio di rialimentazione",
+        "urgente": false,
+        "punti": [
+          "Basta uno di questi: indice di massa corporea sotto 16; peso calato di oltre il 15% in 3-6 mesi senza volerlo; quasi nessun cibo per più di 10 giorni; potassio, fosfato o magnesio bassi prima di riprendere a nutrirsi.",
+          "Oppure due di questi: indice di massa corporea sotto 18,5; peso calato di oltre il 10% in 3-6 mesi; quasi nessun cibo per più di 5 giorni; abuso di alcol o uso di insulina, chemioterapia, antiacidi o diuretici."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": false,
+        "punti": [
+          "Internista o nutrizionista clinico.",
+          "Rianimatore, se c'è difficoltà respiratoria.",
+          "Numeri di telefono: usa quelli del tuo reparto."
+        ]
+      },
+      {
+        "titolo": "Trattamento",
+        "urgente": false,
+        "punti": [
+          "Forme lievi: spesso basta una dieta adeguata, o fosfato per bocca.",
+          "Sotto 0,3 mmol/L: fosfato in vena, in un ambiente monitorato, prescritto da un medico esperto.",
+          "Controlla e correggi anche potassio, magnesio e calcio.",
+          "Riprendi la nutrizione gradualmente, con un piano del nutrizionista."
+        ]
+      },
+      {
+        "titolo": "Controlli",
+        "urgente": false,
+        "punti": [
+          "Fosfato, potassio, magnesio e calcio ogni giorno nei pazienti a rischio."
+        ]
+      }
+    ],
+    "titoloCriteri": "Criteri",
+    "criteri": [],
+    "interpretazione": [
+      "Nel paziente a rischio il fosfato può scendere quando riprende a nutrirsi: un valore iniziale normale non basta."
+    ],
+    "limiti": [
+      "Con insufficienza renale le dosi vanno ridotte."
+    ],
+    "daVerificare": [
+      "Dosi di fosfato: non inserite perché cambiano molto tra le fonti e tra i prodotti.",
+      "Soglia per la via endovenosa: 0,3 mmol/L per tre fonti, 0,6 per una fonte sulla rialimentazione."
+    ],
+    "fonti": [
+      { "testo": "Hypophosphataemia guidelines. NHS Highland (estratto).", "url": "https://www.rightdecisions.scot.nhs.uk/tam-treatments-and-medicines-nhs-highland/adult-therapeutic-guidelines/fluid-and-electrolytes/treatment-of-low-electrolytes-guidelines/hypophosphataemia-guidelines/", "consultata": true },
+      { "testo": "Nutrition support for adults (CG32), riquadro 1 e tabella 2. NICE.", "url": "https://www.nice.org.uk/guidance/cg32/chapter/Recommendations", "consultata": true },
+      { "testo": "Electrolyte disturbances: general prescribing advice. Queensland Health (estratto).", "url": "https://www.health.qld.gov.au/clinical-practice/guidelines-procedures/medicines/safety/electrolyte-disturbances/hypo", "consultata": true },
+      { "testo": "Rialimentazione: correzione degli elettroliti, PMC11069106, tabella 3.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11069106/table/goae034-T3", "consultata": true },
+      { "testo": "Phosphate Supplementation in Adults Guideline. WA Country Health Service, versione 5.00, novembre 2025.", "url": "https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Phosphate-Supplementation-in-Adults-Guideline.pdf?thn=0", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]

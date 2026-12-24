@@ -10,12 +10,14 @@
 // ===== 1. DATI DI PARTENZA =====
 
 // Le sezioni: nome, file con le schede (è anche l'indirizzo) e descrizione.
+// "breve" è il nome corto usato nel menu in alto, quando quello intero è lungo.
 const SEZIONI = [
   { nome: "Emergenze", file: "emergenze", descrizione: "Cosa valutare, cosa fare subito e chi chiamare." },
-  { nome: "Anatomia radiologica", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
+  { nome: "Elettroliti", file: "elettroliti", descrizione: "Soglie, sintomi, ECG e trattamento." },
+  { nome: "Anatomia radiologica", breve: "Anatomia", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
   { nome: "Classificazioni", file: "classificazioni", descrizione: "Criteri, interpretazione e limiti." },
   { nome: "Test clinici", file: "test-clinici", descrizione: "Esecuzione passo passo, sensibilità e specificità." },
-  { nome: "Regole per il PS", file: "regole", descrizione: "Domande guidate: quando serve la radiografia." },
+  { nome: "Regole per il PS", breve: "Regole PS", file: "regole", descrizione: "Domande guidate: quando serve la radiografia." },
   { nome: "Calcolatori", file: "calcolatori", descrizione: "Conversioni e calcoli." },
 ];
 
@@ -266,7 +268,7 @@ async function avvia() {
   try {                                                       // prova a fare quanto segue
     schede = (await Promise.all(SEZIONI.map(leggiSezione))).flat(); // legge tutti i file insieme
     schede.forEach((s) => { s.testo = testoRicerca(s); });    // prepara il testo per la ricerca
-    menu.append(...SEZIONI.map((s) => creaLink(s.nome, s.file)), creaLink("Preferiti", "preferiti")); // riempie il menu
+    menu.append(...SEZIONI.map((s) => creaLink(s.breve || s.nome, s.file)), creaLink("Preferiti", "preferiti")); // riempie il menu
     history.scrollRestoration = "manual";                     // all'altezza della pagina pensiamo noi
     mostraPagina();                                           // mostra la prima pagina
 

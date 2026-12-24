@@ -7,6 +7,7 @@ Il formato JSON non ammette commenti, quindi la spiegazione dei campi è qui.
 | File | Sezione del sito |
 |---|---|
 | `emergenze.json` | Emergenze |
+| `elettroliti.json` | Elettroliti |
 | `anatomia.json` | Anatomia radiologica |
 | `classificazioni.json` | Classificazioni |
 | `test-clinici.json` | Test clinici |
@@ -31,7 +32,7 @@ Per aggiungere una sezione: crea il file e aggiungi una riga all'elenco `SEZIONI
 | `daVerificare` | Ciò che manca o non è certo. Se non c'è nulla: `[]` |
 | `fonti` | `testo`, `url` e `consultata` (`true` solo se la fonte è stata letta davvero) |
 | `dataVerifica` | Data nel formato `AAAA-MM-GG` |
-| `statoVerifica` | Chi ha controllato i dati e come |
+| `statoVerifica` | Chi ha controllato i dati e come. Finché inizia con `Bozza`, la scheda mostra un avviso in alto |
 
 ## Parti facoltative
 

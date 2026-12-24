@@ -205,9 +205,18 @@ select {                       /* ...e menu a tendina */
 }
 
 .riquadro.emergenza {          /* le emergenze: per prime, su tutta la riga */
-  grid-column: 1 / -1;         /* dalla prima all'ultima colonna */
+  grid-column: 1 / -1;         /* su tutta la riga */
   border-color: var(--allarme); /* bordo rosso */
   background: var(--allarme-tenue); /* sfondo rosso chiaro */
+}
+
+@media (min-width: 900px) {    /* se ci stanno tre colonne */
+  .riquadri {                  /* la griglia */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* tre colonne uguali */
+  }
+  .riquadro.emergenza {        /* le emergenze... */
+    grid-column: span 2;       /* ...ne occupano due */
+  }
 }
 
 .riquadro.emergenza strong {   /* il titolo delle emergenze */
@@ -324,6 +333,16 @@ select {                       /* ...e menu a tendina */
 #pagina p {                 /* paragrafi */
   max-width: 70ch;             /* righe non troppo lunghe */
   margin: 0 0 0.6rem;          /* spazio sotto */
+}
+
+.bozza {                       /* avviso: scheda non ancora controllata */
+  display: inline-block;       /* largo quanto il testo */
+  margin-top: 0.9rem !important; /* spazio sopra */
+  padding: 0.35rem 0.8rem;     /* spazio interno */
+  border-radius: 8px;          /* angoli arrotondati */
+  background: var(--iodio-tenue); /* sfondo color iodio */
+  color: var(--iodio);         /* testo */
+  font-weight: 600;            /* marcato */
 }
 
 .definizione {                 /* la definizione, subito sotto il titolo */
@@ -687,12 +706,28 @@ td {                           /* ...e celle */
 
 /* ===== 13. SCHERMI PICCOLI =====
    Queste regole valgono solo sotto la larghezza indicata. */
-@media (max-width: 1180px) {   /* tablet e finestre strette */
+@media (max-width: 1400px) {   /* portatili: menu più compatto */
+  .barra {                     /* la barra */
+    gap: 1rem;                 /* meno spazio */
+  }
+  #menu a {                    /* le voci del menu */
+    padding: 0.45rem;          /* più vicine */
+    font-size: 0.9375rem;      /* un po' più piccole */
+  }
+  #ricerca {                   /* la ricerca */
+    width: 12.5rem;              /* più stretta */
+  }
+}
+
+@media (max-width: 1200px) {   /* tablet e finestre strette */
   #menu {                      /* il menu non ci sta... */
     display: none;             /* ...si usa la pagina iniziale */
   }
   .barra {                     /* nome e ricerca... */
     justify-content: space-between; /* ...ai due estremi */
+  }
+  #ricerca {                   /* la ricerca */
+    width: 18rem;              /* torna larga */
   }
 }
 
