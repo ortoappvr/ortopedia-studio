@@ -154,9 +154,11 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
     pagina.append(crea("p", "Bozza: non ancora controllata da un medico. Non usarla per decidere.", "bozza")); // lo dice subito
   }
 
-  if (scheda.flusso) pagina.append(creaBlocco(creaFlusso(scheda.flusso))); // percorso con i passaggi
   if (scheda.regole) scheda.regole.forEach((r) => pagina.append(creaRegola(r))); // regole con domande
   if (scheda.equivalenze) pagina.append(creaConvertitore(scheda.equivalenze)); // convertitore di dosi
+  if (scheda.insulina) pagina.append(creaCalcoloInsulina(scheda.insulina)); // schema di insulina
+  if (scheda.dosePediatrica) pagina.append(creaDosePediatrica(scheda.dosePediatrica)); // dose per peso
+  if (scheda.flusso) pagina.append(creaBlocco(creaFlusso(scheda.flusso))); // percorso con i passaggi
   if (scheda.immagini) scheda.immagini.forEach((dati) => pagina.append(creaBlocco(creaFigura(dati)))); // figure
 
   if (scheda.criteri.length > 0) {                   // criteri, esecuzione o misure

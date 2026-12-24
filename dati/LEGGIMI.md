@@ -14,6 +14,8 @@ Il formato JSON non ammette commenti, quindi la spiegazione dei campi è qui.
 | `regole.json` | Regole per il PS |
 | `calcolatori.json` | Calcolatori |
 
+Le pagine «Pronto soccorso» e «Reparto» sono nell'elenco `ESIGENZE` in `js/app.js`: lì decidi quali schede mostrano.
+
 Per aggiungere una sezione: crea il file e aggiungi una riga all'elenco `SEZIONI` in `js/app.js`.
 
 ## Campi di ogni scheda
@@ -56,6 +58,12 @@ Usa solo immagini con una licenza che ne permetta la pubblicazione, senza dati d
 I tre esiti sono `seSi`, `seNo` e `seEscluso`.
 
 **`equivalenze`**: farmaci con la dose equivalente in `mg`. `massimo` è il valore più alto accettato.
+
+**`nomeBreve`** e **`inBreve`**: nome e frase corti per i riquadri degli strumenti.
+
+**`insulina`**: schema calcolato dal peso. `fattore` sono le UI per kg al giorno, `fattoriPrudenti` quelle per i pazienti a rischio, `quotaBasale` la parte di insulina lenta (`0.4` = 40%). In `pasti` ogni `quota` è una parte dell'insulina rapida: insieme devono fare `1`.
+
+**`dosePediatrica`**: per ogni farmaco `mgKg` (mg per kg), `massimo` (mg, mai superato), `quando` e `ripetizione`. Facoltativi: `mgMl` (concentrazione massima), `mgMinuto` (velocità massima) e `minutiMinimi`.
 
 **`flusso`**: passaggi di un'emergenza, con `titolo`, `urgente` (`true` o `false`), `punti` e `rami` (coppie `se` e `allora`).
 

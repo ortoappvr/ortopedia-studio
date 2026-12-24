@@ -167,3 +167,207 @@ function creaConvertitore(dati) {
   calcola();                                         // messaggio iniziale
   return riquadro;                                   // restituisce il riquadro
 }
+
+
+// ===== 4. PARTI IN COMUNE AI CALCOLI SUL PESO =====
+
+// Scrive un numero all'italiana: 11.2 diventa "11,2".
+const scriviNumero = (n) => n.toLocaleString("it-IT", { maximumFractionDigits: 1 });
+
+// Crea un campo per scrivere il peso.
+function creaCampoPeso() {
+  const campo = crea("input");                       // il campo
+  campo.type = "text";                               // testo: così accetta anche la virgola
+  campo.inputMode = "decimal";                       // sul telefono apre la tastiera numerica
+  campo.autocomplete = "off";                        // nessun suggerimento
+  return campo;                                      // lo restituisce
+}
+
+// Crea un'etichetta con dentro il suo campo.
+function creaEtichetta(testo, campo) {
+  const etichetta = crea("label", testo);            // il testo
+  etichetta.append(campo);                           // il campo
+  return etichetta;                                  // la restituisce
+}
+
+// Controlla il peso. Restituisce [peso, errore]: uno dei due è vuoto.
+function controllaPeso(testo, minimo, massimo) {
+  if (testo.trim() === "") return [null, ""];        // campo ancora vuoto
+  const peso = leggiNumero(testo);                   // legge il numero
+  if (Number.isNaN(peso)) return [null, "Scrivi il peso in kg con un solo numero: per esempio 70 oppure 12,5."]; // non è un numero
+  if (peso < minimo || peso > massimo) {             // blocco di sicurezza
+    return [null, "Peso fuori intervallo: ricontrolla. Il calcolo accetta da " + minimo + " a " + massimo + " kg."];
+  }
+  return [peso, ""];                                 // tutto bene
+}
+
+// Crea un riquadro di messaggio. Lo stato sceglie il colore.
+function creaEsito(testo, stato) {
+  const esito = crea("div", testo, "esito");         // il riquadro
+  esito.dataset.stato = stato;                       // lo stato
+  return esito;                                      // lo restituisce
+}
+
+// Crea una tabella: prima riga di intestazioni, poi le righe.
+function creaTabellaDosi(intestazioni, righe) {
+  const contenitore = crea("div", "", "tabella");    // se non ci sta, scorre di lato
+  const tabella = crea("table", "", "dosi");         // la tabella
+  const testa = crea("tr");                          // la riga delle intestazioni
+  intestazioni.forEach((t) => {                      // per ogni intestazione
+    const th = crea("th", t);                        // la cella
+    th.scope = "col";                                // vale per la colonna
+    testa.append(th);                                // la aggiunge
+  });
+  tabella.append(testa);                             // prima riga
+  righe.forEach((celle) => {                         // per ogni riga
+    const riga = crea("tr");                         // la riga
+    celle.forEach((testo, i) => {                    // per ogni cella
+      const cella = crea(i === 0 ? "th" : "td", testo); // la prima è un'intestazione
+      if (i === 0) cella.scope = "row";              // vale per la riga
+      riga.append(cella);                            // la aggiunge
+    });
+    tabella.append(riga);                            // aggiunge la riga
+  });
+  contenitore.append(tabella);                       // la mette nel contenitore
+  return contenitore;                                // lo restituisce
+}
+
+
+// ===== 5. SCHEMA DI INSULINA =====
+
+// Calcola lo schema. "fattore" sono le unità per kg al giorno.
+// Ogni dose è arrotondata all'unità intera più vicina: la penna non dà frazioni.
+function calcolaInsulina(peso, fattore, dati) {
+  const totale = peso * fattore;                     // unità al giorno
+  const basale = Math.round(totale * dati.quotaBasale); // la parte lenta
+  const rapida = totale * (1 - dati.quotaBasale);    // la parte rapida, da dividere
+  const pasti = dati.pasti.map((p) => Math.round(rapida * p.quota)); // una dose per pasto
+  return { totale, basale, pasti };                  // restituisce tutto
+}
+
+// Crea il riquadro con peso, domande e schema.
+function creaCalcoloInsulina(dati) {
+  const riquadro = crea("section", "", "blocco strumento"); // il riquadro
+  function disegna() {                               // disegna (o ridisegna) tutto
+    const risposte = {};                             // le risposte date, per nome
+    const peso = creaCampoPeso();                    // il campo del peso
+    const campi = crea("div", "", "campi");          // contenitore del campo
+    campi.append(creaEtichetta("Peso in kg", peso)); // etichetta e campo
+    const risultato = crea("div");                   // spazio per il risultato
+    risultato.setAttribute("aria-live", "polite");   // i lettori di schermo lo leggono quando cambia
+    const mostra = (...elementi) => risultato.replaceChildren(...elementi); // sostituisce il risultato
+
+    // Ricalcola a ogni modifica.
+    function calcola() {
+      if (risposte.esclusione === "Sì") return mostra(creaEsito(dati.seEsclusione, "stop")); // caso non adatto
+      if (risposte.giaInsulina === "Sì") return mostra(creaEsito(dati.seGiaInsulina, "stop")); // si parte dalla dose di casa
+      const [kg, errore] = controllaPeso(peso.value, dati.pesoMinimo, dati.pesoMassimo); // controlla il peso
+      if (errore) return mostra(creaEsito(errore, "stop")); // peso sbagliato
+      if (kg === null || dati.domande.some((d) => !risposte[d.nome])) { // manca qualcosa
+        return mostra(creaEsito("Scrivi il peso e rispondi a tutte le domande: lo schema compare qui.", ""));
+      }
+      const fattori = risposte.prudenza === "Sì" ? dati.fattoriPrudenti : [dati.fattore]; // dose ridotta o normale
+      const mangia = risposte.mangia === "Sì";       // può ricevere l'insulina dei pasti?
+      const schemi = fattori.map((f) => calcolaInsulina(kg, f, dati)); // uno schema per fattore
+      const intestazioni = ["Quando", "Insulina", ...fattori.map((f) => (fattori.length > 1 ? "Con " + scriviNumero(f) + " UI/kg" : "Dose"))];
+      const righe = [["Ore " + dati.oraBasale, dati.nomeBasale, ...schemi.map((s) => s.basale + " UI")]]; // la basale
+      dati.pasti.forEach((p, i) => righe.push(["Ore " + p.ora + ", " + p.pasto, dati.nomeRapida, // una riga per pasto
+        ...schemi.map((s) => (mangia ? s.pasti[i] + " UI" : "Non dare"))])); // la dose, o il blocco se non mangia
+      const conto = fattori.map((f, i) => scriviNumero(kg) + " kg × " + scriviNumero(f) + " = " + scriviNumero(schemi[i].totale) + " UI al giorno"); // il calcolo, per ricontrollarlo
+      const avvisi = [                               // cosa ricordare
+        ...(fattori.length > 1 ? [dati.notaPrudenza] : []), // perché due colonne
+        ...(mangia ? [] : [dati.notaDigiuno]),       // perché niente insulina ai pasti
+        ...dati.note,                                // note sempre valide
+      ];
+      return mostra(creaEsito(conto.join("; "), "no"), creaTabellaDosi(intestazioni, righe), creaElenco(avvisi)); // mostra tutto
+    }
+
+    const domande = dati.domande.map((d) =>          // crea le domande
+      creaDomanda(d.testo, (r) => { risposte[d.nome] = r; calcola(); })); // e registra le risposte
+    peso.addEventListener("input", calcola);         // ricalcola mentre scrivi
+    const azzera = crea("button", "Azzera", "pulsante"); // per un altro paziente
+    azzera.type = "button";                          // un pulsante semplice
+    azzera.addEventListener("click", () => {         // al clic:
+      disegna();                                     // ricomincia da capo
+      riquadro.querySelector("input").focus();       // e torna al peso
+    });
+    riquadro.replaceChildren(crea("h2", dati.titolo), campi, ...domande, risultato, azzera); // compone il riquadro
+    calcola();                                       // messaggio iniziale
+  }
+  disegna();                                         // primo disegno
+  return riquadro;                                   // restituisce il riquadro
+}
+
+
+// ===== 6. DOSE PEDIATRICA PER PESO =====
+
+// Calcola la dose in mg. Non supera mai il massimo.
+function calcolaDosePediatrica(peso, farmaco) {
+  const teorica = peso * farmaco.mgKg;               // peso per mg/kg
+  return { teorica, dose: Math.round(Math.min(teorica, farmaco.massimo)), ridotta: teorica > farmaco.massimo }; // applica il tetto
+}
+
+// Crea il riquadro con farmaco, peso, domande e dose.
+function creaDosePediatrica(dati) {
+  const riquadro = crea("section", "", "blocco strumento"); // il riquadro
+  function disegna() {                               // disegna (o ridisegna) tutto
+    const risposte = dati.domande.map(() => undefined); // nessuna risposta all'inizio
+    const menu = crea("select");                     // il menu dei farmaci
+    menu.append(...dati.farmaci.map((f, i) => {      // una voce per farmaco
+      const voce = crea("option", f.nome + ", " + f.mgKg + " mg/kg"); // nome e dose
+      voce.value = String(i);                        // il suo numero d'ordine
+      return voce;                                   // la restituisce
+    }));
+    const peso = creaCampoPeso();                    // il campo del peso
+    const campi = crea("div", "", "campi");          // contenitore
+    campi.append(creaEtichetta("Farmaco", menu), creaEtichetta("Peso in kg", peso)); // i due campi
+    const risultato = crea("div");                   // spazio per il risultato
+    risultato.setAttribute("aria-live", "polite");   // i lettori di schermo lo leggono quando cambia
+    const mostra = (...elementi) => risultato.replaceChildren(...elementi); // sostituisce il risultato
+
+    // Ricalcola a ogni modifica.
+    function calcola() {
+      const blocco = dati.domande.findIndex((d, i) => risposte[i] === "Sì"); // c'è una controindicazione?
+      if (blocco >= 0) return mostra(creaEsito(dati.domande[blocco].seSi, "stop")); // si ferma
+      const [kg, errore] = controllaPeso(peso.value, dati.pesoMinimo, dati.pesoMassimo); // controlla il peso
+      if (errore) return mostra(creaEsito(errore, "stop")); // peso sbagliato
+      if (kg === null || risposte.includes(undefined)) { // manca qualcosa
+        return mostra(creaEsito("Scegli il farmaco, scrivi il peso e rispondi alle domande: la dose compare qui.", ""));
+      }
+      const f = dati.farmaci[Number(menu.value)];    // il farmaco scelto
+      const { teorica, dose, ridotta } = calcolaDosePediatrica(kg, f); // il calcolo
+      const righe = [                                // la tabella
+        ["Dose singola", dose.toLocaleString("it-IT") + " mg in vena"], // la dose
+        ["Calcolo", scriviNumero(kg) + " kg × " + f.mgKg + " mg/kg = " + scriviNumero(teorica) + " mg"], // per ricontrollarlo
+        ["Dose massima", f.massimo.toLocaleString("it-IT") + " mg" + (ridotta ? ": applicata, il calcolo la supera" : "")], // il tetto
+        ["Quando", f.quando],                        // prima dell'incisione
+        ["Ripetizione", f.ripetizione],              // se l'intervento è lungo
+      ];
+      if (f.mgMl) righe.push(["Diluizione", "Almeno " + Math.ceil(dose / f.mgMl) + " mL (massimo " + f.mgMl + " mg/mL)"]); // volume minimo
+      if (f.mgMinuto) righe.push(["Infusione", "In almeno " + Math.max(f.minutiMinimi, Math.ceil(dose / f.mgMinuto)) + " minuti. Mai in bolo."]); // durata minima
+      return mostra(creaTabellaDosi([f.nome, "Profilassi chirurgica"], righe)); // mostra la tabella
+    }
+
+    const domande = dati.domande.map((d, i) =>       // crea le domande
+      creaDomanda(d.testo, (r) => { risposte[i] = r; calcola(); })); // e registra le risposte
+    menu.addEventListener("change", () => {          // se cambi farmaco
+      const scelto = menu.value;                     // ricorda quale
+      const kg = peso.value;                         // e il peso
+      disegna();                                     // ricomincia: l'allergia va richiesta di nuovo
+      riquadro.querySelector("select").value = scelto; // rimette il farmaco
+      riquadro.querySelector("input").value = kg;    // e il peso
+      riquadro.querySelector("select").focus();      // resta sul menu
+    });
+    peso.addEventListener("input", calcola);         // ricalcola mentre scrivi
+    const azzera = crea("button", "Azzera", "pulsante"); // per un altro paziente
+    azzera.type = "button";                          // un pulsante semplice
+    azzera.addEventListener("click", () => {         // al clic:
+      disegna();                                     // ricomincia da capo
+      riquadro.querySelector("select").focus();      // e torna al farmaco
+    });
+    riquadro.replaceChildren(crea("h2", dati.titolo), campi, ...domande, risultato, azzera); // compone il riquadro
+    calcola();                                       // messaggio iniziale
+  }
+  disegna();                                         // primo disegno
+  return riquadro;                                   // restituisce il riquadro
+}

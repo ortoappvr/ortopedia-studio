@@ -2,6 +2,8 @@
   {
     "id": "ottawa-caviglia",
     "titolo": "Regole di Ottawa: caviglia e piede",
+    "nomeBreve": "Ottawa caviglia e piede",
+    "inBreve": "Serve la radiografia?",
     "categoria": "Regola decisionale",
     "distretto": "Caviglia e piede",
     "paroleChiave": [
@@ -70,6 +72,8 @@
   {
     "id": "ottawa-ginocchio",
     "titolo": "Regola di Ottawa: ginocchio",
+    "nomeBreve": "Ottawa ginocchio",
+    "inBreve": "Serve la radiografia?",
     "categoria": "Regola decisionale",
     "distretto": "Ginocchio",
     "paroleChiave": [

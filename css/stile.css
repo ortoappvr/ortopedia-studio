@@ -25,6 +25,7 @@
   --su-giallo-tenue: #17183b;  /* testo sopra quello sfondo */
   --rosso: #c4122f;            /* emergenze */
   --rosso-tenue: #fbe3e6;      /* sfondo leggero dello stesso colore */
+  --strumento: #17183b;        /* sfondo degli strumenti */
 }
 
 /* Versione scura: si attiva da sola se il dispositivo usa il tema scuro. */
@@ -42,6 +43,7 @@
     --su-giallo-tenue: #ffe09a;
     --rosso: #ff8d9b;
     --rosso-tenue: #45202c;
+    --strumento: #2c3068;
   }
 }
 
@@ -55,6 +57,14 @@
 
 .tinta-emergenze {             /* rosso */
   --tinta: #c4122f;
+}
+
+.tinta-ps {                    /* pronto soccorso: rosso come le emergenze */
+  --tinta: #c4122f;
+}
+
+.tinta-reparto {               /* reparto: petrolio */
+  --tinta: #0b5a75;
 }
 
 .tinta-anatomia {              /* blu */
@@ -101,6 +111,7 @@
 }
 
 .tinta-emergenze::before,
+.tinta-ps::before,
 .tinta-distretto-caviglia-e-piede::before {
   content: "";                 /* necessario perché l'elemento compaia */
   background-image: url("../immagini/sfondo-caviglia-frontale.jpg"); /* la radiografia */
@@ -124,6 +135,7 @@
   background-position: 100% 80%;
 }
 
+.tinta-reparto::before,
 .tinta-distretto-ginocchio::before {
   content: "";
   background-image: url("../immagini/sfondo-ginocchio-frontale.jpg");
@@ -395,34 +407,8 @@ select {                       /* ...e menu a tendina */
   text-underline-offset: 6px;  /* staccata dal testo */
 }
 
-.riquadro.tinta-emergenze,     /* i due riquadri grandi */
-.riquadro.tinta-anatomia {
-  grid-row: span 1;            /* una sola riga... */
-  min-height: 23rem;           /* ...ma molto alta */
-  padding: 2rem;               /* più spazio interno */
-}
-
-.riquadro.tinta-emergenze {    /* le emergenze */
-  grid-column: span 7;         /* il più largo */
-}
-
-.riquadro.tinta-anatomia {     /* l'anatomia */
-  grid-column: span 5;         /* il resto della riga */
-}
-
-.riquadro.tinta-emergenze strong { /* il nome più grande di tutti */
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-}
-
-.riquadro.tinta-anatomia strong { /* il secondo */
-  max-width: 6em;              /* su due righe */
-  font-size: 2.125rem;
-  text-shadow: 0 0 18px var(--tinta); /* alone */
-}
-
 .riquadro.tinta-anatomia::before { /* la radiografia del ginocchio */
   width: 100%;                 /* occupa tutto il riquadro */
-  opacity: 0.7;                /* più visibile */
 }
 
 .riquadro.tinta-classificazioni::before {
@@ -437,21 +423,50 @@ select {                       /* ...e menu a tendina */
   background-position: 0 50%;  /* a sinistra */
 }
 
-.riquadro.tinta-regole,        /* i due riquadri piccoli */
-.riquadro.tinta-calcolatori {
-  grid-row: span 1;            /* una riga sola */
-  justify-content: center;     /* testo al centro in altezza */
-  padding-block: 1rem;         /* meno spazio */
+.grandi .riquadro {            /* i riquadri grandi: pronto soccorso e reparto */
+  grid-column: span 6;         /* metà riga ciascuno */
+  min-height: 17rem;           /* alti */
+  padding: 2rem;               /* più spazio interno */
 }
 
-.riquadro.tinta-regole strong,
-.riquadro.tinta-calcolatori strong {
-  font-size: 1.375rem;         /* nome più piccolo */
+.grandi .riquadro strong {     /* il nome */
+  font-size: clamp(2.25rem, 4.4vw, 3.25rem); /* il testo più grande della pagina */
 }
 
-.riquadro.tinta-regole span,   /* senza descrizione: il nome basta */
-.riquadro.tinta-calcolatori span {
-  display: none;
+.grandi .riquadro span {       /* la descrizione */
+  font-size: 1.1875rem;        /* più grande */
+}
+
+/* Gli strumenti: scuri, per distinguerli dalle schede da leggere. */
+.strumenti {                   /* il gruppo */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); /* quanti ce ne stanno */
+  gap: 0.75rem;                /* spazio */
+}
+
+.strumento-link {              /* uno strumento */
+  display: flex;               /* nome e spiegazione... */
+  flex-direction: column;      /* ...uno sotto l'altro */
+  gap: 0.5rem;                 /* spazio */
+  padding: 1.4rem 1.5rem;      /* spazio interno */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: var(--strumento); /* sfondo scuro */
+  color: #ffffff;              /* testo bianco */
+  line-height: 1.35;           /* distanza tra le righe */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.strumento-link strong {       /* il nome */
+  color: #ffc531;              /* giallo */
+  font-size: 1.3125rem;        /* grande */
+  font-weight: 750;            /* marcato */
+  line-height: 1.15;           /* righe ravvicinate */
+}
+
+.strumento-link:hover strong { /* passando con il mouse */
+  text-decoration: underline;  /* sottolinea il nome */
+  text-decoration-thickness: 2px; /* linea spessa */
+  text-underline-offset: 4px;  /* staccata dal testo */
 }
 
 .distretti {                   /* i collegamenti ai distretti */
@@ -484,6 +499,15 @@ select {                       /* ...e menu a tendina */
 .testata + .elenco,            /* elenco subito sotto la testata... */
 .introduzione + .elenco {      /* ...o sotto il numero dei risultati */
   margin-top: 1rem;            /* spazio sopra */
+}
+
+.rapido {                      /* elenco di soli titoli */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); /* più colonne */
+}
+
+.rapido .voce {                /* un titolo */
+  justify-content: center;     /* al centro in altezza */
+  padding: 1rem 1.25rem;       /* meno spazio */
 }
 
 .voce {                        /* una scheda dell'elenco */
@@ -541,6 +565,10 @@ select {                       /* ...e menu a tendina */
   display: grid;               /* un riquadro sotto l'altro */
   grid-template-columns: minmax(0, 1fr); /* una colonna */
   gap: 1rem;                   /* spazio tra i riquadri */
+}
+
+.scheda-calcolatori {          /* nei calcolatori la linea è blu */
+  --linea-passi: var(--accento);
 }
 
 .scheda-elettroliti {          /* negli elettroliti la linea è gialla */
@@ -674,6 +702,19 @@ td {                           /* ...e celle */
 
 tr:last-child > * {            /* l'ultima riga */
   border-bottom: 0;            /* senza linea */
+}
+
+.dosi {                        /* la tabella con le dosi calcolate */
+  margin-bottom: 1rem;         /* spazio sotto */
+  font-size: 1.125rem;         /* più grande: va letta senza errori */
+}
+
+.dosi td {                     /* le celle */
+  font-weight: 650;            /* marcate */
+}
+
+.strumento > div + .pulsante { /* il pulsante Azzera sotto un elenco */
+  margin-top: 1.25rem;         /* spazio sopra */
 }
 
 /* ===== 11. PASSAGGI LUNGO LA LINEA ===== */
@@ -955,17 +996,8 @@ ul + .rami {                   /* alternative dopo un elenco */
 /* ===== 14. SCHERMI PICCOLI =====
    Queste regole valgono solo sotto la larghezza indicata. */
 @media (max-width: 1000px) {   /* tablet */
-  .riquadro,                   /* tutti i riquadri... */
-  .riquadro.tinta-anatomia {
-    grid-column: span 6;       /* ...a due a due */
-  }
-  .riquadro.tinta-emergenze {  /* le emergenze */
-    grid-column: 1 / -1;       /* su tutta la riga */
-    min-height: 16rem;         /* meno alte */
-  }
-  .riquadro.tinta-anatomia {   /* l'anatomia */
-    grid-column: 1 / -1;       /* su tutta la riga */
-    min-height: 14rem;         /* meno alta */
+  .riquadro {                  /* i riquadri dello studio */
+    grid-column: span 6;       /* a due a due */
   }
 }
 
@@ -987,23 +1019,30 @@ ul + .rami {                   /* alternative dopo un elenco */
     grid-auto-rows: auto;      /* altezza secondo il contenuto */
     gap: 0.75rem;              /* più vicini */
   }
-  .riquadro,                   /* tutti i riquadri */
-  .riquadro.tinta-emergenze,
-  .riquadro.tinta-anatomia {
+  .riquadro {                  /* tutti i riquadri */
     grid-column: 1 / -1;       /* uno per riga */
     grid-row: auto;            /* altezza libera */
     min-height: 5.75rem;       /* bassi */
     padding: 1.25rem 1.4rem;   /* meno spazio interno */
     border-radius: 1.4rem;     /* angoli un po' meno arrotondati */
   }
-  .riquadro.tinta-emergenze {  /* le emergenze */
-    min-height: 11.5rem;       /* restano il riquadro più alto */
+  .grandi .riquadro {          /* pronto soccorso e reparto */
+    grid-column: 1 / -1;       /* uno per riga */
+    min-height: 9.5rem;        /* più alti degli altri */
+    padding: 1.4rem;           /* meno spazio interno */
+  }
+  .strumenti {                 /* gli strumenti */
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* a due a due */
+  }
+  .strumento-link {            /* uno strumento */
+    padding: 1.1rem;           /* meno spazio interno */
+    font-size: 1rem;           /* testo un po' più piccolo */
+  }
+  .strumento-link strong {     /* il nome */
+    font-size: 1.1875rem;      /* più piccolo */
   }
   .riquadro strong {           /* i nomi */
     font-size: 1.4rem;         /* più piccoli */
-  }
-  .riquadro.tinta-anatomia strong { /* l'anatomia */
-    font-size: 1.6rem;         /* un po' più grande */
   }
   .riquadro.tinta-elettroliti::before, /* i disegni */
   .riquadro.tinta-test-clinici::before {
@@ -1011,13 +1050,6 @@ ul + .rami {                   /* alternative dopo un elenco */
     width: 6.5rem;             /* piccoli */
     background-position: 100% 0; /* in alto */
     background-size: auto 2.4rem; /* altezza fissa */
-  }
-  .riquadro.tinta-regole,      /* i due riquadri senza descrizione */
-  .riquadro.tinta-calcolatori {
-    min-height: 4.5rem;        /* ancora più bassi */
-  }
-  .testata h1 {                /* il titolo */
-    max-width: none;           /* tutta la larghezza */
   }
   .testata::before {           /* l'immagine nella testata */
     width: 75%;                /* più larga... */

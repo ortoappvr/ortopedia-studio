@@ -1,7 +1,193 @@
 [
   {
+    "id": "insulina",
+    "titolo": "Schema iniziale di insulina",
+    "nomeBreve": "Insulina",
+    "inBreve": "Dal peso allo schema: Lantus e Humalog",
+    "categoria": "Calcolatore",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "diabete",
+      "iperglicemia",
+      "Humalog",
+      "lispro",
+      "Lantus",
+      "glargine",
+      "basal-bolus",
+      "basale",
+      "conversione",
+      "UI",
+      "glicemia"
+    ],
+    "definizione": "Calcola dal peso le dosi iniziali di insulina sottocute per un adulto ricoverato, non critico, che passa dalle compresse all'insulina.",
+    "insulina": {
+      "titolo": "Calcola lo schema",
+      "fattore": 0.4,
+      "fattoriPrudenti": [
+        0.2,
+        0.3
+      ],
+      "quotaBasale": 0.4,
+      "nomeBasale": "Lantus (glargine)",
+      "nomeRapida": "Humalog (lispro)",
+      "oraBasale": 8,
+      "pasti": [
+        { "ora": 8, "pasto": "colazione", "quota": 0.2 },
+        { "ora": 12, "pasto": "pranzo", "quota": 0.4 },
+        { "ora": 20, "pasto": "cena", "quota": 0.4 }
+      ],
+      "pesoMinimo": 35,
+      "pesoMassimo": 150,
+      "domande": [
+        { "nome": "esclusione", "testo": "È presente almeno una di queste condizioni: meno di 18 anni, gravidanza, chetoacidosi o stato iperosmolare, paziente critico, glicemia sotto 140 o sopra 400 mg/dL?" },
+        { "nome": "giaInsulina", "testo": "Fa già insulina a casa, o ha un diabete di tipo 1?" },
+        { "nome": "prudenza", "testo": "Ha 70 anni o più, un filtrato renale sotto 60 mL/min, oppure è fragile o sottopeso?" },
+        { "nome": "mangia", "testo": "Mangia regolarmente?" }
+      ],
+      "seEsclusione": "Schema non applicabile. Chiama il diabetologo o l'internista; il rianimatore se il paziente è critico.",
+      "seGiaInsulina": "Non calcolare dal peso: si parte dalla dose che fa a casa. Decidi con il diabetologo.",
+      "notaPrudenza": "Rischio alto di ipoglicemia: la dose è ridotta. Parti dalla colonna più bassa.",
+      "notaDigiuno": "Se non mangia, l'insulina dei pasti non si dà. Chiedi al diabetologo come regolare la basale.",
+      "note": [
+        "Misura la glicemia prima di ogni dose.",
+        "Se non ha mai fatto insulina, valuta con il diabetologo una basale più bassa: AMD, FADOI e SID indicano il 30% in meno.",
+        "Fai ricontrollare il calcolo a un collega prima di prescrivere."
+      ]
+    },
+    "flusso": [
+      {
+        "titolo": "Prima di iniziare",
+        "urgente": false,
+        "punti": [
+          "Sospendi gli antidiabetici orali se il paziente è instabile, non mangia regolarmente o ha insufficienza renale o epatica.",
+          "Controlla glicemia, creatinina e potassio.",
+          "Controlla la penna: Lantus e Humalog non sono intercambiabili."
+        ]
+      },
+      {
+        "titolo": "Se la glicemia scende sotto 70 mg/dL",
+        "urgente": true,
+        "punti": [
+          "Non dare la dose di insulina prevista finché lo schema non è stato rivalutato."
+        ],
+        "rami": [
+          { "se": "È sveglio e può deglutire", "allora": "15 g di zuccheri semplici per bocca. Ricontrolla dopo 15 minuti e ripeti se è sotto 100 mg/dL." },
+          { "se": "È confuso o non cosciente", "allora": "Emergenza: glucosata 33% in vena, poi glucosata 10%. Niente per bocca." }
+        ]
+      },
+      {
+        "titolo": "Nei giorni dopo",
+        "urgente": false,
+        "punti": [
+          "Obiettivo: sotto 140 mg/dL prima dei pasti, sotto 180 mg/dL dopo.",
+          "Basale: aumenta o riduci del 10-20% ogni 1-2 giorni.",
+          "Dose dei pasti: aumenta o riduci di 1-2 UI ogni 1-2 giorni.",
+          "Ricalcola se cambiano pasti, funzione renale o cortisone."
+        ]
+      }
+    ],
+    "titoloCriteri": "Come si calcola",
+    "criteri": [
+      { "nome": "Dose totale", "testo": "0,4 UI per kg al giorno. Da 0,2 a 0,3 se il rischio di ipoglicemia è alto." },
+      { "nome": "Lantus", "testo": "40% della dose totale, alle 8." },
+      { "nome": "Humalog", "testo": "60% della dose totale: 20% alle 8, 40% alle 12, 40% alle 20." },
+      { "nome": "Esempio", "testo": "70 kg: 28 UI al giorno. Lantus 11 UI; Humalog 3, 7 e 7 UI." }
+    ],
+    "interpretazione": [
+      "È un punto di partenza: la dose giusta si trova con le glicemie dei giorni dopo.",
+      "Ogni dose è arrotondata all'unità intera più vicina, quindi la somma può differire di poco dal totale."
+    ],
+    "limiti": [
+      "Vale solo per insulina sottocute in adulti non critici.",
+      "Chi prende cortisone può avere bisogno di dosi diverse: chiedi al diabetologo.",
+      "Non comprende le dosi di correzione per la glicemia alta."
+    ],
+    "daVerificare": [
+      "Divisione 40% basale e 60% ai pasti: è lo schema indicato per questo sito. Le linee guida consultate usano 50% e 50%.",
+      "Divisione tra i pasti 20-40-40: rientra negli intervalli di AMD, FADOI e SID (20-30%, 30-40%, 30-40%).",
+      "La linea guida italiana del 2023 suggerisce di iniziare con la sola basale, con prove di qualità molto bassa: è stata letta solo in parte.",
+      "Protocollo del proprio ospedale, comprese le dosi di correzione: da inserire."
+    ],
+    "fonti": [
+      { "testo": "Trialogue. La gestione dell'iperglicemia in area medica. Consenso AMD, FADOI, SID. Ital J Med. 2012;6:123-132.", "url": "https://italjmed.org/ijm/article/download/itjm.2012.123/pdf/322", "consultata": true },
+      { "testo": "Umpierrez GE, et al. Schema basal-bolus per pazienti non critici, Endocrine Society 2012: tabella (dosi per kg, età e filtrato renale).", "url": "https://academic.oup.com/view-large/97184088", "consultata": true },
+      { "testo": "Management of Hyperglycemia in Hospitalized Adult Patients in Non-Critical Care Settings. Endocrine Society, 2022 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9653018", "consultata": true },
+      { "testo": "La gestione del paziente adulto con diabete o con iperglicemia ricoverato in setting clinico non critico. SIMI, AMD, SID e altri. SNLG, 2023 (letta in parte).", "url": "https://www.iss.it/documents/20126/8331678/LG-222_SIMI-et-al_Diabete-in-setting-non-critico", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "antibiotico-pediatrico",
+    "titolo": "Antibiotico pediatrico: profilassi chirurgica",
+    "nomeBreve": "Antibiotico pediatrico",
+    "inBreve": "Dose per kg di cefazolina e clindamicina",
+    "categoria": "Calcolatore",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "bambino",
+      "pediatria",
+      "cefazolina",
+      "clindamicina",
+      "profilassi",
+      "mg/kg",
+      "dose",
+      "frattura esposta",
+      "allergia",
+      "antibiotici"
+    ],
+    "definizione": "Calcola dal peso la dose singola di cefazolina o clindamicina da dare prima di un intervento ortopedico in un bambino.",
+    "dosePediatrica": {
+      "titolo": "Calcola la dose",
+      "pesoMinimo": 3,
+      "pesoMassimo": 119,
+      "farmaci": [
+        { "nome": "Cefazolina", "mgKg": 30, "massimo": 2000, "quando": "Entro 30 minuti prima dell'intervento", "ripetizione": "Se l'intervento dura più di 4 ore" },
+        { "nome": "Clindamicina", "mgKg": 10, "massimo": 900, "quando": "Entro 60 minuti prima dell'incisione", "ripetizione": "Se l'intervento dura più di 6 ore", "mgMl": 18, "mgMinuto": 30, "minutiMinimi": 10 }
+      ],
+      "domande": [
+        { "testo": "Ha meno di 1 mese, o è un neonato prematuro?", "seSi": "Calcolo non applicabile: nei neonati chiama il neonatologo o il pediatra." },
+        { "testo": "È allergico al farmaco scelto? Per la cefazolina conta anche una reazione grave a penicilline o cefalosporine.", "seSi": "Non dare questo farmaco. Scegli l'alternativa con l'anestesista o l'infettivologo." },
+        { "testo": "Ha un'insufficienza renale o epatica nota?", "seSi": "Calcolo non applicabile: la dose va decisa con il pediatra o il farmacista." }
+      ]
+    },
+    "titoloCriteri": "Dosi usate",
+    "criteri": [
+      { "nome": "Cefazolina", "testo": "30 mg/kg, massimo 2 g. È la prima scelta." },
+      { "nome": "Clindamicina", "testo": "10 mg/kg, massimo 900 mg. Alternativa in caso di allergia ai beta-lattamici." }
+    ],
+    "interpretazione": [
+      "Fratture esposte di grado I e II: una sola dose di cefazolina.",
+      "Fratture esposte di grado III e amputazioni traumatiche: stessa dose di cefazolina, salvo che sia già in corso un antibiotico ad ampio spettro.",
+      "Riduzione incruenta di una frattura: profilassi non raccomandata.",
+      "Dopo l'intervento, di regola, non si prosegue."
+    ],
+    "limiti": [
+      "Sono dosi singole di profilassi. Non usarle per curare un'infezione: lì la dose è giornaliera e divisa in più somministrazioni.",
+      "Pesa il bambino: con un peso stimato la dose può essere sbagliata.",
+      "La dose è in mg: i mL dipendono dalla confezione e da come è stata preparata."
+    ],
+    "daVerificare": [
+      "Clindamicina 10 mg/kg e massimo 900 mg: da un ospedale pediatrico statunitense. Il consenso italiano la cita come alternativa ma non riporta la dose.",
+      "Durata dell'infusione della clindamicina: il calcolo usa il limite della scheda tecnica (30 mg al minuto, almeno 10 minuti). L'ospedale statunitense usa 30 minuti.",
+      "Schede tecniche italiane e protocollo del proprio ospedale: da confrontare.",
+      "Profilassi del tetano e scelta dell'antibiotico nelle fratture esposte gravi: non inserite."
+    ],
+    "fonti": [
+      { "testo": "Opri F, et al. Surgical Antimicrobial Prophylaxis in Patients of Neonatal and Pediatric Age Undergoing Orthopedic and Hand Surgery: RAND/UCLA consensus. Antibiotics. 2022;11(3):289.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8944525", "consultata": true },
+      { "testo": "Antibiotic Prophylaxis for Surgery Guideline. Children's Hospital of Orange County, 2023 (estratto: clindamicina).", "url": "https://choc.org/wp-content/uploads/careguidelines/2023_Antibiotic_Prophylaxis_for_Surgery_Guideline_with_References.pdf", "consultata": true },
+      { "testo": "Antimicrobial Prophylaxis in Surgery. ASHP, versione tascabile (estratto: cefazolina).", "url": "https://eguideline.guidelinecentral.com/i/109326/7", "consultata": true },
+      { "testo": "Clindamycin 150 mg/mL, scheda tecnica britannica (diluizione, velocità, età).", "url": "https://www.medicines.org.uk/emc/product/101188/smpc", "consultata": true },
+      { "testo": "Cefazolina K24 Pharmaceuticals, scheda del farmaco. Codifa (estratto: età minima e funzione renale).", "url": "https://www.codifa.it/farmaci/c/cefazolina-k24-pharmaceuticals-soluzione-cefazolina-sodica-antibatterici-cefalosporinici", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
     "id": "equivalenza-steroidi",
     "titolo": "Equivalenza tra corticosteroidi",
+    "nomeBreve": "Cortisonici",
+    "inBreve": "Dosi equivalenti tra un farmaco e l'altro",
     "categoria": "Calcolatore",
     "distretto": "Generale",
     "paroleChiave": [
