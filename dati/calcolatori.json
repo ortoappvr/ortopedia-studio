@@ -88,7 +88,7 @@
     ],
     "titoloCriteri": "Come si calcola",
     "criteri": [
-      { "nome": "Dose totale", "testo": "0,4 UI per kg al giorno. Da 0,2 a 0,3 se il rischio di ipoglicemia è alto." },
+      { "nome": "Dose totale", "testo": "0,4 UI per kg al giorno, dal protocollo di reparto. Da 0,2 a 0,3 se il rischio di ipoglicemia è alto, dalle linee guida." },
       { "nome": "Lantus", "testo": "40% della dose totale, alle 8." },
       { "nome": "Humalog", "testo": "60% della dose totale: 20% alle 8, 40% alle 12, 40% alle 20." },
       { "nome": "Esempio", "testo": "70 kg: 28 UI al giorno. Lantus 11 UI; Humalog 3, 7 e 7 UI." }
@@ -103,12 +103,14 @@
       "Non comprende le dosi di correzione per la glicemia alta."
     ],
     "daVerificare": [
-      "Divisione 40% basale e 60% ai pasti: è lo schema indicato per questo sito. Le linee guida consultate usano 50% e 50%.",
+      "Divisione 40% basale e 60% ai pasti: è quella del protocollo di reparto. Le linee guida consultate usano 50% e 50%.",
+      "Dose ridotta (0,2-0,3 UI per kg) e blocchi del calcolo: vengono dalle linee guida. Controllare se il protocollo di reparto dice lo stesso.",
       "Divisione tra i pasti 20-40-40: rientra negli intervalli di AMD, FADOI e SID (20-30%, 30-40%, 30-40%).",
       "La linea guida italiana del 2023 suggerisce di iniziare con la sola basale, con prove di qualità molto bassa: è stata letta solo in parte.",
-      "Protocollo del proprio ospedale, comprese le dosi di correzione: da inserire."
+      "Dosi di correzione per la glicemia alta: da inserire dal protocollo di reparto."
     ],
     "fonti": [
+      { "testo": "Protocollo interno di reparto per la terapia insulinica: 0,4 UI per kg, 40% basale e 60% ai pasti. Data e versione da aggiungere.", "url": "", "consultata": false },
       { "testo": "Trialogue. La gestione dell'iperglicemia in area medica. Consenso AMD, FADOI, SID. Ital J Med. 2012;6:123-132.", "url": "https://italjmed.org/ijm/article/download/itjm.2012.123/pdf/322", "consultata": true },
       { "testo": "Umpierrez GE, et al. Schema basal-bolus per pazienti non critici, Endocrine Society 2012: tabella (dosi per kg, età e filtrato renale).", "url": "https://academic.oup.com/view-large/97184088", "consultata": true },
       { "testo": "Management of Hyperglycemia in Hospitalized Adult Patients in Non-Critical Care Settings. Endocrine Society, 2022 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9653018", "consultata": true },
