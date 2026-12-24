@@ -17,6 +17,8 @@
   <title>Ortopedia Studio</title>
   <!-- Icona della linguetta: lo stesso segno della testata, file in "immagini" -->
   <link rel="icon" href="immagini/segno.svg" type="image/svg+xml">
+  <!-- Carica subito il carattere del sito, così il testo non cambia aspetto dopo -->
+  <link rel="preload" href="carattere/onest.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Collega il file che definisce l'aspetto grafico -->
   <link rel="stylesheet" href="css/stile.css">
   <!-- Collega i tre file di comportamento, in ordine; "defer" = eseguili a pagina pronta -->
@@ -28,7 +30,7 @@
 <!-- "body": tutto ciò che si vede nella pagina -->
 <body>
 
-  <!-- Barra in alto, uguale in tutte le pagine: nome, menu e ricerca -->
+  <!-- Barra in alto, uguale in tutte le pagine: nome, ricerca e preferiti -->
   <header class="barra">
     <!-- Nome del sito: cliccandolo si torna alla pagina iniziale -->
     <a class="nome" href="#">
@@ -36,12 +38,12 @@
       <img src="immagini/segno.svg" alt="" width="32" height="32">
       Ortopedia Studio
     </a>
-    <!-- Menu delle sezioni: lo riempie app.js. Sui telefoni è nascosto: si usa la pagina iniziale -->
-    <nav id="menu" aria-label="Sezioni"></nav>
     <!-- Etichetta della ricerca, letta dai lettori di schermo -->
     <label class="solo-lettori" for="ricerca">Cerca nel sito</label>
     <!-- Campo di ricerca; il "placeholder" è l'esempio in grigio -->
     <input id="ricerca" type="search" placeholder="Cerca una scheda" autocomplete="off">
+    <!-- Collegamento ai preferiti -->
+    <a id="vai-preferiti" href="#preferiti">Preferiti</a>
   </header>
 
   <!-- La pagina: app.js ci mette di volta in volta il contenuto giusto -->

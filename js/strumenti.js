@@ -9,11 +9,13 @@ function creaFlusso(passi) {
     const li = crea("li", "", p.urgente ? "passo urgente" : "passo"); // rosso se urgente
     li.append(crea("h2", p.titolo));                 // il titolo
     if (p.punti) li.append(creaElenco(p.punti));     // le cose da fare o valutare
+    const rami = crea("div", "", "rami");            // contenitore delle alternative
     (p.rami || []).forEach((r) => {                  // le alternative, se ci sono
       const ramo = crea("div", "", "ramo");          // un riquadro per ognuna
       ramo.append(crea("strong", r.se), r.allora);   // condizione e azione
-      li.append(ramo);                               // la aggiunge al passaggio
+      rami.append(ramo);                             // la aggiunge alle altre
     });
+    if (rami.children.length > 0) li.append(rami);   // le mette nel passaggio, se ce ne sono
     elenco.append(li);                               // aggiunge il passaggio
   });
   return elenco;                                     // restituisce il percorso
@@ -66,7 +68,7 @@ function valutaRegola(regola, risposte) {
 
 // Crea il riquadro completo di una regola.
 function creaRegola(regola) {
-  const riquadro = crea("section", "", "strumento");  // il riquadro
+  const riquadro = crea("section", "", "blocco strumento"); // il riquadro
   function disegna() {                                // disegna (o ridisegna) tutto
     const risposte = regola.domande.map(() => undefined); // all'inizio nessuna risposta
     const esito = crea("div", "", "esito");           // spazio per il risultato
@@ -108,7 +110,7 @@ function converti(dose, mgPartenza, mgArrivo) {
 
 // Crea il riquadro del convertitore.
 function creaConvertitore(dati) {
-  const riquadro = crea("section", "", "strumento"); // il riquadro
+  const riquadro = crea("section", "", "blocco strumento"); // il riquadro
   const campi = crea("div", "", "campi");            // contenitore dei campi
 
   const menu = crea("select");                       // menu a tendina dei farmaci

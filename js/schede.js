@@ -128,55 +128,62 @@ function creaCriteri(criteri) {
 
 // ===== 3. SCHEDA COMPLETA =====
 
+// Crea un riquadro bianco con dentro gli elementi ricevuti.
+function creaBlocco(...elementi) {
+  const blocco = crea("section", "", "blocco");      // il riquadro
+  blocco.append(...elementi);                        // ci mette dentro tutto
+  return blocco;                                     // lo restituisce
+}
+
 // Mette insieme tutte le parti. Quelle facoltative compaiono solo se ci sono i dati.
 function creaScheda(scheda, preferita, alClicPreferiti) {
-  const pagina = document.createDocumentFragment();  // contenitore provvisorio, non visibile
+  // Il contenitore ha il colore della sezione: lo usa la linea dei passaggi.
+  const pagina = crea("article", "", "scheda scheda-" + scheda.sezione.file);
 
-  const testa = crea("div", "", "titolo-scheda");    // titolo e pulsante dei preferiti
+  const testata = crea("header", "", "testata tinta-" + scheda.sezione.file); // testata colorata
   const titolo = crea("h1", scheda.titolo);          // il titolo
   titolo.tabIndex = -1;                              // permette ad app.js di spostarci la lettura
   const stella = crea("button", preferita ? "Nei preferiti" : "Aggiungi ai preferiti", "pulsante"); // il pulsante
   stella.type = "button";                            // un pulsante semplice
   stella.setAttribute("aria-pressed", String(preferita)); // segnala se è già tra i preferiti
   stella.addEventListener("click", alClicPreferiti); // cosa fare al clic: lo decide app.js
-  testa.append(titolo, stella);                      // li mette insieme
-  pagina.append(testa);                               // li aggiunge
+  testata.append(titolo, crea("p", scheda.definizione), stella); // titolo, definizione e pulsante
+  pagina.append(testata);                            // aggiunge la testata
+
   if (scheda.statoVerifica.startsWith("Bozza")) {    // se nessun medico l'ha ancora controllata
     pagina.append(crea("p", "Bozza: non ancora controllata da un medico. Non usarla per decidere.", "bozza")); // lo dice subito
   }
 
-  pagina.append(crea("p", scheda.definizione, "definizione")); // la definizione
-
-  if (scheda.flusso) pagina.append(creaFlusso(scheda.flusso)); // percorso di emergenza
+  if (scheda.flusso) pagina.append(creaBlocco(creaFlusso(scheda.flusso))); // percorso con i passaggi
   if (scheda.regole) scheda.regole.forEach((r) => pagina.append(creaRegola(r))); // regole con domande
   if (scheda.equivalenze) pagina.append(creaConvertitore(scheda.equivalenze)); // convertitore di dosi
-  if (scheda.immagini) scheda.immagini.forEach((dati) => pagina.append(creaFigura(dati))); // figure
+  if (scheda.immagini) scheda.immagini.forEach((dati) => pagina.append(creaBlocco(creaFigura(dati)))); // figure
 
   if (scheda.criteri.length > 0) {                   // criteri, esecuzione o misure
-    pagina.append(crea("h2", scheda.titoloCriteri), creaCriteri(scheda.criteri)); // titolo ed elenco
-  }
-  if (scheda.interpretazione.length > 0) {           // interpretazione
-    pagina.append(crea("h2", "Interpretazione"), creaElenco(scheda.interpretazione)); // titolo ed elenco
+    pagina.append(creaBlocco(crea("h2", scheda.titoloCriteri), creaCriteri(scheda.criteri))); // titolo ed elenco
   }
   if (scheda.accuratezza) {                          // sensibilità e specificità
-    pagina.append(crea("h2", "Sensibilità e specificità"), creaTabella(scheda.accuratezza)); // titolo e tabella
+    pagina.append(creaBlocco(crea("h2", "Sensibilità e specificità"), creaTabella(scheda.accuratezza))); // titolo e tabella
+  }
+
+  const coppia = crea("div", "", "coppia");          // interpretazione e limiti, affiancati se c'è spazio
+  if (scheda.interpretazione.length > 0) {           // interpretazione
+    coppia.append(creaBlocco(crea("h2", "Interpretazione"), creaElenco(scheda.interpretazione))); // titolo ed elenco
   }
   if (scheda.limiti.length > 0) {                    // limiti
-    pagina.append(crea("h2", "Limiti"), creaElenco(scheda.limiti)); // titolo ed elenco
+    coppia.append(creaBlocco(crea("h2", "Limiti"), creaElenco(scheda.limiti))); // titolo ed elenco
   }
+  if (coppia.children.length > 0) pagina.append(coppia); // solo se contiene qualcosa
+
   if (scheda.daVerificare.length > 0) {              // ciò che non è certo
-    const riquadro = crea("div", "", "da-verificare"); // il riquadro color iodio
+    const riquadro = crea("section", "", "da-verificare"); // il riquadro giallo
     riquadro.append(crea("h2", "DA VERIFICARE"), creaElenco(scheda.daVerificare)); // titolo ed elenco
     pagina.append(riquadro);                         // lo aggiunge
   }
 
-  const fonti = creaFonti(scheda.fonti);             // le fonti
-  fonti.className = "fonti";                         // classe per l'aspetto
-  pagina.append(crea("h2", "Fonti"), fonti);         // titolo ed elenco
-
-  const nota = crea("div", "", "nota-scheda");       // la nota finale
+  const nota = crea("footer", "", "nota-scheda");    // la parte finale; l'avvertenza è in fondo a ogni pagina
+  nota.append(crea("h2", "Fonti"), creaFonti(scheda.fonti)); // le fonti
   nota.append(crea("p", "Data di verifica: " + dataItaliana(scheda.dataVerifica) + ". " + scheda.statoVerifica)); // data e stato
-  nota.append(crea("p", "Contenuto di studio: non sostituisce la decisione clinica.")); // avvertenza
   pagina.append(nota);                               // la aggiunge in fondo
   return pagina;                                     // restituisce la scheda
 }

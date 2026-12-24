@@ -10,14 +10,14 @@
 // ===== 1. DATI DI PARTENZA =====
 
 // Le sezioni: nome, file con le schede (è anche l'indirizzo) e descrizione.
-// "breve" è il nome corto usato nel menu in alto, quando quello intero è lungo.
+// Il colore e l'immagine di ogni sezione sono in css/stile.css, alla voce "tinte".
 const SEZIONI = [
   { nome: "Emergenze", file: "emergenze", descrizione: "Cosa valutare, cosa fare subito e chi chiamare." },
+  { nome: "Anatomia radiologica", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
   { nome: "Elettroliti", file: "elettroliti", descrizione: "Soglie, sintomi, ECG e trattamento." },
-  { nome: "Anatomia radiologica", breve: "Anatomia", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
   { nome: "Classificazioni", file: "classificazioni", descrizione: "Criteri, interpretazione e limiti." },
-  { nome: "Test clinici", file: "test-clinici", descrizione: "Esecuzione passo passo, sensibilità e specificità." },
-  { nome: "Regole per il PS", breve: "Regole PS", file: "regole", descrizione: "Domande guidate: quando serve la radiografia." },
+  { nome: "Test clinici", file: "test-clinici", descrizione: "Come si fanno e quanto sono affidabili." },
+  { nome: "Regole per il PS", file: "regole", descrizione: "Domande guidate: quando serve la radiografia." },
   { nome: "Calcolatori", file: "calcolatori", descrizione: "Conversioni e calcoli." },
 ];
 
@@ -33,7 +33,7 @@ const posizioni = {};                  // a che altezza eri in ogni pagina, per 
 
 // Elementi della pagina che ci servono, cercati per "id".
 const campoRicerca = document.getElementById("ricerca"); // il campo di ricerca
-const menu = document.getElementById("menu");            // il menu in alto
+const vaiPreferiti = document.getElementById("vai-preferiti"); // il collegamento ai preferiti
 const pagina = document.getElementById("pagina");        // lo spazio del contenuto
 
 
@@ -105,11 +105,15 @@ function indirizzoDistretto(nome) {
   return "distretto-" + semplifica(nome).replace(/\s+/g, "-"); // minuscolo, con i trattini
 }
 
-// Crea il titolo di una pagina.
-function creaTitolo(testo) {
+// Crea la testata colorata di una pagina: titolo e, se c'è, una frase.
+// "tinta" è il nome di una sezione o di un distretto: decide colore e immagine.
+function creaTestata(testo, frase, tinta) {
+  const testata = crea("header", "", "testata tinta-" + tinta); // il riquadro colorato
   const titolo = crea("h1", testo);                           // il titolo
   titolo.tabIndex = -1;                                       // permette di spostarci la lettura
-  return titolo;                                              // lo restituisce
+  testata.append(titolo);                                     // lo aggiunge
+  if (frase) testata.append(crea("p", frase));                // e la frase, se c'è
+  return testata;                                             // la restituisce
 }
 
 // Crea il percorso in alto, per esempio "Home / Classificazioni".
@@ -123,26 +127,22 @@ function creaPercorso(links) {
   return percorso;                                            // lo restituisce
 }
 
-// Crea un elenco di schede: titolo e definizione.
-function creaElencoSchede(elenco) {
+// Crea un elenco di schede: titolo, definizione ed etichetta.
+// "etichettaDi" è una funzione che, data una scheda, crea la sua etichetta.
+function creaElencoSchede(elenco, etichettaDi) {
   const riquadro = crea("div", "", "elenco");                 // contenitore
   elenco.forEach((s) => {                                     // per ogni scheda
-    const voce = creaLink(s.titolo, s.id, "voce");            // il collegamento
-    voce.append(crea("small", s.definizione));                // con la definizione
+    const voce = creaLink("", s.id, "voce");                  // il collegamento
+    voce.append(crea("strong", s.titolo), crea("small", s.definizione), etichettaDi(s)); // titolo, definizione, etichetta
     riquadro.append(voce);                                    // lo aggiunge
   });
   return riquadro;                                            // lo restituisce
 }
 
-// Crea più elenchi, ognuno con il suo titolo. Salta i gruppi vuoti.
-function creaGruppi(elenco, nomi, nomeDi) {
-  return nomi.flatMap((nome) => {                             // per ogni nome di gruppo
-    const voci = elenco.filter((s) => nomeDi(s) === nome);    // le schede di quel gruppo
-    return voci.length > 0 ? [crea("h2", nome), creaElencoSchede(voci)] : []; // titolo ed elenco, oppure niente
-  });
-}
+// Le due etichette possibili: il distretto, oppure la sezione con il suo colore.
+const etichettaDistretto = (s) => crea("span", s.distretto, "etichetta");
+const etichettaSezione = (s) => crea("span", s.sezione.nome, "etichetta tinta-" + s.sezione.file);
 
-const nomiSezioni = SEZIONI.map((s) => s.nome);               // i nomi delle sezioni, in ordine
 const quante = (n) => (n === 1 ? "1 scheda" : n + " schede"); // "1 scheda" oppure "3 schede"
 
 
@@ -153,48 +153,45 @@ const quante = (n) => (n === 1 ? "1 scheda" : n + " schede"); // "1 scheda" oppu
 function paginaIniziale() {
   const riquadri = crea("div", "", "riquadri");               // griglia delle sezioni
   SEZIONI.forEach((sez) => {                                  // un riquadro per sezione
-    const riquadro = creaLink("", sez.file, sez.file === "emergenze" ? "riquadro emergenza" : "riquadro"); // rosso se emergenze
-    riquadro.append(crea("strong", sez.nome), sez.descrizione); // nome e descrizione
+    const riquadro = creaLink("", sez.file, "riquadro tinta-" + sez.file); // con il colore della sezione
+    riquadro.append(crea("strong", sez.nome), crea("span", sez.descrizione)); // nome e descrizione
     riquadri.append(riquadro);                                // lo aggiunge
   });
-  const salvati = creaLink("", "preferiti", "riquadro");      // il riquadro dei preferiti
-  salvati.append(crea("strong", "Preferiti"), preferiti.length > 0 ? quante(preferiti.length) : "Le schede che salvi."); // nome e numero
-  riquadri.append(salvati);                                   // lo aggiunge
 
   const distretti = crea("div", "", "distretti");             // collegamenti ai distretti
   DISTRETTI.filter((d) => schede.some((s) => s.distretto === d)) // solo quelli che hanno schede
     .forEach((d) => distretti.append(creaLink(d, indirizzoDistretto(d)))); // un collegamento per ognuno
 
-  return [creaTitolo("Che cosa ti serve?"), riquadri, crea("h2", "Oppure scegli un distretto"), distretti]; // compone la pagina
+  const titolo = crea("h1", "Ortopedia Studio", "solo-lettori"); // titolo per i lettori di schermo
+  titolo.tabIndex = -1;                                       // permette di spostarci la lettura
+  return [titolo, riquadri, crea("h2", "Per distretto"), distretti]; // compone la pagina
 }
 
-// La pagina di una sezione: le schede divise per distretto.
+// La pagina di una sezione: le schede in ordine di distretto.
 function paginaSezione(sez) {
-  const elenco = schede.filter((s) => s.sezione === sez);     // le schede della sezione
-  const distretti = new Set(elenco.map((s) => s.distretto));  // i distretti presenti, senza ripetizioni
+  const posto = (s) => DISTRETTI.indexOf(s.distretto);        // la posizione del distretto nell'elenco
+  const elenco = schede.filter((s) => s.sezione === sez)      // le schede della sezione...
+    .sort((a, b) => posto(a) - posto(b));                     // ...dall'alto in basso come sul corpo
   return [
     creaPercorso([]),                                         // Home
-    creaTitolo(sez.nome),                                     // titolo
-    crea("p", sez.descrizione, "introduzione"),               // descrizione
-    ...(distretti.size > 1                                    // se ci sono più distretti
-      ? creaGruppi(elenco, DISTRETTI, (s) => s.distretto)     // divide in gruppi
-      : [creaElencoSchede(elenco)]),                          // altrimenti un solo elenco
+    creaTestata(sez.nome, sez.descrizione, sez.file),         // testata colorata
+    creaElencoSchede(elenco, etichettaDistretto),             // le schede, con il distretto
   ];
 }
 
-// La pagina di un distretto: le schede divise per sezione.
+// La pagina di un distretto: le schede con il colore della loro sezione.
 function paginaDistretto(nome) {
   const elenco = schede.filter((s) => s.distretto === nome);  // le schede del distretto
-  return [creaPercorso([]), creaTitolo(nome), ...(elenco.length > 0 // se ce ne sono
-    ? creaGruppi(elenco, nomiSezioni, (s) => s.sezione.nome)  // le divide per sezione
+  return [creaPercorso([]), creaTestata(nome, quante(elenco.length), indirizzoDistretto(nome)), ...(elenco.length > 0 // se ce ne sono
+    ? [creaElencoSchede(elenco, etichettaSezione)]            // le elenca
     : [crea("p", "Non ci sono ancora schede per questo distretto.", "introduzione")])]; // altrimenti lo dice
 }
 
 // La pagina dei preferiti.
 function paginaPreferiti() {
   const elenco = schede.filter((s) => preferiti.includes(s.id)); // le schede salvate
-  return [creaPercorso([]), creaTitolo("Preferiti"), ...(elenco.length > 0 // se ce ne sono
-    ? creaGruppi(elenco, nomiSezioni, (s) => s.sezione.nome)  // le divide per sezione
+  return [creaPercorso([]), creaTestata("Preferiti", "Le schede che hai salvato in questo browser.", "preferiti"), ...(elenco.length > 0 // se ce ne sono
+    ? [creaElencoSchede(elenco, etichettaSezione)]            // le elenca
     : [crea("p", "Non hai ancora preferiti. Apri una scheda e scegli «Aggiungi ai preferiti».", "introduzione")])]; // altrimenti spiega come fare
 }
 
@@ -217,7 +214,7 @@ function paginaRicerca(testo) {
   const trovate = cerca(testo);                               // le schede trovate
   const conteggio = crea("p", trovate.length > 0 ? quante(trovate.length) : "Nessuna scheda trovata. Prova con meno parole.", "introduzione"); // quante sono
   conteggio.setAttribute("role", "status");                   // i lettori di schermo lo leggono
-  return [creaTitolo("Risultati per «" + testo + "»"), conteggio, ...creaGruppi(trovate, nomiSezioni, (s) => s.sezione.nome)]; // titolo, numero, elenchi
+  return [creaTestata("Risultati per «" + testo + "»", "", "ricerca"), conteggio, creaElencoSchede(trovate, etichettaSezione)]; // titolo, numero, elenco
 }
 
 
@@ -243,11 +240,8 @@ function mostraPagina() {
   const titolo = pagina.querySelector("h1").textContent;      // il titolo della pagina
   document.title = indirizzo === "" && testo === "" ? "Ortopedia Studio" : titolo + " - Ortopedia Studio"; // titolo della linguetta
 
-  const attuale = testo !== "" ? "" : scheda ? scheda.sezione.file : indirizzo; // voce del menu da evidenziare
-  menu.querySelectorAll("a").forEach((a) => {                 // per ogni voce del menu
-    if (a.hash === "#" + attuale) a.setAttribute("aria-current", "true"); // la evidenzia
-    else a.removeAttribute("aria-current");                   // oppure toglie l'evidenziazione
-  });
+  if (indirizzo === "preferiti" && testo === "") vaiPreferiti.setAttribute("aria-current", "page"); // siamo nei preferiti: evidenzia la voce
+  else vaiPreferiti.removeAttribute("aria-current");          // altrimenti toglie l'evidenziazione
 }
 
 
@@ -268,7 +262,6 @@ async function avvia() {
   try {                                                       // prova a fare quanto segue
     schede = (await Promise.all(SEZIONI.map(leggiSezione))).flat(); // legge tutti i file insieme
     schede.forEach((s) => { s.testo = testoRicerca(s); });    // prepara il testo per la ricerca
-    menu.append(...SEZIONI.map((s) => creaLink(s.breve || s.nome, s.file)), creaLink("Preferiti", "preferiti")); // riempie il menu
     history.scrollRestoration = "manual";                     // all'altezza della pagina pensiamo noi
     mostraPagina();                                           // mostra la prima pagina
 
