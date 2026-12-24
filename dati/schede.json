@@ -111,5 +111,194 @@
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "neer",
+    "titolo": "Classificazione di Neer",
+    "categoria": "Classificazione",
+    "distretto": "Spalla",
+    "paroleChiave": ["omero prossimale", "testa omerale", "trochite", "trochine", "grande tuberosità", "piccola tuberosità", "collo chirurgico", "collo anatomico"],
+    "definizione": "Classifica le fratture dell'omero prossimale in base a quanti dei quattro segmenti sono scomposti: superficie articolare (testa), grande tuberosità, piccola tuberosità e diafisi.",
+    "titoloCriteri": "Criteri",
+    "criteri": [
+      { "nome": "Scomposto", "testo": "Un segmento è scomposto se è separato di oltre 1 cm oppure angolato di oltre 45°." },
+      { "nome": "1 parte", "testo": "Nessun segmento scomposto, qualunque sia il numero delle rime di frattura." },
+      { "nome": "2 parti", "testo": "Un segmento scomposto: una delle tuberosità, oppure la frattura è a livello del collo anatomico o del collo chirurgico." },
+      { "nome": "3 parti", "testo": "Scomposti il collo chirurgico e una tuberosità. L'altra tuberosità resta attaccata alla testa e la fa ruotare." },
+      { "nome": "4 parti", "testo": "Tutti e quattro i segmenti scomposti. La testa di solito è spostata lateralmente e non è più a contatto con la glena." },
+      { "nome": "Forme a parte", "testo": "Quattro parti impattata in valgo (aggiunta nel 2002), fratture-lussazioni e lesioni della superficie articolare, da impatto o con divisione della testa (head-splitting)." }
+    ],
+    "interpretazione": [
+      "Si contano i segmenti scomposti, non le rime di frattura.",
+      "Le fratture a quattro parti hanno un rischio elevato di necrosi avascolare della testa."
+    ],
+    "limiti": [
+      "Le soglie di 1 cm e 45° sono arbitrarie, e misurare la scomposizione è difficile.",
+      "L'accordo tra osservatori varia molto tra gli studi: kappa circa 0,21-0,64.",
+      "Distingue poco le fratture minimamente scomposte, che sono oltre l'80% dei casi.",
+      "Da sola non prevede in modo affidabile la necrosi avascolare."
+    ],
+    "daVerificare": [
+      "Percentuale di necrosi avascolare per ciascun tipo: valori non inseriti, manca una fonte controllata."
+    ],
+    "fonti": [
+      { "testo": "Carofino BC, Leopold SS. Classifications in Brief: The Neer Classification for Proximal Humerus Fractures. Clin Orthop Relat Res. 2013;471(1):39-43. PMID 22752734.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3528923", "consultata": true },
+      { "testo": "Neer CS 2nd. Displaced proximal humeral fractures: I. Classification and evaluation. J Bone Joint Surg Am. 1970;52:1077-1089. PMID 5455339.", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "schatzker",
+    "titolo": "Classificazione di Schatzker",
+    "categoria": "Classificazione",
+    "distretto": "Ginocchio",
+    "paroleChiave": ["piatto tibiale", "tibia prossimale", "emipiatto", "bicondilare", "avvallamento", "affondamento"],
+    "definizione": "Classifica le fratture del piatto tibiale in sei tipi, in base alla sede e alla forma della frattura sulla radiografia anteroposteriore.",
+    "titoloCriteri": "Criteri",
+    "criteri": [
+      { "nome": "Tipo I", "testo": "Separazione (split) pura del piatto laterale, senza avvallamento significativo." },
+      { "nome": "Tipo II", "testo": "Separazione del piatto laterale associata ad avvallamento." },
+      { "nome": "Tipo III", "testo": "Avvallamento puro del piatto laterale, senza separazione." },
+      { "nome": "Tipo IV", "testo": "Frattura del piatto mediale, con separazione o avvallamento." },
+      { "nome": "Tipo V", "testo": "Frattura bicondilare: piatto mediale e laterale. La metafisi resta in continuità con la diafisi." },
+      { "nome": "Tipo VI", "testo": "Frattura del piatto tibiale con interruzione tra metafisi e diafisi." }
+    ],
+    "interpretazione": [
+      "Tipi I, II e III: interessano solo il piatto laterale.",
+      "Tipi IV, V e VI: spesso dovuti a traumi ad alta energia.",
+      "Tipo IV: può nascondere una lussazione transitoria del ginocchio. Controllare con attenzione vasi e nervi.",
+      "Tipo VI: attenzione alla sindrome compartimentale, presente nel 18% dei pazienti in uno studio. È descritta anche nel tipo IV."
+    ],
+    "limiti": [
+      "Si basa sulla radiografia anteroposteriore: le rime sul piano coronale possono sfuggire.",
+      "Non descrive i frammenti posteromediali, presenti nel 59-74% delle fratture bicondilari.",
+      "Non considera le lesioni di cute, legamenti, menischi, vasi e nervi.",
+      "Accordo tra osservatori sulle sole radiografie: kappa 0,38-0,68. Con la TC tende a migliorare."
+    ],
+    "daVerificare": [
+      "Sottotipi IIIA e IIIB: non inseriti, da controllare sul testo originale.",
+      "Soglia di 4 mm per il tipo I: riportata da alcune fonti, da controllare sul testo originale."
+    ],
+    "fonti": [
+      { "testo": "Zeltser DW, Leopold SS. Classifications in Brief: Schatzker Classification of Tibial Plateau Fractures. Clin Orthop Relat Res. 2013;471(2):371-374. PMID 22744206.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3549155", "consultata": true },
+      { "testo": "Schatzker classification of tibial plateau fractures. University of Washington, Trauma Radiology Reference Resource (estratto).", "url": "https://faculty.washington.edu/jeff8rob/trauma-radiology-reference-resource/11-lower-extremity/schatzker-classification-of-tibial-plateau-fractures/", "consultata": true },
+      { "testo": "Schatzker classification of tibial plateau fractures. Radiopaedia.org (estratto).", "url": "https://radiopaedia.org/articles/schatzker-classification-of-tibial-plateau-fractures-1", "consultata": true },
+      { "testo": "Schatzker J, McBroom R, Bruce D. The tibial plateau fracture: the Toronto experience 1968-1975. Clin Orthop Relat Res. 1979;138:94-104.", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "gustilo-anderson",
+    "titolo": "Classificazione di Gustilo-Anderson",
+    "categoria": "Classificazione",
+    "distretto": "Generale",
+    "paroleChiave": ["frattura esposta", "fratture esposte", "ferita", "infezione", "parti molli", "lesione arteriosa", "contaminazione"],
+    "definizione": "Classifica le fratture esposte in base a dimensione della ferita, contaminazione, danno delle parti molli e lesione arteriosa.",
+    "titoloCriteri": "Criteri",
+    "criteri": [
+      { "nome": "Tipo I", "testo": "Ferita pulita, più piccola di 1 cm." },
+      { "nome": "Tipo II", "testo": "Ferita più grande di 1 cm, senza danno esteso delle parti molli, lembi o avulsioni." },
+      { "nome": "Tipo III", "testo": "Danno esteso delle parti molli, frattura segmentaria esposta o amputazione traumatica. Si divide in A, B e C." },
+      { "nome": "Tipo IIIA", "testo": "L'osso ha una copertura adeguata di parti molli nonostante lacerazioni estese o lembi, oppure il trauma è ad alta energia, qualunque sia la dimensione della ferita." },
+      { "nome": "Tipo IIIB", "testo": "Perdita estesa di parti molli con scollamento del periostio ed esposizione dell'osso. Di solito la contaminazione è massiva." },
+      { "nome": "Tipo IIIC", "testo": "Frattura esposta associata a una lesione arteriosa che richiede riparazione." }
+    ],
+    "interpretazione": [
+      "La classificazione definitiva si fa in sala operatoria, dopo esplorazione e sbrigliamento (debridement). In pronto soccorso la gravità è spesso sottostimata.",
+      "Sono di tipo III per definizione le ferite da arma da fuoco, quelle in ambiente agricolo e le fratture con lesione vascolare da riparare.",
+      "In generale, il rischio di infezione cresce con il tipo.",
+      "Antibiotici e tempi chirurgici: seguire linee guida e protocollo locale."
+    ],
+    "limiti": [
+      "Accordo tra osservatori limitato: circa 60% in uno studio con 245 chirurghi, kappa 0,53 in un altro.",
+      "L'aspetto della ferita non mostra il danno profondo.",
+      "I criteri del tipo IIIB si sovrappongono ad altri tipi: è difficile prevedere chi avrà bisogno di un lembo."
+    ],
+    "daVerificare": [
+      "Percentuali di infezione per tipo: non inserite perché cambiano molto tra gli studi (per il IIIB dal 10,6% al 52%).",
+      "Limite superiore di 10 cm per il tipo II: compare in alcune fonti, ma non nella definizione originale riportata dalla revisione consultata."
+    ],
+    "fonti": [
+      { "testo": "Kim PH, Leopold SS. Gustilo-Anderson Classification. Clin Orthop Relat Res. 2012;470(11):3270-3274.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3462875/", "consultata": true },
+      { "testo": "Articolo di revisione sulle fratture esposte, PMC11149748 (estratto: percentuali del 1984).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11149748", "consultata": true },
+      { "testo": "Gustilo RB, Anderson JT. Prevention of infection in the treatment of one thousand and twenty-five open fractures of long bones. J Bone Joint Surg Am. 1976;58:453-458.", "url": "", "consultata": false },
+      { "testo": "Gustilo RB, Mendoza RM, Williams DN. J Trauma. 1984;24:742-746 (suddivisione in IIIA, IIIB e IIIC).", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "weber",
+    "titolo": "Classificazione di Weber (Danis-Weber)",
+    "categoria": "Classificazione",
+    "distretto": "Caviglia e piede",
+    "paroleChiave": ["malleolo", "malleolare", "perone", "fibula", "sindesmosi", "mortaio"],
+    "definizione": "Classifica le fratture del malleolo laterale in base al livello della rima rispetto alla sindesmosi tibio-peroneale distale.",
+    "titoloCriteri": "Criteri",
+    "criteri": [
+      { "nome": "Tipo A", "testo": "Sotto la sindesmosi. La rima è di solito trasversale; sindesmosi e legamento deltoideo sono integri." },
+      { "nome": "Tipo B", "testo": "A livello della sindesmosi, che può essere integra o lesionata in parte. Possono essere lesionati il malleolo mediale o il legamento deltoideo." },
+      { "nome": "Tipo C", "testo": "Sopra la sindesmosi, che è spesso lesionata." }
+    ],
+    "interpretazione": [
+      "Tipo A: di solito stabile se il malleolo mediale è integro. Spesso il trattamento è conservativo.",
+      "Tipo B: stabilità variabile. Valutare legamento deltoideo e sindesmosi, perché da questi dipende la scelta del trattamento.",
+      "Tipo C: di solito instabile. In genere richiede il trattamento chirurgico.",
+      "Le lesioni della sindesmosi sono riportate fino al 40% dei tipi B e fino all'80% dei tipi C."
+    ],
+    "limiti": [
+      "Considera solo il livello della frattura del perone: non basta a stabilire se la caviglia è stabile.",
+      "L'accordo tra osservatori cambia tra gli studi: kappa 0,61 in uno, 0,49 in un altro."
+    ],
+    "daVerificare": [
+      "Pubblicazioni originali di Danis e di Weber: riferimenti da reperire e controllare."
+    ],
+    "fonti": [
+      { "testo": "Weber classification of ankle fractures. Radiopaedia.org (estratto).", "url": "https://radiopaedia.org/articles/weber-classification-of-ankle-fractures", "consultata": true },
+      { "testo": "Ankle Fracture. StatPearls, NCBI Bookshelf (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK542324/", "consultata": true },
+      { "testo": "Acute syndesmotic injuries in ankle fractures: From diagnosis to treatment and current concepts (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8152437/", "consultata": true },
+      { "testo": "Inter-observer reliability and intra-observer reproducibility of the Weber classification of ankle fractures. J Bone Joint Surg Br. 2006;88(9):1204-1206. PMID 16943473 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/16943473/", "consultata": true },
+      { "testo": "Fonseca LL, et al. Reproducibility of the Lauge-Hansen, Danis-Weber, and AO classifications for ankle fractures. Rev Bras Ortop (riassunto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771788", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "kellgren-lawrence",
+    "titolo": "Classificazione di Kellgren-Lawrence",
+    "categoria": "Classificazione",
+    "distretto": "Ginocchio",
+    "paroleChiave": ["artrosi", "gonartrosi", "osteoartrosi", "osteofiti", "rima articolare", "sclerosi", "KL"],
+    "definizione": "Valuta la gravità radiografica dell'artrosi con cinque gradi, da 0 a 4. È usata soprattutto per il ginocchio, sulla radiografia anteroposteriore.",
+    "titoloCriteri": "Criteri",
+    "criteri": [
+      { "nome": "Grado 0", "testo": "Nessun segno di artrosi." },
+      { "nome": "Grado 1", "testo": "Dubbia riduzione della rima articolare, possibili piccoli osteofiti." },
+      { "nome": "Grado 2", "testo": "Osteofiti certi, possibile riduzione della rima." },
+      { "nome": "Grado 3", "testo": "Osteofiti moderati, riduzione certa della rima, sclerosi lieve, possibile deformità dei capi ossei." },
+      { "nome": "Grado 4", "testo": "Osteofiti grandi, riduzione marcata della rima, sclerosi grave, deformità certa dei capi ossei." }
+    ],
+    "interpretazione": [
+      "Per convenzione l'artrosi è presente dal grado 2 in su.",
+      "Il grado descrive la radiografia: va letto insieme a sintomi ed esame obiettivo."
+    ],
+    "limiti": [
+      "In letteratura esistono cinque versioni diverse dei gradi: controllare sempre quale è stata usata.",
+      "Presuppone che compaiano prima gli osteofiti e poi la riduzione della rima: può sottostimare la perdita di cartilagine senza osteofiti.",
+      "Non valuta l'articolazione femoro-rotulea.",
+      "L'accordo tra osservatori varia tra gli studi: coefficiente di correlazione intraclasse 0,51-0,89."
+    ],
+    "daVerificare": [
+      "Grado 2: la descrizione della rima articolare cambia tra le versioni. Confrontare con l'articolo originale del 1957."
+    ],
+    "fonti": [
+      { "testo": "Kohn MD, Sassoon AA, Fernando ND. Classifications in Brief: Kellgren-Lawrence Classification of Osteoarthritis. Clin Orthop Relat Res. 2016;474(8):1886-1893. PMID 26872913.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4925407/", "consultata": true },
+      { "testo": "Kellgren and Lawrence system for classification of osteoarthritis. Radiopaedia.org (estratto).", "url": "https://radiopaedia.org/articles/27111", "consultata": true },
+      { "testo": "Kellgren JH, Lawrence JS. Radiological assessment of osteo-arthrosis. Ann Rheum Dis. 1957;16(4):494-502. doi:10.1136/ard.16.4.494.", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
   }
 ]

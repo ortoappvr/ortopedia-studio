@@ -1,7 +1,8 @@
 // ===== 1. DATI DI PARTENZA =====
 
 // "const" crea un nome fisso. Questo è l'elenco dei distretti, dall'alto in basso come sul corpo.
-const DISTRETTI = ["Colonna", "Spalla", "Gomito", "Polso e mano", "Bacino", "Anca", "Ginocchio", "Caviglia e piede"];
+// "Generale" raccoglie ciò che vale per più distretti, come le fratture esposte.
+const DISTRETTI = ["Colonna", "Spalla", "Gomito", "Polso e mano", "Bacino", "Anca", "Ginocchio", "Caviglia e piede", "Generale"];
 
 // "let" crea un nome il cui valore può cambiare. Qui metteremo le schede lette dal file JSON.
 let schede = [];
