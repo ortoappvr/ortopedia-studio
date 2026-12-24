@@ -20,7 +20,7 @@
         "rami": [
           { "se": "Arto pallido, senza polso, o cute tesa che sta per rompersi", "allora": "Sì, subito. Non aspettare la radiografia se fa perdere tempo." },
           { "se": "Lussazione senza segni di urgenza", "allora": "Prima possibile: più passano le ore, più è difficile. Prima fai la radiografia." },
-          { "se": "Frattura scomposta, arto ben perfuso", "allora": "Radiografia, poi decidi con l'ortopedico se ridurre o operare." },
+          { "se": "Frattura scomposta, arto ben perfuso", "allora": "Radiografia, poi decidi se ridurre o operare." },
           { "se": "Frattura esposta", "allora": "Riallinea e copri: la riduzione definitiva si fa in sala." }
         ],
         "schede": [
@@ -72,7 +72,7 @@
         "urgente": false,
         "punti": [
           "Trazione lenta e continua. Mai strappi.",
-          "Dopo due tentativi falliti fermati: chiama l'ortopedico."
+          "Dopo due tentativi falliti fermati: sala operatoria."
         ]
       },
       {
@@ -81,7 +81,7 @@
         "punti": [
           "Ripeti lo stesso esame di polsi e nervi. Scrivi l'ora.",
           "Radiografia in due proiezioni, anche dentro il gesso.",
-          "Deficit comparso dopo la manovra: chiama subito l'ortopedico."
+          "Deficit comparso dopo la manovra: è un'urgenza, rivaluta subito riduzione e indicazione chirurgica."
         ],
         "schede": [
           "gessi",
@@ -96,7 +96,7 @@
     "limiti": [],
     "daVerificare": [
       "Limite di due tentativi: consuetudine prudente, non un numero preso dalle fonti.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -137,7 +137,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "C'è una frattura, oltre a un piccolo distacco noto.",
@@ -153,8 +153,8 @@
           { "se": "Collabora e il braccio è lungo il fianco", "allora": "Rotazione esterna." },
           { "se": "Braccio bloccato in fuori", "allora": "FARES o manipolazione della scapola." },
           { "se": "Muscoli molto contratti", "allora": "Sedazione, poi trazione e controtrazione." },
-          { "se": "Lussazione inferiore, braccio in alto", "allora": "Trazione e controtrazione, con l'ortopedico." },
-          { "se": "Lussazione posteriore", "allora": "Con l'ortopedico: non ruotare con forza, la testa può fratturarsi." }
+          { "se": "Lussazione inferiore, braccio in alto", "allora": "Trazione e controtrazione." },
+          { "se": "Lussazione posteriore", "allora": "Non ruotare con forza: la testa può fratturarsi." }
         ]
       }
     ],
@@ -320,7 +320,7 @@
       { "nome": "Prova", "testo": "Con cautela tocca la spalla opposta con la mano." },
       { "nome": "Radiografia", "testo": "Sempre, in due proiezioni: testa centrata e nessuna frattura nuova." },
       { "nome": "Nervo ascellare", "testo": "Ripeti la sensibilità sul deltoide e scrivila." },
-      { "nome": "Tutore", "testo": "Braccio al collo, poi controllo ortopedico." }
+      { "nome": "Tutore", "testo": "Braccio al collo, poi controllo ambulatoriale." }
     ],
     "interpretazione": [],
     "limiti": [
@@ -328,7 +328,7 @@
     ],
     "daVerificare": [
       "Peso e tempi della tecnica di Stimson.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -367,7 +367,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "È esposta.",
@@ -402,7 +402,19 @@
           "Modellala concava verso l'esterno, contro il varo, mentre indurisce.",
           "Fissa il braccio al torace con un tutore."
         ],
-        "attenzione": "Imbottisci bene l'ascella e il gomito."
+        "attenzione": "Imbottisci bene l'ascella e il gomito.",
+        "disegni": [
+          {
+            "file": "omero-1.svg",
+            "didascalia": "Trazione dal gomito, spinta sull'apice.",
+            "descrizione": "Paziente seduto visto da davanti: il braccio pende. Una mano tira dal gomito verso il basso, l'altra spinge sull'apice esterno della frattura, verso il torace."
+          },
+          {
+            "file": "omero-2.svg",
+            "didascalia": "Doccia a U, modellata contro il varo.",
+            "descrizione": "Doccia a U: parte dall'ascella, passa sotto il gomito e sale fino sopra la spalla. Si modella premendo dal lato esterno."
+          }
+        ]
       }
     ],
     "titoloCriteri": "Allineamento accettabile (adulto, diafisi)",
@@ -415,7 +427,7 @@
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -450,7 +462,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Ci sono fratture associate o un deficit di arterie o nervi. Se la mano è ischemica, però, riduci subito.",
@@ -485,21 +497,49 @@
           "Spingi in avanti l'olecrano con i pollici e piega piano il gomito.",
           "Uno scatto netto indica il rientro."
         ],
-        "attenzione": "Non estendere il gomito con forza."
+        "attenzione": "Non estendere il gomito con forza.",
+        "disegni": [
+          {
+            "file": "gomito-supino-1.svg",
+            "didascalia": "Trazione dal polso, spinta sull'olecrano.",
+            "descrizione": "Gomito visto di lato, piegato: l'olecrano sporge dietro. L'aiuto blocca il braccio, tu tiri dal polso e spingi in avanti l'olecrano con il pollice."
+          },
+          {
+            "file": "gomito-supino-2.svg",
+            "didascalia": "Rientrato: piega piano il gomito.",
+            "descrizione": "L'avambraccio si è allungato e l'olecrano è tornato in sede. Il gomito si piega dolcemente."
+          }
+        ]
       },
       {
         "nome": "Trazione con il paziente prono",
-        "quando": "Se sei quasi da solo.",
+        "quando": "La gravità ti aiuta nella trazione.",
         "posizione": [
           [
             "Paziente",
             "Prono, avambraccio che pende."
+          ],
+          [
+            "Aiuto",
+            "Mani attorno all'omero distale, pollici sull'olecrano."
+          ],
+          [
+            "Tu",
+            "Trazione dal polso."
           ]
         ],
         "passi": [
           "Il braccio pende dal letto, gomito a 90 gradi sul bordo.",
           "Tira verso il basso dal polso.",
-          "Con l'altra mano spingi l'olecrano in basso e in avanti."
+          "L'aiuto tiene fermo il braccio e spinge l'olecrano in avanti con i pollici.",
+          "Mantieni la trazione fino a 10 minuti."
+        ],
+        "disegni": [
+          {
+            "file": "gomito-prono.svg",
+            "didascalia": "Tu tiri in basso, l'aiuto spinge l'olecrano.",
+            "descrizione": "Paziente prono visto di lato: il braccio poggia sul letto e l'avambraccio pende. Tu tiri verso il basso, l'aiuto spinge l'olecrano in avanti con i pollici."
+          }
         ]
       }
     ],
@@ -515,8 +555,7 @@
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
-      "Tecnica con il paziente prono: conoscenza generale.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -551,7 +590,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Gomito gonfio, livido o dolore sull'osso: prima la radiografia.",
@@ -574,6 +613,13 @@
           "Prendi il polso con l'altra mano.",
           "Ruota l'avambraccio con il palmo verso il basso, fino in fondo, con un gesto unico.",
           "Senti un piccolo scatto sotto il dito."
+        ],
+        "disegni": [
+          {
+            "file": "pronazione-1.svg",
+            "didascalia": "Dito sul capitello, palmo verso il basso.",
+            "descrizione": "Gomito del bambino visto dal lato esterno. Il pollice sta sul capitello radiale, l'altra mano ruota l'avambraccio con il palmo verso il basso."
+          }
         ]
       },
       {
@@ -583,6 +629,18 @@
           "Stesso appoggio sul capitello radiale.",
           "Ruota l'avambraccio con il palmo verso l'alto.",
           "Piega completamente il gomito."
+        ],
+        "disegni": [
+          {
+            "file": "supinazione-1.svg",
+            "didascalia": "Palmo verso l'alto.",
+            "descrizione": "Stessa presa sul capitello radiale: l'avambraccio ruota con il palmo verso l'alto."
+          },
+          {
+            "file": "supinazione-2.svg",
+            "didascalia": "Poi piega tutto il gomito.",
+            "descrizione": "Senza lasciare la presa, il gomito si piega completamente."
+          }
         ]
       }
     ],
@@ -590,13 +648,13 @@
     "criteri": [
       { "nome": "Uso del braccio", "testo": "Offrigli un gioco e ricontrolla ogni 5-10 minuti." },
       { "nome": "Se lo usa", "testo": "Nessuna radiografia e nessun gesso. Spiega di non tirarlo per le mani." },
-      { "nome": "Se non lo usa", "testo": "Riprova una volta. Se ancora non lo muove: radiografia e ortopedico." }
+      { "nome": "Se non lo usa", "testo": "Riprova una volta. Se ancora non lo muove: radiografia." }
     ],
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
       "Le prove Cochrane sono di bassa qualità.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -619,7 +677,7 @@
       "greenstick",
       "radio e ulna"
     ],
-    "definizione": "Le ossa del bambino si correggono crescendo, ma la rotazione no. Decidi con l'ortopedico se va ridotta.",
+    "definizione": "Le ossa del bambino si correggono crescendo, ma la rotazione no. Decidi in base all'età se va ridotta.",
     "flusso": [
       {
         "titolo": "Prima",
@@ -634,7 +692,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Monteggia o Galeazzi.",
@@ -651,9 +709,21 @@
           "Guarda dove punta l'apice dell'angolo.",
           "Apice verso il palmo: ruota l'avambraccio in pronazione.",
           "Apice verso il dorso: ruota in supinazione.",
-          "In pratica: porta il pollice verso l'apice.",
+          "In pratica: porta il palmo verso l'apice.",
           "Aggiungi una pressione dolce sull'apice.",
           "Tieni la posizione mentre un aiuto fa il gesso."
+        ],
+        "disegni": [
+          {
+            "file": "avambraccio-verde-1.svg",
+            "didascalia": "Apice verso il palmo: pronazione.",
+            "descrizione": "Avambraccio visto di lato, con l'apice della deformità verso il palmo: si ruota in pronazione, premendo sull'apice."
+          },
+          {
+            "file": "avambraccio-verde-2.svg",
+            "didascalia": "Apice verso il dorso: supinazione.",
+            "descrizione": "Avambraccio visto di lato, con l'apice della deformità verso il dorso: si ruota in supinazione, premendo sull'apice."
+          }
         ]
       },
       {
@@ -675,6 +745,18 @@
           "Accentua l'angolo per sganciare i monconi.",
           "Riporta il moncone distale in linea con quello prossimale.",
           "Correggi la rotazione e controlla con l'amplificatore."
+        ],
+        "disegni": [
+          {
+            "file": "avambraccio-completa-1.svg",
+            "didascalia": "Accentua l'angolo per sganciare.",
+            "descrizione": "Frattura completa: l'aiuto blocca il braccio con il gomito a 90 gradi. Tu accentui l'angolo per sganciare i monconi."
+          },
+          {
+            "file": "avambraccio-completa-2.svg",
+            "didascalia": "Tira e riporta in linea.",
+            "descrizione": "In trazione il moncone distale torna in linea con quello prossimale."
+          }
         ]
       },
       {
@@ -685,6 +767,18 @@
           "Sezione ovale, non rotonda: schiaccia tra dorso e palmo.",
           "Bordo ulnare dritto.",
           "Se è gonfio, apri il gesso per tutta la lunghezza."
+        ],
+        "disegni": [
+          {
+            "file": "avambraccio-gesso-1.svg",
+            "didascalia": "Tre punti, con apice verso il palmo.",
+            "descrizione": "Gesso sopra il gomito visto di lato, gomito a 90 gradi. Esempio con apice verso il palmo: una spinta sull'apice e due dal lato opposto."
+          },
+          {
+            "file": "avambraccio-gesso-2.svg",
+            "didascalia": "In sezione: ovale, non rotondo.",
+            "descrizione": "Sezione dell'avambraccio nel gesso: la forma è ovale perché il gesso è schiacciato tra dorso e palmo. Le due ossa restano separate."
+          }
         ]
       }
     ],
@@ -699,12 +793,14 @@
     "limiti": [],
     "daVerificare": [
       "I limiti di angolazione cambiano da una fonte all'altra: usare quelli dell'ortopedia pediatrica di riferimento.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
       { "testo": "Forearm and distal radius fractures in children, PubMed 9689186 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/9689186/", "consultata": true },
-      { "testo": "Guide to paediatric forearm fractures. RACGP (estratto).", "url": "https://www1.racgp.org.au/getattachment/0a53f530-9d3d-406b-af81-c8fcdc815e59/Guide-to-paediatric-forearm-fractures.aspx", "consultata": true }
+      { "testo": "Guide to paediatric forearm fractures. RACGP (estratto).", "url": "https://www1.racgp.org.au/getattachment/0a53f530-9d3d-406b-af81-c8fcdc815e59/Guide-to-paediatric-forearm-fractures.aspx", "consultata": true },
+      { "testo": "Greenstick della diafisi: pronazione o supinazione. Wheeless' Textbook (estratto).", "url": "https://www.wheelessonline.com/?p=12346", "consultata": true },
+      { "testo": "Pediatric forearm shaft, closed reduction and cast fixation. AO Surgery Reference (estratto).", "url": "https://surgeryreference.aofoundation.org/orthopedic-trauma/pediatric-trauma/forearm-shaft/22-d/closed-reduction-cast-fixation-with-without-wedging", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -739,7 +835,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "È esposta.",
@@ -809,7 +905,7 @@
           "Spingi il frammento verso il dorso con i pollici sul lato palmare.",
           "Ruota l'avambraccio in supinazione."
         ],
-        "attenzione": "È instabile: riduci per proteggere cute e nervo, poi decide l'ortopedico.",
+        "attenzione": "È instabile: riduci per proteggere cute e nervo, poi valuta l'intervento.",
         "disegni": [
           {
             "file": "polso-smith.svg",
@@ -840,7 +936,7 @@
     "criteri": [
       { "nome": "Inclinazione palmare", "testo": "Normale circa 11-12 gradi. L'obiettivo minimo è non lasciarla verso il dorso." },
       { "nome": "Inclinazione radiale", "testo": "Sotto 15 gradi è un cattivo allineamento." },
-      { "nome": "Gradino articolare", "testo": "Oltre 2 mm: parla con l'ortopedico." },
+      { "nome": "Gradino articolare", "testo": "Oltre 2 mm: valuta l'intervento." },
       { "nome": "Può scomporsi di nuovo se", "testo": "Comminuzione dorsale, più di 20 gradi verso il dorso, accorciamento oltre 5 mm, frattura articolare, stiloide ulnare rotta." },
       { "nome": "Controllo", "testo": "Radiografia dopo circa una settimana." }
     ],
@@ -850,7 +946,7 @@
       "Posizione del polso nel gesso: lo standard britannico dice neutra, il Manuale MSD 15-30 gradi di estensione. Entrambi escludono la flessione forzata: scegliete quella del reparto.",
       "Durata della trazione e peso.",
       "Smith: posizione dell'avambraccio nel gesso.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -892,7 +988,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Dito ruotato che non si corregge.",
@@ -913,16 +1009,40 @@
           "Correggi la rotazione usando il dito come leva.",
           "Controlla di nuovo l'allineamento delle dita a pugno chiuso."
         ],
-        "attenzione": "Non ingessare il dito nella posizione della manovra: rischia cute e articolazioni."
+        "attenzione": "Non ingessare il dito nella posizione della manovra: rischia cute e articolazioni.",
+        "disegni": [
+          {
+            "file": "metacarpo-jahss-1.svg",
+            "didascalia": "Spingi il dito in su, premi sulla diafisi.",
+            "descrizione": "Mano vista di lato, nocca e dito a 90 gradi. Si spinge il dito verso il dorso e si preme in basso sul dorso della diafisi."
+          },
+          {
+            "file": "metacarpo-jahss-2.svg",
+            "didascalia": "La testa torna in asse.",
+            "descrizione": "La testa del metacarpo è risalita ed è di nuovo in asse con la diafisi."
+          },
+          {
+            "file": "metacarpo-rotazione.svg",
+            "didascalia": "Controlla la rotazione a pugno chiuso.",
+            "descrizione": "Mano chiusa a pugno vista dal palmo: tutte le dita puntano verso lo scafoide e nessuna si accavalla."
+          }
+        ]
       },
       {
         "nome": "Doccia ulnare",
         "quando": "Per 4° e 5° metacarpo.",
         "passi": [
-          "Polso leggermente esteso.",
+          "Polso esteso di 10-20 gradi.",
           "Nocche piegate a 70-90 gradi.",
-          "Dita dritte.",
+          "Dita dritte o appena flesse.",
           "Premi sul dorso della frattura e sotto la testa mentre indurisce."
+        ],
+        "disegni": [
+          {
+            "file": "metacarpo-doccia.svg",
+            "didascalia": "Posizione della mano e punti di pressione.",
+            "descrizione": "Doccia ulnare vista di lato: polso leggermente esteso, nocche piegate a 70-90 gradi, dita quasi dritte. Si preme sul dorso della frattura e sotto la testa."
+          }
         ]
       }
     ],
@@ -937,11 +1057,13 @@
     "daVerificare": [
       "Angoli accettabili per 2°, 3° e 4° metacarpo: non trovati in una fonte letta.",
       "Dopo la manovra di Jahss l'angolo spesso si perde in parte: controllare.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
-      { "testo": "Metacarpal Neck Fractures. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/metacarpal-neck-fractures", "consultata": true }
+      { "testo": "Metacarpal Neck Fractures. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/metacarpal-neck-fractures", "consultata": true },
+      { "testo": "Manovra di Jahss e chiodi percutanei, PMC10782879 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10782879", "consultata": true },
+      { "testo": "How To Apply an Ulnar Gutter Splint. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-splint-or-immobilize-an-upper-limb/how-to-apply-an-ulnar-gutter-splint", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -975,7 +1097,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "È esposta.",
@@ -995,7 +1117,19 @@
           "Spingi con il pollice la base della falange media in avanti e verso il palmo.",
           "Piega il dito mentre rientra."
         ],
-        "attenzione": "Non tirare soltanto in linea: la placca volare può infilarsi nell'articolazione."
+        "attenzione": "Non tirare soltanto in linea: la placca volare può infilarsi nell'articolazione.",
+        "disegni": [
+          {
+            "file": "dita-dorsale-1.svg",
+            "didascalia": "Estendi appena e spingi la base.",
+            "descrizione": "Dito visto di lato: la falange media è spostata verso il dorso. Dito leggermente esteso, il pollice spinge la base della falange in avanti e verso il palmo."
+          },
+          {
+            "file": "dita-dorsale-2.svg",
+            "didascalia": "Piega il dito mentre rientra.",
+            "descrizione": "La falange è rientrata: il dito si piega."
+          }
+        ]
       },
       {
         "nome": "Interfalangea spostata verso il palmo",
@@ -1005,14 +1139,29 @@
           "Trazione leggera.",
           "Spingi la base della falange media verso il dorso."
         ],
-        "attenzione": "Dopo la manovra: stecca in estensione e visita dal chirurgo della mano."
+        "attenzione": "Dopo la manovra: stecca in estensione e visita dal chirurgo della mano.",
+        "disegni": [
+          {
+            "file": "dita-volare.svg",
+            "didascalia": "Dito piegato, spingi la base verso il dorso.",
+            "descrizione": "La falange media è spostata verso il palmo. Con il dito piegato e una trazione leggera, si spinge la base verso il dorso."
+          }
+        ]
       },
       {
-        "nome": "Interfalangea distale",
+        "nome": "Interfalangea distale spostata verso il dorso",
         "passi": [
-          "Trazione leggera.",
-          "Spingi la base della falange distale al suo posto.",
-          "Controlla che estenda la punta del dito."
+          "Trazione in asse, poi lieve estensione.",
+          "Spingi la base della falange distale verso il palmo.",
+          "Controlla che estenda e fletta la punta del dito.",
+          "Stecca dorsale in lieve flessione."
+        ],
+        "disegni": [
+          {
+            "file": "dita-distale.svg",
+            "didascalia": "Tira e spingi la base verso il palmo.",
+            "descrizione": "Falange distale spostata verso il dorso: trazione in lieve estensione, il pollice spinge la base verso il palmo."
+          }
         ]
       }
     ],
@@ -1028,12 +1177,14 @@
     "limiti": [],
     "daVerificare": [
       "Durata della stecca.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
       { "testo": "Common Finger Fractures and Dislocations. Am Fam Physician 2012;85(8):805 (estratto).", "url": "https://www.aafp.org/pubs/afp/issues/2012/0415/p805.html", "consultata": true },
-      { "testo": "Lussazioni delle dita non riducibili, PMC10948195 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948195", "consultata": true }
+      { "testo": "Lussazioni delle dita non riducibili, PMC10948195 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10948195", "consultata": true },
+      { "testo": "Finger Dislocations. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/finger-dislocations", "consultata": true },
+      { "testo": "Lussazione dorsale dell'interfalangea distale, PMC4171835 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4171835", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -1058,7 +1209,7 @@
         "urgente": true,
         "rami": [
           { "se": "Anca naturale", "allora": "Trauma violento: prima valuta tutto il paziente, poi riduci con urgenza." },
-          { "se": "Protesi", "allora": "Chiama l'ortopedico, se possibile chi l'ha operato, prima di ridurre. La fretta è minore, salvo deficit." }
+          { "se": "Protesi", "allora": "Se puoi, senti chi l'ha operato prima di ridurre. La fretta è minore, salvo deficit." }
         ],
         "schede": [
           "lussazione-anca",
@@ -1078,11 +1229,11 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Frattura del collo del femore o della diafisi: la manovra può scomporla.",
-          "Frattura della testa o dell'acetabolo: decidi con l'ortopedico.",
+          "Frattura della testa o dell'acetabolo: valuta la TC e la sala operatoria.",
           "Due tentativi falliti: sala operatoria."
         ]
       }
@@ -1153,18 +1304,25 @@
       },
       {
         "nome": "Lussazione anteriore",
-        "quando": "Gamba in fuori e ruotata all'esterno. Rara: con l'ortopedico.",
+        "quando": "Gamba in fuori e ruotata all'esterno. Rara.",
         "passi": [
           "Trazione in linea con il femore.",
-          "Ruota verso l'esterno, poi porta la gamba in dentro.",
-          "Un aiuto spinge la testa verso l'acetabolo."
+          "Ruota verso l'esterno.",
+          "Un aiuto spinge la testa verso l'acetabolo, oppure tira la coscia di lato."
+        ],
+        "disegni": [
+          {
+            "file": "anca-anteriore.svg",
+            "didascalia": "Trazione in linea, rotazione esterna, spinta sulla testa.",
+            "descrizione": "Paziente supino visto dall'alto, gamba in fuori e ruotata all'esterno. Trazione in linea con il femore e rotazione esterna, l'aiuto spinge la testa verso l'acetabolo."
+          }
         ]
       }
     ],
     "titoloCriteri": "È rientrata?",
     "criteri": [
       { "nome": "Segni", "testo": "Scatto profondo, gambe di nuovo uguali, rotazione libera." },
-      { "nome": "Nervo sciatico", "testo": "Ripeti e scrivi. Deficit nuovo: ortopedico subito." },
+      { "nome": "Nervo sciatico", "testo": "Ripeti e scrivi. Deficit nuovo: urgenza." },
       { "nome": "Radiografia", "testo": "Bacino: spazio articolare uguale nei due lati." },
       { "nome": "TC", "testo": "In tutte le anche naturali: frammenti dentro l'articolazione, acetabolo, testa." },
       { "nome": "Posizione", "testo": "Gambe un po' allargate, con un cuscino in mezzo." },
@@ -1173,14 +1331,14 @@
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
-      "Lussazione anteriore: ordine dei movimenti da controllare.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
       { "testo": "How To Reduce a Posterior Hip Dislocation. MSD Manual.", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-a-posterior-hip-dislocation", "consultata": true },
       { "testo": "Hip Dislocations. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/hip-dislocations", "consultata": true },
-      { "testo": "Lussazione traumatica dell'anca, PMC6162140 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162140", "consultata": true }
+      { "testo": "Lussazione traumatica dell'anca, PMC6162140 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162140", "consultata": true },
+      { "testo": "Hip Dislocations in the Emergency Department: A Review of Reduction Techniques, PMC4821229 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4821229", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -1212,7 +1370,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Polso assente dopo il riallineamento.",
@@ -1244,6 +1402,13 @@
           "Non lasciare la trazione finché la stecca o la trazione cutanea non è fissata.",
           "Imbottisci tallone e malleoli.",
           "Ricontrolla polsi e sensibilità."
+        ],
+        "disegni": [
+          {
+            "file": "femore-trazione.svg",
+            "didascalia": "Trazione in linea, rotula verso l'alto.",
+            "descrizione": "Paziente supino visto di lato con frattura della diafisi del femore. L'aiuto tiene il bacino, tu tiri dalla caviglia in linea con la gamba. La rotula guarda in alto."
+          }
         ]
       }
     ],
@@ -1253,7 +1418,7 @@
     "limiti": [],
     "daVerificare": [
       "Peso della trazione e controindicazioni della stecca: seguire il protocollo.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -1305,6 +1470,18 @@
           "Estendi il ginocchio piano, sostenendo il tallone.",
           "Mentre si estende, spingi il bordo esterno della rotula verso l'interno.",
           "Rientra di solito quando il ginocchio è quasi dritto."
+        ],
+        "disegni": [
+          {
+            "file": "rotula-1.svg",
+            "didascalia": "Estendi piano il ginocchio.",
+            "descrizione": "Paziente supino con l'anca un po' piegata. Una mano sostiene il tallone ed estende piano il ginocchio, l'altra è sulla rotula."
+          },
+          {
+            "file": "rotula-2.svg",
+            "didascalia": "Spingi la rotula verso l'interno.",
+            "descrizione": "Ginocchio visto da davanti: la rotula è lussata all'esterno. Mentre il ginocchio si estende, il pollice la spinge verso l'interno."
+          }
         ]
       }
     ],
@@ -1312,14 +1489,14 @@
     "criteri": [
       { "nome": "Estensione attiva", "testo": "Solleva la gamba tesa? Se no, pensa a una lesione del tendine." },
       { "nome": "Radiografia", "testo": "Frontale, laterale e assiale: cerca frammenti." },
-      { "nome": "Ginocchio molto gonfio", "testo": "Emartro: possibile frammento osteocondrale. Controllo ortopedico, spesso risonanza." },
+      { "nome": "Ginocchio molto gonfio", "testo": "Emartro: possibile frammento osteocondrale. Spesso serve la risonanza." },
       { "nome": "Tutore", "testo": "Ginocchio esteso, carico secondo il dolore." }
     ],
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
       "Durata del tutore.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -1349,7 +1526,7 @@
           "Polsi e piede: scrivi l'ora.",
           "Nervo peroneo: solleva il piede?",
           "Se la gamba è ischemica non aspettare la radiografia.",
-          "Chiama insieme ortopedico e chirurgo vascolare."
+          "Chiama subito il chirurgo vascolare."
         ],
         "schede": [
           "lussazione-ginocchio",
@@ -1358,7 +1535,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Fossetta nella cute sul lato interno: è bloccata, non provare. Va in sala.",
@@ -1386,11 +1563,29 @@
         "passi": [
           "L'aiuto tiene ferma la coscia.",
           "Tira la gamba in linea, dalla caviglia.",
-          "Tibia in avanti: solleva il femore. Tibia indietro: solleva la tibia.",
-          "Di solito rientra facilmente.",
+          "Se la trazione non basta, inverti lo spostamento.",
+          "Tibia in avanti: solleva il femore e spingi indietro la tibia.",
+          "Tibia indietro: solleva la tibia e premi sul femore.",
           "Stecca con ginocchio piegato di circa 15 gradi."
         ],
-        "attenzione": "Non iperestendere il ginocchio e non premere nel cavo popliteo."
+        "attenzione": "Non iperestendere il ginocchio e non premere nel cavo popliteo.",
+        "disegni": [
+          {
+            "file": "ginocchio-1.svg",
+            "didascalia": "Prima, trazione in linea.",
+            "descrizione": "Gamba vista di lato, tibia spostata in avanti. L'aiuto blocca la coscia, tu tiri la gamba in linea dalla caviglia."
+          },
+          {
+            "file": "ginocchio-2.svg",
+            "didascalia": "Tibia in avanti: femore su, tibia giù.",
+            "descrizione": "Tibia spostata in avanti: in trazione si solleva il femore e si spinge indietro la tibia."
+          },
+          {
+            "file": "ginocchio-3.svg",
+            "didascalia": "Tibia indietro: tibia su, femore giù.",
+            "descrizione": "Tibia spostata indietro: in trazione si solleva la tibia e si preme sul femore."
+          }
+        ]
       }
     ],
     "titoloCriteri": "Dopo la riduzione",
@@ -1404,12 +1599,13 @@
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
       { "testo": "Knee (Tibiofemoral) Dislocations. Merck Manual (estratto).", "url": "https://www.merckmanuals.com/en-ca/professional/injuries-poisoning/dislocations/knee-tibiofemoral-dislocations", "consultata": true },
-      { "testo": "How to Identify and Treat Patellar Dislocation Versus Knee Dislocation. ACEP Now (estratto).", "url": "https://www.acepnow.com/article/how-to-identify-and-treat-patellar-dislocation-versus-knee-dislocation/4/", "consultata": true }
+      { "testo": "How to Identify and Treat Patellar Dislocation Versus Knee Dislocation. ACEP Now (estratto).", "url": "https://www.acepnow.com/article/how-to-identify-and-treat-patellar-dislocation-versus-knee-dislocation/4/", "consultata": true },
+      { "testo": "Knee (Tibiofemoral) Dislocation. Emergency Care BC (estratto).", "url": "https://emergencycarebc.ca/clinical_resource/clinical-summary/knee-tibiofemoral-dislocation/", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -1442,7 +1638,7 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Dolore che non passa e aumenta muovendo le dita.",
@@ -1474,6 +1670,18 @@
           "Rotazione: secondo dito, centro della caviglia e tuberosità della tibia sulla stessa linea.",
           "Confronta sempre con l'altra gamba.",
           "Gesso o doccia prima sotto il ginocchio, poi estendi fino alla coscia."
+        ],
+        "disegni": [
+          {
+            "file": "gamba-1.svg",
+            "didascalia": "L'aiuto tira, tu correggi l'angolo.",
+            "descrizione": "Ginocchio piegato sul bordo del letto, la gamba pende. L'aiuto tira il piede verso il basso, tu spingi sull'apice della deformità."
+          },
+          {
+            "file": "gamba-2.svg",
+            "didascalia": "Tre punti sulla stessa linea.",
+            "descrizione": "Gamba vista da davanti: tuberosità della tibia, centro della caviglia e secondo dito stanno sulla stessa linea."
+          }
         ]
       },
       {
@@ -1484,7 +1692,14 @@
           "Imbottisci testa del perone, malleoli e tallone.",
           "Nei primi giorni usa una doccia, o apri il gesso per tutta la lunghezza."
         ],
-        "attenzione": "Il nervo peroneo passa dietro la testa del perone: lì il gesso non deve premere."
+        "attenzione": "Il nervo peroneo passa dietro la testa del perone: lì il gesso non deve premere.",
+        "disegni": [
+          {
+            "file": "gamba-3.svg",
+            "didascalia": "Posizione e punti da imbottire.",
+            "descrizione": "Gesso lungo visto di lato: dalla coscia alle dita, caviglia a 90 gradi, ginocchio appena piegato. Sono segnati i punti da imbottire."
+          }
+        ]
       }
     ],
     "titoloCriteri": "Allineamento accettabile (adulto)",
@@ -1498,7 +1713,7 @@
     "limiti": [],
     "daVerificare": [
       "Allineamento accettabile: i valori variano tra gli autori.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -1537,11 +1752,11 @@
         ]
       },
       {
-        "titolo": "Fermati e chiama l'ortopedico se",
+        "titolo": "Non insistere in pronto soccorso se",
         "urgente": true,
         "punti": [
           "Non rientra dopo un buon tentativo: il perone può essere bloccato dietro la tibia (Bosworth).",
-          "È esposta: riallinea, copri e chiama."
+          "È esposta: riallinea, copri e vai in sala."
         ]
       }
     ],
@@ -1635,7 +1850,7 @@
     "limiti": [],
     "daVerificare": [
       "Direzione del modellamento per ogni tipo di frattura.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
@@ -1714,7 +1929,7 @@
     "limiti": [],
     "daVerificare": [
       "Tabella: in gran parte conoscenza generale, da confrontare con le abitudini del reparto.",
-      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
+      "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
