@@ -225,7 +225,81 @@ td {                         /* ...e le celle */
   border-top: 1px solid var(--linea); /* linea sopra */
 }
 
-/* ===== 10. SCHERMI PICCOLI =====
+/* ===== 10. FIGURE CON I NUMERI ===== */
+.figura {                    /* la figura intera */
+  margin: 1.6rem 0 0;        /* spazio solo sopra */
+}
+
+.figura figcaption {         /* il titolo della figura */
+  margin-bottom: 0.5rem;     /* spazio sotto */
+  color: var(--telino);      /* come gli altri titoletti */
+  font-weight: 650;          /* marcato */
+}
+
+.figura-corpo {              /* immagine e legenda */
+  display: flex;             /* una accanto all'altra... */
+  flex-wrap: wrap;           /* ...o una sotto l'altra se manca spazio */
+  gap: 1rem 1.5rem;          /* spazio tra le due */
+}
+
+.quadro {                    /* contiene immagine e numeri */
+  position: relative;        /* i numeri si misurano da qui */
+  align-self: flex-start;    /* non si allunga oltre l'immagine */
+  line-height: 0;            /* nessuno spazio vuoto sotto l'immagine */
+}
+
+.quadro img {                /* la radiografia */
+  max-width: 100%;           /* mai più larga dello schermo */
+  max-height: 40rem;         /* mai più alta di così */
+}
+
+.punto {                     /* il numero accanto alla struttura */
+  position: absolute;        /* posizione decisa da app.js */
+  padding-left: 0.5rem;      /* distanza tra il puntino e il numero */
+  transform: translateY(-50%); /* centra il numero in altezza */
+  color: #ffd24a;            /* giallo, ben visibile sulla radiografia */
+  font-size: 0.95rem;        /* grandezza del numero */
+  font-weight: 700;          /* grassetto */
+  line-height: 1;            /* altezza della riga */
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; /* contorno nero */
+}
+
+.punto::before {             /* il puntino, sul punto esatto */
+  content: "";               /* elemento senza testo */
+  position: absolute;        /* posizione libera */
+  left: -3px;                /* centrato in orizzontale */
+  top: calc(50% - 3px);      /* centrato in verticale */
+  width: 6px;                /* larghezza */
+  height: 6px;               /* altezza */
+  border-radius: 50%;        /* lo rende rotondo */
+  background: #ffd24a;       /* giallo */
+  box-shadow: 0 0 0 1px #000; /* bordo nero sottile */
+}
+
+.senza-numeri .punto {       /* quando togli la spunta */
+  display: none;             /* i numeri spariscono */
+}
+
+.legenda {                   /* la colonna con i nomi */
+  flex: 1 1 14rem;           /* occupa lo spazio che resta */
+}
+
+.legenda ol {                /* l'elenco dei nomi */
+  margin: 0.4rem 0 0.8rem;   /* spazio sopra e sotto */
+  padding-left: 1.8rem;      /* rientro per i numeri */
+}
+
+.mostra-numeri {             /* la casella "Mostra i numeri" */
+  display: inline-block;     /* permette di darle un'altezza */
+  padding: 0.5rem 0;         /* più facile da toccare */
+  cursor: pointer;           /* il cursore diventa una manina */
+}
+
+.credito {                   /* autore e licenza */
+  font-size: 0.9rem;         /* un po' più piccolo */
+}
+
+/* ===== 11. SCHERMI PICCOLI =====
    Queste regole valgono solo se lo schermo è largo al massimo 760 pixel. */
 @media (max-width: 760px) {
   .colonne {                 /* le due colonne... */

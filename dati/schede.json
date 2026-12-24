@@ -1,5 +1,248 @@
 [
   {
+    "id": "rx-ginocchio",
+    "titolo": "RX del ginocchio: anatomia normale",
+    "categoria": "Anatomia radiologica",
+    "distretto": "Ginocchio",
+    "paroleChiave": [
+      "radiografia",
+      "adulto",
+      "laterale",
+      "assiale",
+      "rotula",
+      "patella",
+      "skyline",
+      "Insall-Salvati",
+      "versamento",
+      "lipoemartro",
+      "displasia trocleare"
+    ],
+    "definizione": "Strutture riconoscibili nelle radiografie laterale e assiale di rotula di un ginocchio adulto senza lesioni.",
+    "immagini": [
+      {
+        "file": "X-ray_of_a_normal_knee_by_lateral_projection.jpg",
+        "titolo": "Proiezione laterale, ginocchio destro",
+        "descrizione": "Radiografia laterale di ginocchio destro adulto senza lesioni, con undici strutture numerate.",
+        "nota": "Uomo di 31 anni. L'autore segnala un minimo osteofito sul bordo superiore dell'articolazione femoro-rotulea; per il resto l'anatomia è normale.",
+        "credito": "Mikael Häggström, Wikimedia Commons, licenza CC0.",
+        "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_knee_by_lateral_projection.jpg",
+        "punti": [
+          { "nome": "Femore distale", "x": 54.7, "y": 17.0 },
+          { "nome": "Rotula", "x": 16.8, "y": 37.1 },
+          { "nome": "Troclea femorale", "x": 26.9, "y": 33.0 },
+          { "nome": "Linea di Blumensaat (tetto della fossa intercondiloidea)", "x": 52.1, "y": 35.6 },
+          { "nome": "Condili femorali, quasi sovrapposti", "x": 56.5, "y": 41.3 },
+          { "nome": "Eminenza intercondiloidea (spine tibiali)", "x": 60.9, "y": 46.4 },
+          { "nome": "Piatto tibiale", "x": 56.5, "y": 49.3 },
+          { "nome": "Tuberosità tibiale", "x": 38.6, "y": 63.7 },
+          { "nome": "Testa del perone", "x": 78.6, "y": 56.2 },
+          { "nome": "Regione del recesso soprarotuleo", "x": 26.5, "y": 22.7 },
+          { "nome": "Regione del tendine rotuleo", "x": 25.6, "y": 53.4 }
+        ]
+      },
+      {
+        "file": "X-ray_of_a_normal_patella.jpg",
+        "titolo": "Proiezione assiale di rotula, ginocchio destro",
+        "descrizione": "Radiografia assiale di rotula destra adulta senza lesioni, con sette strutture numerate.",
+        "nota": "Uomo di 31 anni. L'autore segnala che la proiezione è leggermente obliqua.",
+        "credito": "Mikael Häggström, Wikimedia Commons, licenza CC0.",
+        "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_a_normal_patella.jpg",
+        "punti": [
+          { "nome": "Rotula", "x": 51.2, "y": 34.6 },
+          { "nome": "Faccetta laterale della rotula", "x": 33.6, "y": 57.0 },
+          { "nome": "Cresta mediana della rotula", "x": 54.5, "y": 67.0 },
+          { "nome": "Faccetta mediale della rotula", "x": 70.2, "y": 54.3 },
+          { "nome": "Versante laterale della troclea", "x": 27.8, "y": 63.5 },
+          { "nome": "Solco trocleare", "x": 54.4, "y": 75.3 },
+          { "nome": "Versante mediale della troclea", "x": 78.9, "y": 61.2 }
+        ]
+      }
+    ],
+    "titoloCriteri": "Misure",
+    "criteri": [
+      {
+        "nome": "Insall-Salvati",
+        "testo": "Lunghezza del tendine rotuleo divisa per la lunghezza della rotula, sulla laterale con il ginocchio flesso a circa 30°. Normale intorno a 1: sotto 0,8 rotula bassa, sopra 1,2 rotula alta."
+      },
+      {
+        "nome": "Angolo del solco",
+        "testo": "Angolo tra i due versanti della troclea, sull'assiale. Normale circa 138°. Sopra 145° fa sospettare una displasia trocleare."
+      }
+    ],
+    "interpretazione": [
+      "Laterale ben eseguita: i condili femorali sono sovrapposti e la testa del perone si sovrappone in parte alla tibia.",
+      "Versamento: cercare una densità dei tessuti molli nella regione soprarotulea (punto 10), tra i cuscinetti adiposi.",
+      "Livello grasso-liquido nel versamento (lipoemartro): fa sospettare una frattura articolare."
+    ],
+    "limiti": [
+      "Manca la proiezione anteroposteriore.",
+      "Le immagini non hanno una scala: non si possono misurare i millimetri.",
+      "I valori normali di altezza della rotula variano molto tra le persone: confrontare con l'altro lato."
+    ],
+    "daVerificare": [
+      "Posizione dei punti numerati: scelta osservando l'immagine, da confermare da un medico.",
+      "Angolo del solco: le fonti danno limiti un po' diversi (normale 138° oppure 135 ± 10°, displasia sopra 145-150°)."
+    ],
+    "fonti": [
+      {
+        "testo": "EMRad: radiologia del ginocchio. ALiEM (estratto).",
+        "url": "https://www.aliem.com/EMRad-knee/",
+        "consultata": true
+      },
+      {
+        "testo": "Knee trauma. University of Utah, MSK Reference (estratto).",
+        "url": "https://medicine.utah.edu/radiology/education/msk-ref/knee/trauma",
+        "consultata": true
+      },
+      {
+        "testo": "Articolo PMC6552203, figura 3: angolo del solco e altezza della rotula (estratto).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6552203/figure/fig3",
+        "consultata": true
+      },
+      {
+        "testo": "Sulcus angle (knee). Radiopaedia.org (estratto).",
+        "url": "https://radiopaedia.org/articles/77539",
+        "consultata": true
+      }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "rx-caviglia",
+    "titolo": "RX della caviglia: anatomia normale",
+    "categoria": "Anatomia radiologica",
+    "distretto": "Caviglia e piede",
+    "paroleChiave": [
+      "radiografia",
+      "adulto",
+      "anteroposteriore",
+      "laterale",
+      "obliqua",
+      "mortaio",
+      "mortise",
+      "sindesmosi",
+      "pilone",
+      "navicolare",
+      "fibula",
+      "talo"
+    ],
+    "definizione": "Strutture riconoscibili nelle radiografie frontale, laterale e laterale obliqua di una caviglia adulta senza lesioni ossee.",
+    "immagini": [
+      {
+        "file": "X-ray_of_normal_ankle_-_frontal.jpg",
+        "titolo": "Proiezione frontale",
+        "descrizione": "Radiografia frontale di caviglia adulta senza lesioni, con otto strutture numerate.",
+        "nota": "Uomo di 24 anni, dolore persistente 3 settimane dopo una distorsione. Nessuna lesione visibile.",
+        "credito": "Mikael Häggström, Wikimedia Commons, licenza CC0.",
+        "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_frontal.jpg",
+        "punti": [
+          { "nome": "Tibia", "x": 42.6, "y": 30.7 },
+          { "nome": "Perone", "x": 72.1, "y": 30.7 },
+          { "nome": "Malleolo mediale", "x": 17.9, "y": 71.9 },
+          { "nome": "Malleolo laterale", "x": 82.4, "y": 73.0 },
+          { "nome": "Plafond tibiale", "x": 45.3, "y": 66.1 },
+          { "nome": "Cupola dell'astragalo", "x": 46.7, "y": 69.0 },
+          { "nome": "Spazio chiaro mediale", "x": 26.1, "y": 69.5 },
+          { "nome": "Regione della sindesmosi tibio-peroneale distale", "x": 65.7, "y": 58.9 }
+        ]
+      },
+      {
+        "file": "X-ray_of_normal_ankle_-_lateral.jpg",
+        "titolo": "Proiezione laterale",
+        "descrizione": "Radiografia laterale di caviglia adulta senza lesioni, con dodici strutture numerate.",
+        "nota": "Stesso paziente. L'autore segnala che la proiezione non è perfetta: non attraversa in modo diretto l'articolazione.",
+        "credito": "Mikael Häggström, Wikimedia Commons, licenza CC0.",
+        "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral.jpg",
+        "punti": [
+          { "nome": "Tibia", "x": 42.9, "y": 17.9 },
+          { "nome": "Perone, in parte sovrapposto alla tibia", "x": 60.4, "y": 11.9 },
+          { "nome": "Malleolo posteriore", "x": 56.9, "y": 50.7 },
+          { "nome": "Articolazione tibio-astragalica", "x": 39.7, "y": 50.8 },
+          { "nome": "Corpo dell'astragalo", "x": 42.9, "y": 56.6 },
+          { "nome": "Testa dell'astragalo", "x": 13.9, "y": 62.6 },
+          { "nome": "Scafoide", "x": 4.5, "y": 64.1 },
+          { "nome": "Seno del tarso", "x": 32.2, "y": 66.3 },
+          { "nome": "Articolazione sottoastragalica posteriore", "x": 45.6, "y": 63.9 },
+          { "nome": "Calcagno", "x": 64.4, "y": 73.9 },
+          { "nome": "Cuboide", "x": 11.3, "y": 76.6 },
+          { "nome": "Triangolo adiposo di Kager", "x": 75.1, "y": 52.4 }
+        ]
+      },
+      {
+        "file": "X-ray_of_normal_ankle_-_lateral_oblique.jpg",
+        "titolo": "Proiezione laterale obliqua",
+        "descrizione": "Radiografia laterale obliqua di caviglia adulta senza lesioni, con otto strutture numerate.",
+        "nota": "Stesso paziente. Proiezione eseguita per vedere il margine posteriore della tibia.",
+        "credito": "Mikael Häggström, Wikimedia Commons, licenza CC0.",
+        "url": "https://commons.wikimedia.org/wiki/File:X-ray_of_normal_ankle_-_lateral_oblique.jpg",
+        "punti": [
+          { "nome": "Tibia", "x": 33.7, "y": 32.3 },
+          { "nome": "Perone", "x": 54.8, "y": 24.8 },
+          { "nome": "Astragalo", "x": 39.6, "y": 58.1 },
+          { "nome": "Scafoide", "x": 12.1, "y": 70.0 },
+          { "nome": "Seno del tarso", "x": 39.6, "y": 67.6 },
+          { "nome": "Calcagno", "x": 69.1, "y": 73.2 },
+          { "nome": "Cuboide", "x": 27.8, "y": 79.1 },
+          { "nome": "Base del quinto metatarso", "x": 35.8, "y": 87.0 }
+        ]
+      }
+    ],
+    "titoloCriteri": "Misure",
+    "criteri": [
+      {
+        "nome": "Tibia e perone sovrapposti",
+        "testo": "Almeno 6 mm nella frontale; almeno 1 mm nella proiezione per il mortaio."
+      },
+      {
+        "nome": "Spazio tibio-peroneale",
+        "testo": "Meno di 6 mm in entrambe le proiezioni. Si misura 1 cm sopra il plafond tibiale."
+      },
+      {
+        "nome": "Spazio chiaro mediale",
+        "testo": "Distanza tra malleolo mediale e astragalo. È considerata anormale da 4-5 mm in su."
+      }
+    ],
+    "interpretazione": [
+      "Sovrapposizione ridotta o spazio chiaro tibio-peroneale aumentato: possibile lesione della sindesmosi.",
+      "Spazio chiaro mediale aumentato senza frattura del malleolo mediale: possibile lesione del legamento deltoideo.",
+      "Controllare sempre anche la base del quinto metatarso, visibile nella laterale obliqua (punto 8)."
+    ],
+    "limiti": [
+      "Manca la proiezione per il mortaio (mortise), con la gamba ruotata all'interno di 15-20°: è quella in cui si valuta meglio lo spazio chiaro mediale.",
+      "Le immagini non hanno una scala: non si possono misurare i millimetri.",
+      "Le misure della sindesmosi corrispondono poco alle lesioni viste in RMN: una radiografia normale non le esclude."
+    ],
+    "daVerificare": [
+      "Posizione dei punti numerati: scelta osservando l'immagine, da confermare da un medico.",
+      "Spazio chiaro mediale: il limite cambia tra le fonti (4 oppure 5 mm). Scegliere quello del proprio protocollo."
+    ],
+    "fonti": [
+      {
+        "testo": "Important normal measurements at the ankle joint. Radiopaedia.org, caso 33591 (estratto).",
+        "url": "https://radiopaedia.org/cases/33591/studies/38198",
+        "consultata": true
+      },
+      {
+        "testo": "Tibiofibular clear space. Radiopaedia.org (estratto).",
+        "url": "https://radiopaedia.org/articles/tibiofibular-clear-space",
+        "consultata": true
+      },
+      {
+        "testo": "Medial clear space (ankle). Radiopaedia.org (estratto).",
+        "url": "https://radiopaedia.org/articles/medial-clear-space-of-the-ankle",
+        "consultata": true
+      },
+      {
+        "testo": "Revisione sulle misure radiografiche di caviglia e piede. Skeletal Radiology, 2026 (estratto).",
+        "url": "https://link.springer.com/article/10.1007/s00256-026-05188-1",
+        "consultata": true
+      }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
     "id": "garden",
     "titolo": "Classificazione di Garden",
     "categoria": "Classificazione",

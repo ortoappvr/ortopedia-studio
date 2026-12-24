@@ -59,7 +59,8 @@ function corrisponde(scheda, ricerca) {
     scheda.distretto,                      // il distretto
     scheda.definizione,                    // la definizione
     ...scheda.paroleChiave,                // i sinonimi ("..." apre la lista e ne prende ogni voce)
-    ...scheda.criteri.map((c) => c.testo)  // il testo di ogni criterio
+    ...scheda.criteri.map((c) => c.testo), // il testo di ogni criterio
+    ...(scheda.immagini || []).flatMap((m) => m.punti.map((p) => p.nome)) // i nomi delle strutture nelle figure, se ci sono
   ].join(" "));                            // separa i pezzi con uno spazio
   const parole = semplifica(ricerca).split(/\s+/).filter(Boolean); // divide la ricerca in parole, scartando i vuoti
   return parole.every((parola) => testo.includes(parola));         // vero solo se ci sono tutte
@@ -136,6 +137,52 @@ function creaFonti(fonti) {
   return ul;                                        // restituisce l'elenco
 }
 
+// Crea una figura: immagine, numeri sulle strutture ed elenco dei nomi.
+function creaFigura(dati) {
+  const figura = crea("figure", "", "figura");       // "figure" raccoglie un'immagine e la sua descrizione
+  figura.append(crea("figcaption", dati.titolo));    // il titolo della figura
+
+  const quadro = crea("div", "", "quadro");          // riquadro su cui posare i numeri
+  const immagine = crea("img");                      // l'immagine
+  immagine.src = "immagini/" + dati.file;            // dove si trova il file
+  immagine.alt = dati.descrizione;                   // descrizione per chi non può vedere l'immagine
+  immagine.loading = "lazy";                         // la carica solo quando serve
+  quadro.append(immagine);                           // la mette nel riquadro
+
+  const nomi = crea("ol");                           // elenco numerato dei nomi
+  dati.punti.forEach((p, i) => {                     // per ogni punto ("i" parte da 0)
+    const punto = crea("span", String(i + 1), "punto"); // crea il numero: i + 1, così si parte da 1
+    punto.style.left = p.x + "%";                    // distanza dal bordo sinistro, in percentuale
+    punto.style.top = p.y + "%";                     // distanza dal bordo superiore, in percentuale
+    punto.setAttribute("aria-hidden", "true");       // i lettori di schermo usano l'elenco, non i numeri
+    quadro.append(punto);                            // lo posa sull'immagine
+    nomi.append(crea("li", p.nome));                 // aggiunge il nome all'elenco
+  });
+
+  const casella = crea("input");                     // casella da spuntare
+  casella.type = "checkbox";                         // tipo: casella
+  casella.checked = true;                            // all'inizio è spuntata
+  casella.addEventListener("change", () => {         // quando cambia:
+    quadro.classList.toggle("senza-numeri", !casella.checked); // nasconde o mostra i numeri
+  });
+  const etichetta = crea("label", "", "mostra-numeri"); // etichetta cliccabile
+  etichetta.append(casella, " Mostra i numeri");     // casella e testo insieme
+
+  const credito = crea("p", dati.credito + " ", "credito"); // autore e licenza
+  const link = crea("a", "Pagina dell'immagine");    // collegamento alla pagina di origine
+  link.href = dati.url;                              // il suo indirizzo
+  link.target = "_blank";                            // si apre in una nuova scheda
+  link.rel = "noopener noreferrer";                  // misura di sicurezza per i siti esterni
+  credito.append(link);                              // lo aggiunge al credito
+
+  const legenda = crea("div", "", "legenda");        // colonna accanto all'immagine
+  legenda.append(etichetta, nomi, crea("p", dati.nota), credito); // casella, nomi, nota e credito
+  const corpo = crea("div", "", "figura-corpo");     // affianca immagine e legenda
+  corpo.append(quadro, legenda);                     // le mette insieme
+  figura.append(corpo);                              // completa la figura
+  return figura;                                     // la restituisce
+}
+
 // Crea una scheda completa.
 function creaScheda(scheda) {
   const dettagli = crea("details", "", "scheda");    // "details" si apre e si chiude da solo
@@ -145,6 +192,10 @@ function creaScheda(scheda) {
   const corpo = crea("div", "", "contenuto");        // la parte che si apre
 
   corpo.append(crea("h3", "Definizione"), crea("p", scheda.definizione)); // la definizione
+
+  if (scheda.immagini) {                             // solo se la scheda ha immagini
+    scheda.immagini.forEach((dati) => corpo.append(creaFigura(dati))); // aggiunge ogni figura
+  }
 
   const criteri = crea("dl", "", "criteri");         // "dl" è un elenco di nomi e descrizioni
   scheda.criteri.forEach((c) => {                    // per ogni criterio
