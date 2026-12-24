@@ -671,12 +671,35 @@ function creaReferto(dati, titolo) {
 
 // ===== 11. MANOVRE DI RIDUZIONE =====
 
+// Crea i disegni schematici di una manovra, con il significato dei colori.
+function creaDisegni(disegni) {
+  const griglia = crea("div", "", "disegni");        // uno accanto all'altro, se c'è spazio
+  disegni.forEach((d, i) => {                        // per ogni disegno
+    const figura = crea("figure");                   // disegno e didascalia
+    const immagine = crea("img");                    // il disegno
+    immagine.src = "immagini/manovre/" + d.file;     // dove si trova
+    immagine.alt = d.descrizione;                    // descrizione per chi non può vederlo
+    immagine.width = 480;                            // misure originali: evitano salti...
+    immagine.height = 360;                           // ...mentre la pagina si carica
+    immagine.loading = "lazy";                       // lo carica solo quando serve
+    figura.append(immagine, crea("figcaption", (disegni.length > 1 ? i + 1 + ". " : "") + d.didascalia)); // numero se sono più di uno
+    griglia.append(figura);                          // lo aggiunge
+  });
+  const colori = crea("p", "", "colori");            // la legenda
+  [["tu", "Tu"], ["aiuto", "Aiuto"], ["movimento", "Movimento"]].forEach(([classe, nome]) => { // i tre colori
+    colori.append(crea("span", nome, classe));       // pallino e nome
+  });
+  colori.append(" Disegni schematici, non in proporzione."); // avvertenza
+  return [griglia, colori];                          // restituisce disegni e legenda
+}
+
 // Crea il riquadro di una manovra: quando usarla, posizione, passi e attenzioni.
 function creaManovra(m) {
   const riquadro = crea("section", "", "blocco manovra"); // il riquadro
   riquadro.append(crea("h2", m.nome));               // il nome
   if (m.quando) riquadro.append(crea("p", m.quando, "introduzione")); // quando sceglierla
   if (m.posizione) riquadro.append(creaCriteri(m.posizione.map(([nome, testo]) => ({ nome, testo })))); // chi sta dove
+  if (m.disegni) riquadro.append(...creaDisegni(m.disegni)); // i disegni, prima dei passi
   const passi = crea("ol", "", "azioni");            // i passi numerati
   m.passi.forEach((p) => passi.append(crea("li", p))); // uno per riga
   riquadro.append(passi);                            // li aggiunge

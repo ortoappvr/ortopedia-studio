@@ -977,6 +977,62 @@ ul + .rami {                   /* alternative dopo un elenco */
   margin-bottom: 0.5rem;       /* spazio sotto */
 }
 
+.disegni {                     /* i disegni di una manovra */
+  display: grid;               /* uno accanto all'altro */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); /* quanti ce ne stanno */
+  gap: 1rem;                   /* spazio */
+  margin: 1rem 0 0.75rem;      /* spazio sopra e sotto */
+}
+
+.disegni figure {              /* un disegno */
+  max-width: 28rem;            /* non troppo grande */
+  margin: 0;                   /* nessun rientro */
+}
+
+.disegni img {                 /* l'immagine */
+  display: block;              /* nessuno spazio sotto */
+  width: 100%;                 /* tutta la larghezza */
+  height: auto;                /* mantiene le proporzioni */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+}
+
+.disegni figcaption {          /* la didascalia */
+  margin-top: 0.5rem;          /* spazio sopra */
+  font-weight: 600;            /* un po' marcata */
+}
+
+.colori {                      /* il significato dei colori */
+  margin: 0 0 1.25rem;         /* spazio sotto */
+  color: var(--testo-tenue);   /* testo secondario */
+  font-size: 0.9375rem;        /* più piccolo */
+}
+
+.colori span {                 /* un colore con il suo nome */
+  margin-right: 0.9rem;        /* distanza dal successivo */
+}
+
+.colori span::before {         /* il pallino */
+  content: "";                 /* necessario per crearlo */
+  display: inline-block;       /* in riga con il testo */
+  width: 0.8rem;               /* larghezza */
+  height: 0.8rem;              /* altezza */
+  margin-right: 0.35rem;       /* distanza dal nome */
+  border-radius: 50%;          /* rotondo */
+  background: #5f6bf0;         /* tu: blu, come nei disegni */
+}
+
+.colori .aiuto::before {
+  background: #ffc531;         /* aiuto: giallo */
+}
+
+.colori .movimento::before {
+  background: #c4122f;         /* movimento: rosso */
+}
+
+#pagina .manovra .azioni {     /* i passi della manovra */
+  margin-top: 1.1rem;          /* staccati da disegni e testo */
+}
+
 /* Domande guidate: una alla volta. */
 #pagina .albero h2 {           /* la domanda */
   margin: 0 0 1rem;            /* spazio */

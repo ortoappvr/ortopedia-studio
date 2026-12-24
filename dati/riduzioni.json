@@ -178,6 +178,18 @@
           "Ruota l'avambraccio verso l'esterno, piano: servono 5-10 minuti.",
           "Se fa male fermati, aspetta che il muscolo ceda, poi riprendi.",
           "Di solito rientra tra 70 e 110 gradi. Riporta la mano sull'addome."
+        ],
+        "disegni": [
+          {
+            "file": "spalla-rotazione-1.svg",
+            "didascalia": "Avambraccio sull'addome, gomito fermo.",
+            "descrizione": "Paziente supino visto da sopra: braccio contro il fianco, gomito a 90 gradi, avambraccio sull'addome. Una mano tiene il gomito, l'altra il polso."
+          },
+          {
+            "file": "spalla-rotazione-2.svg",
+            "didascalia": "Ruota piano verso l'esterno finché rientra.",
+            "descrizione": "La mano del paziente è stata portata lentamente in fuori: l'avambraccio è ruotato di circa 90 gradi e la testa dell'omero è rientrata."
+          }
         ]
       },
       {
@@ -200,6 +212,23 @@
           "Porta piano il braccio in fuori, continuando a oscillare.",
           "Superati i 90 gradi ruota il palmo verso l'alto e prosegui.",
           "Di solito rientra intorno ai 120 gradi."
+        ],
+        "disegni": [
+          {
+            "file": "spalla-fares-1.svg",
+            "didascalia": "Trazione leggera e piccole oscillazioni.",
+            "descrizione": "Paziente supino visto di lato: braccio dritto lungo il fianco. Trazione leggera dal polso e piccole oscillazioni in su e in giù."
+          },
+          {
+            "file": "spalla-fares-2.svg",
+            "didascalia": "A 90 gradi ruota il palmo verso l'alto.",
+            "descrizione": "Visto da sopra: il braccio è a 90 gradi dal corpo, con trazione e oscillazioni. Da qui il palmo ruota verso l'alto."
+          },
+          {
+            "file": "spalla-fares-3.svg",
+            "didascalia": "Continua ad aprire, fino a circa 120 gradi.",
+            "descrizione": "Visto da sopra: il braccio supera i 90 gradi e arriva intorno a 120 gradi, con il palmo verso l'alto. La testa dell'omero rientra."
+          }
         ]
       },
       {
@@ -225,6 +254,13 @@
           "Spingila verso la colonna.",
           "Con l'altra mano tieni ferma la parte alta e ruotala verso l'esterno.",
           "Il rientro può essere quasi impercettibile: controlla."
+        ],
+        "disegni": [
+          {
+            "file": "spalla-scapola.svg",
+            "didascalia": "Punta verso la colonna, parte alta verso l'esterno.",
+            "descrizione": "Spalla vista da dietro: una mano spinge la punta della scapola verso la colonna, l'altra ruota la parte alta verso l'esterno."
+          }
         ]
       },
       {
@@ -250,6 +286,13 @@
           "Tira lungo l'asse del braccio, in modo continuo, mentre l'aiuto resiste.",
           "Aggiungi piccole rotazioni, dentro e fuori.",
           "Non avere fretta: serve qualche minuto."
+        ],
+        "disegni": [
+          {
+            "file": "spalla-trazione.svg",
+            "didascalia": "Tu tiri lungo il braccio, l'aiuto resiste con il lenzuolo.",
+            "descrizione": "Visto da sopra: l'aiuto tira un lenzuolo passato attorno al torace, tu tiri il braccio nella direzione opposta, a circa 45 gradi."
+          }
         ]
       },
       {
@@ -261,7 +304,14 @@
           "Aspetta 15-20 minuti.",
           "Se non rientra, aggiungi la manipolazione della scapola."
         ],
-        "attenzione": "Non usarla in gravidanza, o se il paziente non può stare prono."
+        "attenzione": "Non usarla in gravidanza, o se il paziente non può stare prono.",
+        "disegni": [
+          {
+            "file": "spalla-stimson.svg",
+            "didascalia": "Il peso stanca i muscoli e la spalla rientra.",
+            "descrizione": "Paziente prono visto di lato, con il braccio che pende dal letto e un peso fissato al polso."
+          }
+        ]
       }
     ],
     "titoloCriteri": "È rientrata?",
@@ -277,7 +327,6 @@
       "Evita Ippocrate con il piede nell'ascella e Kocher con forza: rischio di frattura e lesione dei nervi."
     ],
     "daVerificare": [
-      "FARES: angoli e oscillazioni sono conoscenza generale. Controllare sulla pubblicazione originale.",
       "Peso e tempi della tecnica di Stimson.",
       "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
@@ -285,7 +334,9 @@
     "fonti": [
       { "testo": "Overview of Shoulder Dislocation Reduction Techniques. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/overview-of-shoulder-dislocation-reduction-techniques", "consultata": true },
       { "testo": "Shoulder Dislocations. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations", "consultata": true },
-      { "testo": "Scapular manipulation e riduzione della spalla, PubMed 30222834 (estratto).", "url": "https://pubmed.ncbi.nlm.nih.gov/30222834/", "consultata": true }
+      { "testo": "Scapular manipulation e riduzione della spalla, PubMed 30222834 (estratto).", "url": "https://pubmed.ncbi.nlm.nih.gov/30222834/", "consultata": true },
+      { "testo": "The FARES Method for reduction of acute anterior shoulder dislocation, PMC6554075 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6554075", "consultata": true },
+      { "testo": "FARES Method for Reduction of Anterior Shoulder Dislocations. University of Maryland, 2011 (estratto).", "url": "https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=1311", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -715,6 +766,13 @@
         "passi": [
           "Appendi le dita alle trappole, gomito a 90 gradi, peso sul braccio. Oppure tira a mano, con un aiuto che tiene il gomito.",
           "Mantieni la trazione 5-10 minuti."
+        ],
+        "disegni": [
+          {
+            "file": "polso-trazione.svg",
+            "didascalia": "Dita appese, gomito a 90 gradi, peso sul braccio.",
+            "descrizione": "Dita appese alle trappole, gomito a 90 gradi. Un peso sul braccio fa da controtrazione."
+          }
         ]
       },
       {
@@ -725,6 +783,23 @@
           "Continua a tirare e spingi il frammento in avanti e in basso, verso il palmo.",
           "Aggiungi una leggera inclinazione verso l'ulna.",
           "Palpa il bordo dorsale: il gradino deve sparire."
+        ],
+        "disegni": [
+          {
+            "file": "polso-colles-1.svg",
+            "didascalia": "Accentua la deformità per sganciare.",
+            "descrizione": "Polso visto di lato. Il frammento è spostato verso il dorso. Con i pollici sul dorso accentui la deformità per sganciare i monconi."
+          },
+          {
+            "file": "polso-colles-2.svg",
+            "didascalia": "Tira e spingi il frammento verso il palmo.",
+            "descrizione": "Mantieni la trazione lungo l'avambraccio e spingi con i pollici il frammento verso il palmo."
+          },
+          {
+            "file": "polso-colles-3.svg",
+            "didascalia": "Il gradino sul dorso è sparito.",
+            "descrizione": "Il frammento è di nuovo allineato: il gradino sul dorso è sparito e la superficie del radio guarda leggermente verso il palmo."
+          }
         ]
       },
       {
@@ -734,16 +809,30 @@
           "Spingi il frammento verso il dorso con i pollici sul lato palmare.",
           "Ruota l'avambraccio in supinazione."
         ],
-        "attenzione": "È instabile: riduci per proteggere cute e nervo, poi decide l'ortopedico."
+        "attenzione": "È instabile: riduci per proteggere cute e nervo, poi decide l'ortopedico.",
+        "disegni": [
+          {
+            "file": "polso-smith.svg",
+            "didascalia": "Tira e spingi il frammento verso il dorso.",
+            "descrizione": "Il frammento è spostato verso il palmo. In trazione, i pollici sul lato palmare lo spingono verso il dorso."
+          }
+        ]
       },
       {
         "nome": "3. Gesso o doccia",
         "passi": [
           "Polso neutro: evita la flessione forzata, che comprime il mediano.",
-          "Modella su tre punti. Colles: dorso del frammento distale, lato palmare a metà avambraccio, dorso vicino al gomito.",
+          "Modella su tre punti. Colles: dorso del frammento distale, lato palmare appena sopra la frattura, dorso vicino al gomito.",
           "Tieni la pressione finché indurisce, con il palmo della mano e non con le dita.",
           "Lascia libere le nocche e tutto il pollice.",
           "Se è gonfio usa una doccia, o apri il gesso."
+        ],
+        "disegni": [
+          {
+            "file": "polso-gesso.svg",
+            "didascalia": "I tre punti di pressione dopo una Colles.",
+            "descrizione": "Gesso visto di lato con i tre punti di pressione: dorso del frammento, lato palmare sopra la frattura, dorso vicino al gomito. Nocche libere."
+          }
         ]
       }
     ],
@@ -758,6 +847,7 @@
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
+      "Posizione del polso nel gesso: lo standard britannico dice neutra, il Manuale MSD 15-30 gradi di estensione. Entrambi escludono la flessione forzata: scegliete quella del reparto.",
       "Durata della trazione e peso.",
       "Smith: posizione dell'avambraccio nel gesso.",
       "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
@@ -768,7 +858,8 @@
       { "testo": "Distal Radius Fracture Reduction. University of Virginia (estratto).", "url": "https://med.virginia.edu/orthopaedic-surgery/wp-content/uploads/sites/242/2015/11/Distal-Radius-Fracture-Reduction.pdf", "consultata": true },
       { "testo": "BOAST: The Management of Distal Radial Fractures. British Orthopaedic Association, dicembre 2017.", "url": "https://www.boa.ac.uk/resource/boast-16-pdf.html", "consultata": true },
       { "testo": "Criteri di instabilità di Lafontaine, PMC6692154 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6692154", "consultata": true },
-      { "testo": "Parametri radiografici del radio distale. J Orthop Surg Res 2023, s13018-023-03733-5 (estratto).", "url": "https://josr-online.biomedcentral.com/articles/10.1186/s13018-023-03733-5", "consultata": true }
+      { "testo": "Parametri radiografici del radio distale. J Orthop Surg Res 2023, s13018-023-03733-5 (estratto).", "url": "https://josr-online.biomedcentral.com/articles/10.1186/s13018-023-03733-5", "consultata": true },
+      { "testo": "Distal Radius Fractures. MSD Manual (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/fractures/distal-radius-fractures", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -1022,7 +1113,14 @@
           "Ruota il femore dentro e fuori, poco alla volta.",
           "Se non rientra, un secondo aiuto tira la coscia verso l'esterno con un lenzuolo."
         ],
-        "attenzione": "Se sali sul letto, un collega ti sostiene."
+        "attenzione": "Se sali sul letto, un collega ti sostiene.",
+        "disegni": [
+          {
+            "file": "anca-allis.svg",
+            "didascalia": "L'aiuto blocca il bacino, tu tiri verso il soffitto.",
+            "descrizione": "Paziente supino, anca e ginocchio a 90 gradi. L'aiuto preme il bacino contro il letto. Tu tiri verso il soffitto, appena sotto il ginocchio."
+          }
+        ]
       },
       {
         "nome": "Captain Morgan",
@@ -1044,7 +1142,14 @@
           "Solleva il tuo tallone: la spinta viene dalla tua gamba, non dalla schiena.",
           "Aggiungi piccole rotazioni."
         ],
-        "attenzione": "Non fare leva con la caviglia: puoi danneggiare il ginocchio."
+        "attenzione": "Non fare leva con la caviglia: puoi danneggiare il ginocchio.",
+        "disegni": [
+          {
+            "file": "anca-morgan.svg",
+            "didascalia": "Il tuo ginocchio solleva, la mano tiene bassa la caviglia.",
+            "descrizione": "Il tuo ginocchio sta sotto il polpaccio del paziente, il piede sul letto. Una mano tiene bassa la caviglia: sollevi il tallone per spingere in alto."
+          }
+        ]
       },
       {
         "nome": "Lussazione anteriore",
@@ -1465,6 +1570,23 @@
           "Se il piede è indietro: porta il tallone in avanti, poi solleva la punta del piede.",
           "Se è in fuori: spingi il tallone verso l'interno e ruota il piede in dentro.",
           "Se è in avanti: spingilo indietro mentre l'aiuto sostiene la gamba."
+        ],
+        "disegni": [
+          {
+            "file": "caviglia-trazione-1.svg",
+            "didascalia": "Piede indietro: tira in linea con la gamba.",
+            "descrizione": "Gamba vista di lato: il piede è scivolato all'indietro. L'aiuto tiene il polpaccio, tu tiri il tallone in linea con la gamba."
+          },
+          {
+            "file": "caviglia-trazione-2.svg",
+            "didascalia": "Tallone in avanti, poi solleva la punta.",
+            "descrizione": "Sempre in trazione, porti il tallone in avanti e poi sollevi la punta del piede."
+          },
+          {
+            "file": "caviglia-fuori.svg",
+            "didascalia": "Piede in fuori: spingi il tallone verso l'interno.",
+            "descrizione": "Caviglia vista da davanti: il piede è spostato in fuori. Una mano sostiene la gamba dal lato interno, l'altra spinge il tallone verso l'interno."
+          }
         ]
       },
       {
@@ -1472,9 +1594,16 @@
         "quando": "Fratture dei due malleoli con il piede spostato in fuori. Utile se hai un solo aiuto.",
         "passi": [
           "Solleva la gamba tenendo l'alluce, o con una maglia tubolare attorno al piede.",
-          "Lascia ruotare la gamba verso l'esterno, ginocchio un po' piegato.",
-          "Il peso porta il piede in dentro e in avanti: la caviglia si riallinea da sola.",
+          "Piega anca e ginocchio, fino a circa 90 gradi, e lascia ruotare la gamba verso l'esterno.",
+          "Il peso porta il piede in dentro e in supinazione: la caviglia si riallinea da sola.",
           "Fai la doccia mentre un aiuto tiene la posizione."
+        ],
+        "disegni": [
+          {
+            "file": "caviglia-quigley.svg",
+            "didascalia": "La gamba appesa ruota in fuori e si riallinea.",
+            "descrizione": "Paziente supino, anca e ginocchio piegati. La gamba è appesa per l'alluce con una maglia tubolare e ruota verso l'esterno per il suo peso."
+          }
         ]
       },
       {
@@ -1485,6 +1614,13 @@
           "Modella: una mano sopra il malleolo interno, sulla tibia, spinge in fuori; l'altra sul malleolo esterno spinge in dentro.",
           "Tieni finché indurisce.",
           "Lascia libere le dita."
+        ],
+        "disegni": [
+          {
+            "file": "caviglia-doccia.svg",
+            "didascalia": "Due spinte opposte mentre il gesso indurisce.",
+            "descrizione": "Caviglia vista da davanti, dentro la staffa a U. Una mano preme sulla tibia sopra il malleolo interno, l'altra sul malleolo esterno, in direzioni opposte."
+          }
         ]
       }
     ],
@@ -1498,13 +1634,14 @@
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
-      "Tecnica di Quigley: passi da fonti didattiche non elencate qui, da controllare.",
       "Direzione del modellamento per ogni tipo di frattura.",
       "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Un ortopedico esperto deve rivederli.",
       "Farmaci per dolore, blocco e sedazione, con le dosi: non inseriti, seguire il protocollo locale."
     ],
     "fonti": [
       { "testo": "How To Reduce an Ankle Dislocation. MSD Manual.", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/how-to-reduce-dislocations-and-subluxations/how-to-reduce-an-ankle-dislocation", "consultata": true },
+      { "testo": "Closed Reduction Ankle: manovra di Quigley. WikiSM (estratto).", "url": "https://wikism.org/Closed_Reduction_Ankle", "consultata": true },
+      { "testo": "Riduzione con Quigley modificata e blocco del peroneo, poster CS-1106. ACFAS, 2018 (estratto).", "url": "https://www.acfas.org/getattachment/568853d8-50c0-4ba1-b9a7-415419b247b5/POST2018_CS-1106.pdf?lang=en-US", "consultata": true },
       { "testo": "Frattura-lussazione di Bosworth, PubMed 31966945 (estratto).", "url": "https://pubmed.ncbi.nlm.nih.gov/31966945/", "consultata": true },
       { "testo": "BOAST: The Management of Ankle Fractures. British Orthopaedic Association, agosto 2016.", "url": "https://www.boa.ac.uk/resource/boast-12-pdf.html", "consultata": true }
     ],

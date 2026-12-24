@@ -72,7 +72,7 @@ I tre esiti sono `seSi`, `seNo` e `seEscluso`.
 
 **`referto`**: esame obiettivo da compilare e copiare. `base` è `superiore`, `inferiore` o `colonna`: le voci comuni sono in `ESAME_BASE`, in `js/strumenti.js`. `voci` aggiunge quelle della lesione: ogni voce è una coppia, nome e lista delle risposte. `aperto` (`true`) la mostra già aperta. Se il titolo ha un nome proprio, aggiungi alla scheda `nomeReferto`.
 
-**`manovre`**: tecniche di riduzione. Ogni manovra ha `nome` e `passi`. Facoltativi: `quando`, `posizione` (coppie: chi, dove) e `attenzione` (riquadro giallo).
+**`manovre`**: tecniche di riduzione. Ogni manovra ha `nome` e `passi`. Facoltativi: `quando`, `posizione` (coppie: chi, dove), `attenzione` (riquadro giallo) e `disegni`. Ogni disegno ha `file` (nella cartella `immagini/manovre`), `didascalia` e `descrizione` (per chi non può vederlo).
 
 **`albero`**: domande guidate, una alla volta.
 - `inizio`: il nome del primo nodo.
