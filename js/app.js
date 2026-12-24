@@ -63,7 +63,7 @@ const NOMI_ZONE = { Colonna: "Collo e schiena" };
 // Le persone da chiamare. "cerca" sono le parole che le fanno comparire nelle schede.
 const PERSONE = [
   { nome: "Rianimatore", cerca: ["rianimator"] },
-  { nome: "Ortopedico di guardia", cerca: ["ortopedic"] },
+  { nome: "Strutturato di turno", cerca: ["strutturato"] },
   { nome: "Internista di guardia", cerca: ["internist"] },
   { nome: "Chirurgo vascolare", cerca: ["vascolar"] },
   { nome: "Percorso ictus o neurologo", cerca: ["ictus", "neurolog"] },
@@ -127,7 +127,10 @@ function cambiaPreferito(id) {
 // Non vanno mai scritti nei file del sito, che sono pubblici.
 function leggiNumeri() {
   try {                                                        // prova a leggere
-    return JSON.parse(localStorage.getItem("numeri")) || {};   // nome della persona e numero
+    const numeri = JSON.parse(localStorage.getItem("numeri")) || {}; // nome della persona e numero
+    const vecchio = numeri["Ortopedico di guardia"];           // il nome usato in passato
+    if (vecchio && numeri["Strutturato di turno"] === undefined) numeri["Strutturato di turno"] = vecchio; // conserva quel numero
+    return numeri;                                             // li restituisce
   } catch (errore) {                                           // se la memoria non è disponibile
     return {};                                                 // nessun numero
   }

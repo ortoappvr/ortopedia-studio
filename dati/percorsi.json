@@ -71,7 +71,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, subito.",
+          "Strutturato di turno, subito.",
           "Chirurgo plastico, per la copertura.",
           "Chirurgo vascolare, se il polso è assente o diverso dall'altro lato."
         ],
@@ -203,7 +203,7 @@
         "rami": [
           { "se": "Deficit neurologico", "allora": "Urgenza: colonna protetta, chirurgo vertebrale, risonanza." },
           { "se": "Traslazione, distrazione o legamenti posteriori lesi", "allora": "Instabile: decide il chirurgo vertebrale." },
-          { "se": "Compressione stabile, esame normale", "allora": "Analgesia, alzarlo presto, busto se l'ortopedico lo indica." },
+          { "se": "Compressione stabile, esame normale", "allora": "Analgesia, alzarlo presto, busto se indicato." },
           { "se": "Trauma lieve o assente", "allora": "Pensa a osteoporosi, tumore o infezione." }
         ],
         "schede": [
@@ -215,7 +215,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico o neurochirurgo, subito, se c'è un deficit o la frattura è instabile."
+          "Strutturato di turno o neurochirurgo, subito, se c'è un deficit o la frattura è instabile."
         ]
       },
       {
@@ -354,7 +354,7 @@
           "stato": "si",
           "titolo": "Sospetta cauda equina",
           "azioni": [
-            "Chiama subito l'ortopedico o il chirurgo vertebrale.",
+            "Chiama subito lo strutturato di turno o il chirurgo vertebrale.",
             "Risonanza in emergenza, idealmente entro 4 ore dall'arrivo. La TC non la sostituisce.",
             "Scrivi forza, sensibilità perineale e funzione della vescica."
           ],
@@ -368,7 +368,7 @@
           "azioni": [
             "Emocromo, proteina C reattiva, emocolture.",
             "Risonanza urgente della colonna.",
-            "Chiama l'ortopedico o il chirurgo vertebrale. Se è stabile, colture prima degli antibiotici."
+            "Chiama lo strutturato di turno o il chirurgo vertebrale. Se è stabile, colture prima degli antibiotici."
           ]
         },
         "tumore": {
@@ -377,7 +377,7 @@
           "azioni": [
             "Esame neurologico completo.",
             "Risonanza: urgente se ci sono deficit.",
-            "Chiama l'ortopedico. Controlla anche il calcio."
+            "Avvisa lo strutturato di turno. Controlla anche il calcio."
           ],
           "schede": [
             "ipercalcemia"
@@ -389,7 +389,7 @@
           "azioni": [
             "Fallo stare fermo finché non hai le immagini.",
             "Radiografia o TC della colonna.",
-            "Chiama l'ortopedico, se c'è una frattura o un deficit."
+            "Chiama lo strutturato di turno, se c'è una frattura o un deficit."
           ]
         },
         "comune": {
@@ -482,8 +482,8 @@
         "titolo": "Decisione",
         "urgente": false,
         "rami": [
-          { "se": "C'è una frattura, o la spalla è bloccata da giorni", "allora": "Non ridurre da solo: chiama l'ortopedico e valuta la TC." },
-          { "se": "Il braccio è freddo o senza polso", "allora": "Emergenza: chiama subito ortopedico e chirurgo vascolare." },
+          { "se": "C'è una frattura, o la spalla è bloccata da giorni", "allora": "Non ridurre da solo: chiama lo strutturato di turno e valuta la TC." },
+          { "se": "Il braccio è freddo o senza polso", "allora": "Emergenza: chiama subito strutturato di turno e chirurgo vascolare." },
           { "se": "Lussazione senza fratture", "allora": "Riduzione con anestesia locale nell'articolazione o sedazione, da parte di chi è capace di farla." }
         ],
         "schede": [
@@ -495,7 +495,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se c'è frattura, deficit dei nervi o la riduzione non riesce.",
+          "Strutturato di turno, se c'è frattura, deficit dei nervi o la riduzione non riesce.",
           "Rianimatore o anestesista, per la sedazione."
         ]
       },
@@ -523,7 +523,7 @@
     "interpretazione": [],
     "limiti": [],
     "daVerificare": [
-      "Durata del tutore e controllo ambulatoriale: decide l'ortopedico.",
+      "Durata del tutore e tempi del controllo ambulatoriale.",
       "Esame ortopedico, passi pratici e gesso: dove le fonti elencate non li riportano sono conoscenza generale di traumatologia. Da confermare prima dell'uso.",
       "Passaggi senza una fonte dedicata: buona pratica generale, da controllare con un medico esperto.",
       "Protocollo del proprio pronto soccorso: da confrontare."
@@ -575,7 +575,7 @@
       "terzo medio",
       "terzo laterale"
     ],
-    "definizione": "Di solito guarisce con il braccio al collo. Conta la cute: se è tesa sull'osso, serve subito l'ortopedico.",
+    "definizione": "Di solito guarisce con il braccio al collo. Conta la cute: se è tesa sull'osso, è un'urgenza.",
     "referto": {
       "base": "superiore",
       "voci": [
@@ -620,8 +620,8 @@
         "urgente": false,
         "rami": [
           { "se": "Poco spostata, terzo medio", "allora": "Braccio al collo." },
-          { "se": "Molto spostata o accorciata", "allora": "Controllo ortopedico presto: si discute l'intervento." },
-          { "se": "Terzo laterale, moncone interno sollevato", "allora": "Ortopedico: possibile rottura dei legamenti coracoclavicolari." },
+          { "se": "Molto spostata o accorciata", "allora": "Controllo ambulatoriale presto: si discute l'intervento." },
+          { "se": "Terzo laterale, moncone interno sollevato", "allora": "Rivalutalo presto: possibile rottura dei legamenti coracoclavicolari." },
           { "se": "Cute a rischio, esposta, deficit", "allora": "Urgenza." }
         ]
       },
@@ -629,7 +629,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, subito, se la cute è a rischio, è esposta o c'è un deficit."
+          "Strutturato di turno, subito, se la cute è a rischio, è esposta o c'è un deficit."
         ]
       },
       {
@@ -732,8 +732,8 @@
         "urgente": false,
         "rami": [
           { "se": "Rockwood I e II", "allora": "Braccio al collo e movimento precoce." },
-          { "se": "Rockwood III", "allora": "Di solito si inizia senza intervento: controllo ortopedico." },
-          { "se": "Rockwood IV, V e VI", "allora": "Ortopedico: di solito si discute l'intervento." },
+          { "se": "Rockwood III", "allora": "Di solito si inizia senza intervento, con controllo ambulatoriale." },
+          { "se": "Rockwood IV, V e VI", "allora": "Di solito si discute l'intervento." },
           { "se": "Sternoclaveare posteriore", "allora": "Ricovero e sala: possono essere compressi trachea e grossi vasi." }
         ]
       },
@@ -741,7 +741,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, subito, per la sternoclaveare posteriore. Avvisa anche rianimatore e chirurgo toracico."
+          "Strutturato di turno, subito, per la sternoclaveare posteriore. Avvisa anche rianimatore e chirurgo toracico."
         ]
       },
       {
@@ -756,7 +756,7 @@
         "titolo": "Controlli e tempi",
         "urgente": false,
         "punti": [
-          "Controllo ortopedico dopo 1-2 settimane."
+          "Controllo ambulatoriale dopo 1-2 settimane."
         ],
         "schede": [
           "dimissione-gesso"
@@ -842,8 +842,8 @@
         "rami": [
           { "se": "Poco spostata", "allora": "Tutore." },
           { "se": "Spostata nell'anziano", "allora": "Di solito tutore: i risultati sono simili o migliori dell'intervento." },
-          { "se": "Spostata nel giovane, trochite spostato, testa divisa", "allora": "Ortopedico: si discute l'intervento." },
-          { "se": "Frattura con lussazione", "allora": "Non ridurre da solo: ortopedico, e TC se possibile." }
+          { "se": "Spostata nel giovane, trochite spostato, testa divisa", "allora": "Si discute l'intervento." },
+          { "se": "Frattura con lussazione", "allora": "Non ridurre da solo: strutturato di turno, e TC se possibile." }
         ],
         "schede": [
           "neer",
@@ -854,7 +854,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, subito, se c'è lussazione, deficit, mano fredda o frattura esposta."
+          "Strutturato di turno, subito, se c'è lussazione, deficit, mano fredda o frattura esposta."
         ]
       },
       {
@@ -871,7 +871,7 @@
         "urgente": false,
         "punti": [
           "Radiografia dopo circa una settimana.",
-          "Movimento precoce di mano e gomito, poi della spalla secondo l'ortopedico."
+          "Movimento precoce di mano e gomito, poi della spalla, secondo la stabilità della frattura."
         ],
         "schede": [
           "dimissione-gesso"
@@ -946,15 +946,15 @@
         "rami": [
           { "se": "Chiusa e allineata", "allora": "Doccia a U, poi tutore funzionale." },
           { "se": "Nervo radiale fermo dal trauma, frattura chiusa", "allora": "Di solito recupera: circa 88 casi su 100. Non basta da solo per operare d'urgenza." },
-          { "se": "Nervo perso dopo la manovra", "allora": "Chiama subito l'ortopedico." },
-          { "se": "Esposta, lesione vascolare, politrauma, avambraccio rotto", "allora": "Ortopedico: di solito intervento." }
+          { "se": "Nervo perso dopo la manovra", "allora": "Chiama subito lo strutturato di turno." },
+          { "se": "Esposta, lesione vascolare, politrauma, avambraccio rotto", "allora": "Di solito intervento." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, subito, se è esposta, manca il polso o il nervo si è perso dopo la manovra."
+          "Strutturato di turno, subito, se è esposta, manca il polso o il nervo si è perso dopo la manovra."
         ]
       },
       {
@@ -1048,7 +1048,7 @@
         "urgente": false,
         "rami": [
           { "se": "Semplice, senza fratture", "allora": "Riduzione, prova di stabilità, doccia." },
-          { "se": "Con frattura di capitello e coronoide", "allora": "È la triade terribile: instabile, ortopedico." },
+          { "se": "Con frattura di capitello e coronoide", "allora": "È la triade terribile: instabile, di solito intervento." },
           { "se": "Esposta, o non rientra", "allora": "Sala operatoria." },
           { "se": "Mano ischemica", "allora": "Riduci subito e chiama anche il chirurgo vascolare." }
         ]
@@ -1057,7 +1057,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se c'è frattura, deficit, o non rientra."
+          "Strutturato di turno, se c'è frattura, deficit, o non rientra."
         ]
       },
       {
@@ -1158,16 +1158,16 @@
         "urgente": false,
         "rami": [
           { "se": "Mason I, composta", "allora": "Tutore per pochi giorni e movimento subito." },
-          { "se": "Spostata oltre 2 mm, ma ruota bene", "allora": "Non è da sola un'indicazione certa all'intervento: controllo ortopedico." },
-          { "se": "Blocco meccanico o molti frammenti", "allora": "Ortopedico: intervento." },
-          { "se": "Dolore anche al polso, o gomito instabile", "allora": "Ortopedico, prima della dimissione." }
+          { "se": "Spostata oltre 2 mm, ma ruota bene", "allora": "Non è da sola un'indicazione certa all'intervento: controllo ambulatoriale." },
+          { "se": "Blocco meccanico o molti frammenti", "allora": "Intervento." },
+          { "se": "Dolore anche al polso, o gomito instabile", "allora": "Parlane con lo strutturato di turno prima della dimissione." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se c'è blocco, instabilità o dolore al polso."
+          "Strutturato di turno, se c'è blocco, instabilità o dolore al polso."
         ]
       },
       {
@@ -1258,15 +1258,15 @@
         "urgente": false,
         "rami": [
           { "se": "Composta, estende e il gomito è stabile", "allora": "Senza intervento." },
-          { "se": "Scomposta, o non estende", "allora": "Ortopedico: di solito intervento." },
-          { "se": "Anziano con basse richieste", "allora": "L'ortopedico può scegliere il trattamento senza intervento." }
+          { "se": "Scomposta, o non estende", "allora": "Di solito intervento." },
+          { "se": "Anziano con basse richieste", "allora": "Si può scegliere il trattamento senza intervento." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se è scomposta, esposta o il gomito è instabile."
+          "Strutturato di turno, se è scomposta, esposta o il gomito è instabile."
         ]
       },
       {
@@ -1364,14 +1364,14 @@
         "rami": [
           { "se": "Composta", "allora": "Doccia e controllo stretto." },
           { "se": "Scomposta o articolare", "allora": "Intervento, da programmare." },
-          { "se": "Anziano fragile", "allora": "L'ortopedico può scegliere il trattamento senza intervento o una protesi." }
+          { "se": "Anziano fragile", "allora": "Si può scegliere il trattamento senza intervento o una protesi." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, sempre.",
+          "Strutturato di turno, sempre.",
           "Chirurgo vascolare, se la mano è fredda o manca il polso."
         ]
       },
@@ -1452,8 +1452,8 @@
         "urgente": false,
         "rami": [
           { "se": "I: composta", "allora": "Doccia o gesso sopra il gomito, controllo dopo una settimana." },
-          { "se": "II: angolata, corticale posteriore integra", "allora": "Ortopedico: riduzione, spesso con fili." },
-          { "se": "III: completamente spostata", "allora": "Ortopedico: riduzione e fili in sala." }
+          { "se": "II: angolata, corticale posteriore integra", "allora": "Riduzione, spesso con fili." },
+          { "se": "III: completamente spostata", "allora": "Riduzione e fili in sala." }
         ]
       },
       {
@@ -1474,7 +1474,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, per tutte le fratture scomposte. Subito, se è urgente.",
+          "Strutturato di turno, per tutte le fratture scomposte. Subito, se è urgente.",
           "Pediatra, secondo il protocollo."
         ]
       },
@@ -1484,7 +1484,7 @@
         "punti": [
           "Non ridurre in pronto soccorso, se la mano è rosa e calda.",
           "Doccia con gomito poco piegato, 20-40 gradi: piegarlo di più può chiudere l'arteria.",
-          "Mano bianca e senza polso: riallinea con dolcezza in leggera flessione e ricontrolla, mentre arriva l'ortopedico.",
+          "Mano bianca e senza polso: riallinea con dolcezza in leggera flessione e ricontrolla, mentre arriva lo strutturato di turno.",
           "A digiuno, se va operato."
         ]
       },
@@ -1617,7 +1617,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se dopo due tentativi non usa il braccio."
+          "Strutturato di turno, se dopo due tentativi non usa il braccio."
         ]
       },
       {
@@ -1723,9 +1723,9 @@
         "titolo": "Che cosa decidere",
         "urgente": false,
         "rami": [
-          { "se": "Monteggia (ulna rotta, capitello lussato)", "allora": "Ortopedico con urgenza: nell'adulto si opera." },
-          { "se": "Galeazzi (radio rotto, polso lussato)", "allora": "Ortopedico: nell'adulto si opera." },
-          { "se": "Radio e ulna insieme", "allora": "Ortopedico: nell'adulto di solito si opera." },
+          { "se": "Monteggia (ulna rotta, capitello lussato)", "allora": "Urgente: nell'adulto si opera." },
+          { "se": "Galeazzi (radio rotto, polso lussato)", "allora": "Nell'adulto si opera." },
+          { "se": "Radio e ulna insieme", "allora": "Nell'adulto di solito si opera." },
           { "se": "Solo ulna, spostata meno di metà e angolata meno di 10 gradi", "allora": "Gesso corto o tutore funzionale." }
         ]
       },
@@ -1733,7 +1733,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, sempre, tranne nell'ulna isolata poco spostata."
+          "Strutturato di turno, sempre, tranne nell'ulna isolata poco spostata."
         ]
       },
       {
@@ -1838,7 +1838,7 @@
           { "se": "Torus (rigonfiamento, corticali integre)", "allora": "Tutore rimovibile per 3-4 settimane." },
           { "se": "Angolo e rotazione accettabili per l'età", "allora": "Gesso e controllo a 7-10 giorni." },
           { "se": "Fuori dai limiti, o completa e spostata", "allora": "Riduzione con sedazione o in sala." },
-          { "se": "Capitello radiale non allineato", "allora": "Monteggia: ortopedico subito." }
+          { "se": "Capitello radiale non allineato", "allora": "Monteggia: urgente, chiama subito lo strutturato di turno." }
         ],
         "schede": [
           "frattura-bambino"
@@ -1848,7 +1848,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se è scomposta, Monteggia o con deficit.",
+          "Strutturato di turno, se è scomposta, Monteggia o con deficit.",
           "Pediatra, secondo il protocollo."
         ]
       },
@@ -1934,7 +1934,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, subito, se è esposta, se la mano è addormentata o fredda, o se la deformità è importante."
+          "Strutturato di turno, subito, se è esposta, se la mano è addormentata o fredda, o se la deformità è importante."
         ],
         "schede": [
           "frattura-esposta"
@@ -1944,9 +1944,9 @@
         "titolo": "Scomposta: va ridotta?",
         "urgente": false,
         "rami": [
-          { "se": "Meno di 65 anni", "allora": "L'ortopedico valuta riduzione e intervento: contano gradino articolare, inclinazione e accorciamento." },
+          { "se": "Meno di 65 anni", "allora": "Valuta riduzione e intervento: contano gradino articolare, inclinazione e accorciamento." },
           { "se": "65 anni o più, spostata verso il dorso", "allora": "Si può scegliere il trattamento senza intervento, se non c'è deformità importante o deficit dei nervi." },
-          { "se": "Spostata verso il palmo", "allora": "È instabile: l'ortopedico valuta l'intervento con placca." }
+          { "se": "Spostata verso il palmo", "allora": "È instabile: valuta l'intervento con placca." }
         ]
       },
       {
@@ -2090,14 +2090,14 @@
         "rami": [
           { "se": "Dolore, radiografia negativa", "allora": "Immobilizza. Risonanza o TC entro 3-5 giorni, oppure nuova radiografia dopo una settimana." },
           { "se": "Composta (fino a 0,5 mm)", "allora": "Gesso, circa 6 settimane." },
-          { "se": "Spostata, polo prossimale, o con altre lesioni", "allora": "Ortopedico: TC, si discute l'intervento." }
+          { "se": "Spostata, polo prossimale, o con altre lesioni", "allora": "TC, si discute l'intervento." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se è spostata o c'è una lussazione del carpo."
+          "Strutturato di turno, se è spostata o c'è una lussazione del carpo."
         ]
       },
       {
@@ -2209,7 +2209,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico o chirurgo della mano, subito. La riduzione si fa preferibilmente in sala."
+          "Strutturato di turno o chirurgo della mano, subito. La riduzione si fa preferibilmente in sala."
         ]
       },
       {
@@ -2217,7 +2217,7 @@
         "urgente": false,
         "punti": [
           "Analgesia e doccia provvisoria.",
-          "Trazione delle dita in attesa, se l'ortopedico è d'accordo."
+          "Trazione delle dita in attesa, se lo strutturato è d'accordo."
         ]
       }
     ],
@@ -2302,7 +2302,7 @@
         "rami": [
           { "se": "Collo del 5°, sotto 45 gradi, senza rotazione", "allora": "Doccia o dita unite, senza ridurre." },
           { "se": "Rotazione", "allora": "Va corretta, sempre." },
-          { "se": "Diafisi, più metacarpi, articolari, base del pollice", "allora": "Ortopedico o chirurgo della mano." },
+          { "se": "Diafisi, più metacarpi, articolari, base del pollice", "allora": "Strutturato di turno o chirurgo della mano." },
           { "se": "Morso", "allora": "Lavaggio, antibiotico, chirurgo della mano: può essere entrato nell'articolazione." }
         ]
       },
@@ -2310,7 +2310,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se c'è ferita sulla nocca, rotazione o frattura articolare."
+          "Strutturato di turno, se c'è ferita sulla nocca, rotazione o frattura articolare."
         ]
       },
       {
@@ -2427,7 +2427,7 @@
         "rami": [
           { "se": "Composta e stabile", "allora": "Dita unite o stecca breve, movimento presto." },
           { "se": "Lussazione", "allora": "Riduci e poi prova la stabilità." },
-          { "se": "Dito a martello", "allora": "Stecca della punta in estensione, sempre. Ortopedico se c'è un frammento grande." },
+          { "se": "Dito a martello", "allora": "Stecca della punta in estensione, sempre. Valuta l'intervento se c'è un frammento grande." },
           { "se": "Non piega la punta", "allora": "Strappo del flessore: chirurgo della mano entro pochi giorni." },
           { "se": "Ruotata, articolare, instabile o esposta", "allora": "Chirurgo della mano." }
         ]
@@ -2436,7 +2436,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico o chirurgo della mano, se è esposta, irriducibile, ruotata o con lesione dei tendini."
+          "Strutturato di turno o chirurgo della mano, se è esposta, irriducibile, ruotata o con lesione dei tendini."
         ]
       },
       {
@@ -2547,7 +2547,7 @@
         "urgente": false,
         "rami": [
           { "se": "Instabile e sanguina", "allora": "Cintura, sangue, centro traumi: embolizzazione, tamponamento o fissatore." },
-          { "se": "Anello instabile, ma pressione buona", "allora": "Ortopedico: intervento da programmare in centro specializzato." },
+          { "se": "Anello instabile, ma pressione buona", "allora": "Intervento da programmare in centro specializzato." },
           { "se": "Rami nell'anziano dopo caduta banale", "allora": "Di solito stabile: analgesia e carico secondo il dolore. Guarda bene il sacro." },
           { "se": "Perdita di sangue dall'uretra", "allora": "Avvisa l'urologo prima del catetere." }
         ]
@@ -2557,7 +2557,7 @@
         "urgente": true,
         "punti": [
           "Rianimatore e chirurgo di guardia, se è instabile.",
-          "Ortopedico di guardia, subito.",
+          "Strutturato di turno, subito.",
           "Urologo, se c'è sangue al meato."
         ]
       },
@@ -2639,7 +2639,7 @@
         "urgente": false,
         "rami": [
           { "se": "Testa lussata", "allora": "Riduzione urgente, poi TC." },
-          { "se": "Testa centrata, poco spostata", "allora": "L'ortopedico valuta il trattamento senza intervento." },
+          { "se": "Testa centrata, poco spostata", "allora": "Si può valutare il trattamento senza intervento." },
           { "se": "Spostata o instabile", "allora": "Centro specializzato: contatto entro 24 ore." }
         ]
       },
@@ -2647,7 +2647,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, sempre."
+          "Strutturato di turno, sempre."
         ]
       },
       {
@@ -2655,7 +2655,7 @@
         "urgente": false,
         "punti": [
           "Analgesia, riposo a letto.",
-          "Trazione solo se la chiede l'ortopedico.",
+          "Trazione solo se indicata dallo strutturato.",
           "La cintura pelvica qui di solito non serve."
         ],
         "schede": [
@@ -2741,7 +2741,7 @@
         "titolo": "Radiografia negativa, ma non riesce a caricare",
         "urgente": true,
         "punti": [
-          "Non mandarlo a casa: può esserci una frattura non visibile. Chiedi all'ortopedico una risonanza o una TC."
+          "Non mandarlo a casa: può esserci una frattura non visibile. Richiedi una risonanza o una TC."
         ]
       },
       {
@@ -2772,7 +2772,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, per il ricovero.",
+          "Strutturato di turno, per il ricovero.",
           "Anestesista, per il blocco nervoso e la preparazione.",
           "Internista o geriatra, se è instabile o ha più malattie."
         ]
@@ -2851,7 +2851,7 @@
       "sciatico",
       "cruscotto"
     ],
-    "definizione": "Anca naturale: urgenza, meglio entro 6 ore. Protesi: chiama prima l'ortopedico.",
+    "definizione": "Anca naturale: urgenza, meglio entro 6 ore. Protesi: senti prima lo strutturato di turno.",
     "referto": {
       "base": "inferiore",
       "voci": [
@@ -2896,15 +2896,15 @@
         "rami": [
           { "se": "Naturale, senza fratture", "allora": "Riduci subito con sedazione." },
           { "se": "Con frattura del collo o della testa del femore", "allora": "Non ridurre in pronto soccorso: sala." },
-          { "se": "Protesi, prima volta", "allora": "Riduzione con sedazione, sentito l'ortopedico." },
-          { "se": "Protesi che si lussa spesso, con frattura o componenti mosse", "allora": "Decide l'ortopedico." }
+          { "se": "Protesi, prima volta", "allora": "Riduzione con sedazione, sentito lo strutturato di turno." },
+          { "se": "Protesi che si lussa spesso, con frattura o componenti mosse", "allora": "Decidi con lo strutturato di turno." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, subito.",
+          "Strutturato di turno, subito.",
           "Anestesista o rianimatore, per la sedazione."
         ]
       },
@@ -2999,14 +2999,14 @@
         "rami": [
           { "se": "Isolata, paziente stabile", "allora": "Intervento presto, di solito con chiodo." },
           { "se": "Paziente instabile", "allora": "Fissatore esterno o trazione, prima la rianimazione." },
-          { "se": "Bambino piccolo", "allora": "Percorso diverso: ortopedico pediatrico. Se non cammina ancora, pensa al maltrattamento." }
+          { "se": "Bambino piccolo", "allora": "Percorso diverso: ortopedia pediatrica. Se non cammina ancora, pensa al maltrattamento." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, sempre.",
+          "Strutturato di turno, sempre.",
           "Rianimatore, se è instabile."
         ]
       },
@@ -3094,15 +3094,15 @@
         "urgente": false,
         "rami": [
           { "se": "Quasi sempre", "allora": "Intervento." },
-          { "se": "Composta, o paziente che non cammina", "allora": "L'ortopedico può scegliere il tutore." },
-          { "se": "Vicino a una protesi", "allora": "Ortopedico: conta se la protesi è ancora fissa." }
+          { "se": "Composta, o paziente che non cammina", "allora": "Si può scegliere il tutore." },
+          { "se": "Vicino a una protesi", "allora": "Conta se la protesi è ancora fissa." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, sempre.",
+          "Strutturato di turno, sempre.",
           "Chirurgo vascolare, se i polsi sono diversi."
         ]
       },
@@ -3182,7 +3182,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico e chirurgo vascolare, subito, se il polso è assente o diverso dall'altro lato."
+          "Strutturato di turno e chirurgo vascolare, subito, se il polso è assente o diverso dall'altro lato."
         ]
       },
       {
@@ -3199,7 +3199,7 @@
         "titolo": "Dopo la radiografia",
         "urgente": false,
         "rami": [
-          { "se": "Frattura", "allora": "Chiama l'ortopedico. Se è scomposta sul piatto tibiale, sorveglia polsi e compartimenti." },
+          { "se": "Frattura", "allora": "Avvisa lo strutturato di turno. Se è scomposta sul piatto tibiale, sorveglia polsi e compartimenti." },
           { "se": "Nessuna frattura", "allora": "Esamina i legamenti, se il dolore lo permette. Altrimenti va rivisto dopo qualche giorno." }
         ],
         "schede": [
@@ -3363,7 +3363,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico e chirurgo vascolare, subito e insieme."
+          "Strutturato di turno e chirurgo vascolare, subito e insieme."
         ]
       },
       {
@@ -3454,7 +3454,7 @@
         "urgente": false,
         "rami": [
           { "se": "Composta e stabile", "allora": "Tutore, senza carico." },
-          { "se": "Gradino, piatto allargato o ginocchio instabile", "allora": "Ortopedico: intervento." },
+          { "se": "Gradino, piatto allargato o ginocchio instabile", "allora": "Intervento." },
           { "se": "Trauma violento e gonfio", "allora": "Fissatore esterno, intervento definitivo più tardi." }
         ],
         "schede": [
@@ -3465,7 +3465,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, sempre."
+          "Strutturato di turno, sempre."
         ]
       },
       {
@@ -3480,7 +3480,7 @@
         "titolo": "Controlli e tempi",
         "urgente": false,
         "punti": [
-          "Senza carico finché non lo decide l'ortopedico."
+          "Senza carico fino al controllo."
         ],
         "schede": [
           "dimissione-gesso"
@@ -3564,8 +3564,8 @@
         "urgente": false,
         "rami": [
           { "se": "Composta e solleva la gamba", "allora": "Ginocchio esteso, carico concesso con tutore." },
-          { "se": "Non solleva la gamba, o monconi separati", "allora": "Ortopedico: intervento." },
-          { "se": "Radiografia normale ma non solleva la gamba", "allora": "Rottura del tendine: ecografia o risonanza, ortopedico." },
+          { "se": "Non solleva la gamba, o monconi separati", "allora": "Intervento." },
+          { "se": "Radiografia normale ma non solleva la gamba", "allora": "Rottura del tendine: ecografia o risonanza, di solito intervento." },
           { "se": "Bordo esterno in alto, margini lisci, anche nell'altro ginocchio", "allora": "È una rotula bipartita, non una frattura." }
         ]
       },
@@ -3573,7 +3573,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se non solleva la gamba o è esposta."
+          "Strutturato di turno, se non solleva la gamba o è esposta."
         ]
       },
       {
@@ -3678,15 +3678,15 @@
         "urgente": false,
         "rami": [
           { "se": "Prima volta, nessun frammento", "allora": "Tutore e fisioterapia." },
-          { "se": "Frammento o versamento teso", "allora": "Risonanza e ortopedico: possibile intervento." },
-          { "se": "Episodi ripetuti", "allora": "Ambulatorio ortopedico." }
+          { "se": "Frammento o versamento teso", "allora": "Risonanza: possibile intervento." },
+          { "se": "Episodi ripetuti", "allora": "Ambulatorio." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se non rientra o c'è un frammento."
+          "Strutturato di turno, se non rientra o c'è un frammento."
         ]
       },
       {
@@ -3704,7 +3704,7 @@
         "titolo": "Controlli e tempi",
         "urgente": false,
         "punti": [
-          "Controllo ortopedico entro 1-2 settimane."
+          "Controllo ambulatoriale entro 1-2 settimane."
         ],
         "schede": [
           "dimissione-gesso"
@@ -3779,7 +3779,7 @@
         "urgente": false,
         "rami": [
           { "se": "Chiusa, allineata e stabile", "allora": "Gesso lungo e controllo ogni settimana." },
-          { "se": "Scomposta e instabile", "allora": "Ortopedico: di solito chiodo." },
+          { "se": "Scomposta e instabile", "allora": "Di solito chiodo." },
           { "se": "Esposta", "allora": "Percorso della frattura esposta." },
           { "se": "Dolore sproporzionato", "allora": "Sindrome compartimentale: non aspettare." }
         ]
@@ -3788,7 +3788,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, sempre se è scomposta, esposta o molto dolorosa."
+          "Strutturato di turno, sempre se è scomposta, esposta o molto dolorosa."
         ]
       },
       {
@@ -3894,7 +3894,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, sempre."
+          "Strutturato di turno, sempre."
         ]
       },
       {
@@ -3998,7 +3998,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, se è deformata, esposta o instabile."
+          "Strutturato di turno, se è deformata, esposta o instabile."
         ]
       },
       {
@@ -4008,7 +4008,7 @@
           { "se": "Stabile", "allora": "Analgesia, tutore e carico secondo il dolore." },
           { "se": "Dubbio", "allora": "Controllo entro 2 settimane con nuova radiografia, sotto carico se possibile." },
           { "se": "Instabile, meno di 60 anni", "allora": "Intervento il giorno stesso o quello dopo, nella maggior parte dei casi." },
-          { "se": "Instabile, oltre 60 anni", "allora": "Decide l'ortopedico: intervento o gesso modellato, se la riduzione tiene." }
+          { "se": "Instabile, oltre 60 anni", "allora": "Intervento o gesso modellato, se la riduzione tiene." }
         ],
         "schede": [
           "weber",
@@ -4142,14 +4142,14 @@
         "rami": [
           { "se": "A lingua, o distacco del tendine d'Achille, cute tesa", "allora": "Riduzione in urgenza: può diventare esposta." },
           { "se": "Extra-articolare composta", "allora": "Doccia, senza carico." },
-          { "se": "Articolare scomposta", "allora": "Ortopedico: TC e decisione quando il gonfiore cala." }
+          { "se": "Articolare scomposta", "allora": "TC, e decisione quando il gonfiore cala." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, subito, se la cute è a rischio."
+          "Strutturato di turno, subito, se la cute è a rischio."
         ]
       },
       {
@@ -4243,7 +4243,7 @@
         "urgente": false,
         "rami": [
           { "se": "Lussazione sottoastragalica o del corpo", "allora": "Riduzione urgente. Se non rientra, sala." },
-          { "se": "Collo scomposta", "allora": "Ortopedico: riduzione e intervento." },
+          { "se": "Collo scomposta", "allora": "Riduzione e intervento." },
           { "se": "Composta anche alla TC", "allora": "Gesso senza carico." },
           { "se": "Dolore sotto il malleolo esterno, radiografia normale", "allora": "Pensa al processo laterale: TC." }
         ]
@@ -4252,7 +4252,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, sempre."
+          "Strutturato di turno, sempre."
         ]
       },
       {
@@ -4348,7 +4348,7 @@
         "titolo": "Che cosa decidere",
         "urgente": false,
         "rami": [
-          { "se": "Allineamento perso", "allora": "Ortopedico: di solito intervento." },
+          { "se": "Allineamento perso", "allora": "Di solito intervento." },
           { "se": "Radiografia normale ma dolore e livido", "allora": "Senza carico, TC o radiografia sotto carico entro pochi giorni." },
           { "se": "Lussazione, cute tesa", "allora": "Riduzione urgente." }
         ]
@@ -4357,7 +4357,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, sempre se confermata."
+          "Strutturato di turno, sempre se confermata."
         ]
       },
       {
@@ -4454,10 +4454,10 @@
         "urgente": false,
         "rami": [
           { "se": "Punta della base del 5°", "allora": "Scarpa rigida o tutore, carico secondo il dolore." },
-          { "se": "Jones (un po' più avanti, tra le basi del 4° e 5°)", "allora": "Ortopedico: guarisce male, spesso senza carico o intervento." },
+          { "se": "Jones (un po' più avanti, tra le basi del 4° e 5°)", "allora": "Guarisce male: spesso senza carico o intervento." },
           { "se": "Metatarsi centrali poco spostati", "allora": "Scarpa rigida." },
-          { "se": "Primo metatarso, più metatarsi, teste spostate", "allora": "Ortopedico." },
-          { "se": "Dita", "allora": "Unisci al dito vicino. L'alluce spostato o articolare va visto dall'ortopedico." }
+          { "se": "Primo metatarso, più metatarsi, teste spostate", "allora": "Valuta l'intervento." },
+          { "se": "Dita", "allora": "Unisci al dito vicino. Per l'alluce spostato o articolare valuta l'intervento." }
         ],
         "schede": [
           "ottawa-caviglia"
@@ -4467,7 +4467,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se è esposta, multipla, o del primo metatarso spostata."
+          "Strutturato di turno, se è esposta, multipla, o del primo metatarso spostata."
         ]
       },
       {
@@ -4572,16 +4572,16 @@
         "titolo": "Che cosa decidere",
         "urgente": false,
         "rami": [
-          { "se": "Rottura recente", "allora": "Ortopedico: con o senza intervento, i protocolli moderni sono simili nei risultati." },
+          { "se": "Rottura recente", "allora": "Con o senza intervento: i protocolli moderni sono simili nei risultati." },
           { "se": "Dubbio", "allora": "Ecografia." },
-          { "se": "Arrivo tardivo, o già rotto prima", "allora": "Ortopedico: più spesso intervento." }
+          { "se": "Arrivo tardivo, o già rotto prima", "allora": "Più spesso intervento." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, prima della dimissione: il piano va deciso presto."
+          "Strutturato di turno, prima della dimissione: il piano va deciso presto."
         ]
       },
       {
@@ -4601,7 +4601,7 @@
         "titolo": "Controlli e tempi",
         "urgente": false,
         "punti": [
-          "Controllo ortopedico entro pochi giorni."
+          "Controllo ambulatoriale entro pochi giorni."
         ],
         "schede": [
           "dimissione-gesso"

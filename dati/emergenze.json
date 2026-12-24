@@ -37,7 +37,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, subito: non aspettare la rivalutazione.",
+          "Strutturato di turno, subito: non aspettare la rivalutazione.",
           "Un chirurgo esperto, in grado di decidere."
         ]
       },
@@ -47,7 +47,7 @@
         "rami": [
           { "se": "Se la diagnosi è posta", "allora": "Decompressione chirurgica immediata di tutti i compartimenti coinvolti." },
           { "se": "Se i segni sono dubbi o il paziente non è valutabile", "allora": "Ripeti l'esame ogni ora, considera la misura della pressione compartimentale insieme alla pressione arteriosa e chiedi la valutazione di un chirurgo esperto." },
-          { "se": "Se la differenza tra pressione diastolica e compartimentale è sotto 30 mmHg", "allora": "Il rischio è aumentato: lo specialista ortopedico decide tra decompressione e monitoraggio." },
+          { "se": "Se la differenza tra pressione diastolica e compartimentale è sotto 30 mmHg", "allora": "Il rischio è aumentato: lo strutturato decide tra decompressione e monitoraggio." },
           { "se": "Se la pressione compartimentale supera 40 mmHg", "allora": "Considera la decompressione urgente." }
         ]
       },
@@ -123,7 +123,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico e chirurgo vascolare (o plastico), insieme e di persona.",
+          "Strutturato di turno e chirurgo vascolare (o plastico), insieme e di persona.",
           "Rianimatore, se il paziente è instabile."
         ]
       },
@@ -206,7 +206,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Rianimatore, ortopedico e centro trasfusionale.",
+          "Rianimatore, strutturato di turno e centro trasfusionale.",
           "Chirurgo vascolare o radiologo interventista, secondo la sede."
         ]
       },
@@ -289,7 +289,7 @@
         "punti": [
           "Rianimatore, subito, se c'è ipotensione, sincope o ipossia grave.",
           "Medico internista o cardiologo di guardia.",
-          "Ortopedico, prima di anticoagulare un paziente operato o fratturato da poco: va valutato il rischio di sanguinamento."
+          "Strutturato di turno, prima di anticoagulare un paziente operato o fratturato da poco: va valutato il rischio di sanguinamento."
         ]
       },
       {
@@ -374,7 +374,7 @@
         "urgente": true,
         "punti": [
           "Rianimatore, subito: può servire la ventilazione meccanica.",
-          "Ortopedico di guardia."
+          "Strutturato di turno."
         ]
       },
       {
@@ -450,15 +450,15 @@
         "urgente": true,
         "rami": [
           { "se": "Se il paziente è in sepsi", "allora": "Attiva subito il protocollo sepsi: l'artrocentesi non deve ritardare gli antibiotici." },
-          { "se": "Se c'è una protesi", "allora": "Chiama sempre l'ortopedico prima di aspirare." },
-          { "se": "Se è l'anca", "allora": "Chiama presto l'ortopedico: l'aspirazione richiede di solito una guida ecografica o radioscopica e spesso serve un drenaggio aperto urgente." }
+          { "se": "Se c'è una protesi", "allora": "Senti sempre lo strutturato di turno prima di aspirare." },
+          { "se": "Se è l'anca", "allora": "Avvisa presto lo strutturato di turno: l'aspirazione richiede di solito una guida ecografica o radioscopica e spesso serve un drenaggio aperto urgente." }
         ]
       },
       {
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia.",
+          "Strutturato di turno.",
           "Rianimatore, se il paziente è instabile."
         ]
       },
@@ -547,7 +547,7 @@
         "titolo": "Chi chiamare",
         "urgente": false,
         "punti": [
-          "Ortopedico di guardia, se la ferita è sospetta o c'è una protesi.",
+          "Strutturato di turno, se la ferita è sospetta o c'è una protesi.",
           "Rianimatore, se il paziente è instabile."
         ]
       },
@@ -616,7 +616,7 @@
         "titolo": "Da dove viene?",
         "urgente": true,
         "rami": [
-          { "se": "Un arto operato, ingessato o fasciato", "allora": "Allenta i bendaggi, apri il gesso fino alla cute e riposiziona l'arto con delicatezza. Se non migliora, chiama l'ortopedico: può servire una revisione chirurgica." },
+          { "se": "Un arto operato, ingessato o fasciato", "allora": "Allenta i bendaggi, apri il gesso fino alla cute e riposiziona l'arto con delicatezza. Se non migliora, chiama lo strutturato di turno: può servire una revisione chirurgica." },
           { "se": "Dolore con perdita progressiva della sensibilità", "allora": "Esplorazione urgente: è probabile un'ischemia critica. Vedi anche sindrome compartimentale e lesione vascolare." },
           { "se": "Mal di schiena o sciatica con disturbi di vescica, intestino o funzione sessuale, sensibilità a sella ridotta, o deficit ai due arti inferiori", "allora": "Sospetta cauda equina: risonanza magnetica in emergenza, idealmente entro 4 ore dall'arrivo. La TC non la sostituisce." },
           { "se": "Debolezza degli arti che progredisce, livello sensitivo, disturbo della marcia", "allora": "Sospetta compressione midollare: risonanza urgente di tutta la colonna." },
@@ -627,7 +627,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Ortopedico di guardia, o chirurgo vertebrale per colonna e cauda equina.",
+          "Strutturato di turno, o chirurgo vertebrale per colonna e cauda equina.",
           "Neurologo o percorso ictus, per i segni cerebrali."
         ]
       },

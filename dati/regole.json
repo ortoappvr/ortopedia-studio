@@ -49,7 +49,7 @@
       { "nome": "Ulnare", "testo": "Allarga le dita, incrocia indice e medio. Sensibilità sul polpastrello del mignolo." }
     ],
     "interpretazione": [
-      "Se un nervo o un polso è dubbio, ripetilo e fallo controllare da un collega. Un deficit va sempre comunicato all'ortopedico."
+      "Se un nervo o un polso è dubbio, ripetilo e fallo controllare da un collega. Un deficit va sempre comunicato allo strutturato di turno."
     ],
     "limiti": [
       "Nel bambino piccolo osserva come gioca e prova il gioco carta, sasso, forbice, OK."
@@ -120,7 +120,7 @@
       { "nome": "Indice caviglia-braccio", "testo": "Pressione alla caviglia divisa per quella al braccio: 0,9 o meno è sospetto." }
     ],
     "interpretazione": [
-      "Se un nervo o un polso è dubbio, ripetilo e fallo controllare da un collega. Un deficit va sempre comunicato all'ortopedico."
+      "Se un nervo o un polso è dubbio, ripetilo e fallo controllare da un collega. Un deficit va sempre comunicato allo strutturato di turno."
     ],
     "limiti": [],
     "daVerificare": [
@@ -170,7 +170,7 @@
       { "nome": "S4-S5", "testo": "Sensibilità perineale e contrazione anale: vanno sempre provate." }
     ],
     "interpretazione": [
-      "Un deficit nuovo o che peggiora è un'urgenza: ortopedico o neurochirurgo subito, poi risonanza."
+      "Un deficit nuovo o che peggiora è un'urgenza: strutturato di turno o neurochirurgo subito, poi risonanza."
     ],
     "limiti": [
       "Muovi il paziente in blocco finché la colonna non è stata esclusa."
@@ -272,7 +272,7 @@
           "azioni": [
             "Lascia il collare.",
             "Chiedi TC o radiografia, secondo il protocollo.",
-            "Se trovi una frattura o un deficit, chiama l'ortopedico o il chirurgo vertebrale."
+            "Se trovi una frattura o un deficit, chiama lo strutturato di turno o il chirurgo vertebrale."
           ]
         },
         "noimaging": {
@@ -358,7 +358,7 @@
           "stato": "no",
           "titolo": "di solito trattamento conservativo",
           "azioni": [
-            "Conferma con l'ortopedico o il neurochirurgo.",
+            "Conferma con lo strutturato di turno o il neurochirurgo.",
             "Prima di alzarlo decidi se serve il busto e programma una radiografia in piedi."
           ]
         },
@@ -664,7 +664,7 @@
     ],
     "interpretazione": [
       "Tipo I e II: di solito gesso, dopo riduzione dolce se serve.",
-      "Tipo III e IV: articolari. Chiama l'ortopedico, spesso serve l'intervento.",
+      "Tipo III e IV: articolari. Chiama lo strutturato di turno, spesso serve l'intervento.",
       "Riduci una volta sola e con delicatezza: ogni tentativo può danneggiare la cartilagine."
     ],
     "limiti": [

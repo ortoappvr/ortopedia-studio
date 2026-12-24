@@ -86,7 +86,7 @@
         "azioni": [
           "Un solo parametro vale 3 punti: il medico deve vedere il paziente con urgenza.",
           "Correggi subito quel valore, se puoi.",
-          "Chiama l'internista o l'ortopedico di guardia.",
+          "Chiama l'internista o lo strutturato di turno.",
           "Ripeti i parametri almeno ogni ora."
         ]
       },
@@ -115,7 +115,7 @@
           "titolo": "rischio medio, risposta urgente",
           "azioni": [
             "Il medico deve vedere il paziente subito, al più tardi entro 1 ora.",
-            "Chiama l'internista e l'ortopedico di guardia.",
+            "Chiama l'internista e lo strutturato di turno.",
             "Pensa alla sepsi.",
             "Ripeti i parametri almeno ogni ora."
           ]
@@ -128,7 +128,7 @@
             "Chiama subito il rianimatore. Non lasciare solo il paziente.",
             "Monitoraggio continuo dei parametri.",
             "Ossigeno se serve, accesso venoso, emogasanalisi.",
-            "Avvisa l'ortopedico di guardia."
+            "Avvisa lo strutturato di turno."
           ]
         }
       ]
@@ -756,7 +756,7 @@
           "azioni": [
             "Angio-TC polmonare immediata.",
             "Chiama l'internista di guardia.",
-            "Se la TC tarda, decidi con lui l'anticoagulante. Avvisa prima l'ortopedico, se è operato o fratturato."
+            "Se la TC tarda, decidi con lui l'anticoagulante. Avvisa prima lo strutturato di turno, se è operato o fratturato."
           ],
           "schede": [
             "embolia-polmonare-tvp"
@@ -829,7 +829,7 @@
           "azioni": [
             "Ecografia delle vene prossimali entro 4 ore.",
             "Chiama l'internista di guardia.",
-            "Se l'ecografia tarda, decidi con lui l'anticoagulante. Avvisa prima l'ortopedico, se è operato o fratturato."
+            "Se l'ecografia tarda, decidi con lui l'anticoagulante. Avvisa prima lo strutturato di turno, se è operato o fratturato."
           ],
           "schede": [
             "embolia-polmonare-tvp"

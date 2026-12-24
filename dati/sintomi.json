@@ -68,7 +68,7 @@
           "stato": "si",
           "titolo": "Possibile lesione vascolare",
           "azioni": [
-            "Chiama subito l'ortopedico e il chirurgo vascolare.",
+            "Chiama subito lo strutturato di turno e il chirurgo vascolare.",
             "Scrivi polsi e ora.",
             "Togli ciò che stringe l'arto."
           ],
@@ -81,7 +81,7 @@
           "titolo": "Possibile sindrome compartimentale",
           "azioni": [
             "Apri gesso e bendaggi fino a vedere la cute.",
-            "Chiama subito l'ortopedico di guardia.",
+            "Chiama subito lo strutturato di turno.",
             "Rivaluta entro 30 minuti. Non fermarti a un altro antidolorifico."
           ],
           "schede": [
@@ -93,7 +93,7 @@
           "titolo": "Deficit neurologico nuovo",
           "azioni": [
             "Allenta bendaggi, apri il gesso, riposiziona l'arto.",
-            "Chiama l'ortopedico di guardia.",
+            "Chiama lo strutturato di turno.",
             "Scrivi che cosa manca e da che ora."
           ],
           "schede": [
@@ -105,7 +105,7 @@
           "titolo": "Possibile trombosi venosa",
           "azioni": [
             "Calcola il punteggio di Wells.",
-            "Chiama l'internista di guardia. Avvisa l'ortopedico prima di dare anticoagulanti."
+            "Chiama l'internista di guardia. Avvisa lo strutturato di turno prima di dare anticoagulanti."
           ],
           "schede": [
             "wells-tvp",
@@ -117,7 +117,7 @@
           "titolo": "Possibile infezione",
           "azioni": [
             "Misura i parametri e calcola il NEWS2.",
-            "Chiama l'ortopedico di guardia prima di iniziare antibiotici."
+            "Chiama lo strutturato di turno prima di iniziare antibiotici."
           ],
           "schede": [
             "infezione-articolare",
@@ -130,7 +130,7 @@
           "azioni": [
             "Dai l'antidolorifico prescritto.",
             "Rifai queste domande entro 1 ora: i segni possono comparire dopo.",
-            "Se il dolore non passa, chiama l'ortopedico di guardia.",
+            "Se il dolore non passa, chiama lo strutturato di turno.",
             "Scrivi che cosa hai controllato."
           ]
         }
@@ -221,7 +221,7 @@
           "azioni": [
             "Chiama subito il rianimatore. Non lasciare solo il paziente.",
             "Ossigeno se la saturazione è bassa, monitor, accesso venoso.",
-            "Chiama anche l'ortopedico di guardia."
+            "Chiama anche lo strutturato di turno."
           ],
           "schede": [
             "embolia-polmonare-tvp",
@@ -234,7 +234,7 @@
           "azioni": [
             "Ossigeno se serve, ECG, emogasanalisi, accesso venoso.",
             "Calcola il punteggio di Wells.",
-            "Chiama l'internista di guardia. Avvisa l'ortopedico prima di dare anticoagulanti."
+            "Chiama l'internista di guardia. Avvisa lo strutturato di turno prima di dare anticoagulanti."
           ],
           "schede": [
             "wells-ep",
@@ -247,7 +247,7 @@
           "azioni": [
             "Controlla lo stato di coscienza e cerca puntini rossi su torace, ascelle e occhi.",
             "Emogasanalisi e radiografia del torace.",
-            "Chiama il rianimatore e l'ortopedico."
+            "Chiama il rianimatore e lo strutturato di turno."
           ],
           "schede": [
             "embolia-grassosa",
@@ -360,7 +360,7 @@
             "Chiama subito il rianimatore. Non lasciare solo il paziente.",
             "Ossigeno se la saturazione è bassa, monitor, accesso venoso.",
             "Attiva il protocollo sepsi: colture e antibiotici non devono aspettare.",
-            "Chiama anche l'ortopedico di guardia."
+            "Chiama anche lo strutturato di turno."
           ],
           "schede": [
             "febbre-postoperatoria",
@@ -371,7 +371,7 @@
           "stato": "si",
           "titolo": "Possibile infezione di ferita o articolazione",
           "azioni": [
-            "Chiama subito l'ortopedico di guardia.",
+            "Chiama subito lo strutturato di turno.",
             "Emocromo, proteina C reattiva, emocolture.",
             "Se è stabile, niente antibiotici prima dei prelievi."
           ],
@@ -397,7 +397,7 @@
           "azioni": [
             "Visita: ferita, torace, gambe, urine, accessi venosi.",
             "Emocromo, radiografia del torace, urine con coltura, emocolture.",
-            "Chiama l'ortopedico o l'internista di guardia con i risultati."
+            "Chiama lo strutturato di turno o l'internista di guardia con i risultati."
           ],
           "schede": [
             "febbre-postoperatoria",
@@ -510,7 +510,7 @@
           "azioni": [
             "Chiama subito il rianimatore. Non lasciare solo il paziente.",
             "Ossigeno se la saturazione è bassa, monitor, accesso venoso.",
-            "Chiama anche l'ortopedico di guardia."
+            "Chiama anche lo strutturato di turno."
           ],
           "schede": [
             "news2"
@@ -520,7 +520,7 @@
           "stato": "si",
           "titolo": "Possibile sanguinamento in testa",
           "azioni": [
-            "Chiama il medico di guardia e l'ortopedico: valutare subito la TC del cranio.",
+            "Chiama il medico di guardia e lo strutturato di turno: valutare subito la TC del cranio.",
             "Scrivi quale anticoagulante prende e l'ora dell'ultima dose."
           ],
           "schede": [
@@ -615,7 +615,7 @@
           "titolo": "Emorragia: ferma il sangue",
           "azioni": [
             "Premi con forza sulla ferita, senza interruzioni.",
-            "Fatti aiutare: chiama il rianimatore e l'ortopedico di guardia.",
+            "Fatti aiutare: chiama il rianimatore e lo strutturato di turno.",
             "Due accessi venosi, gruppo sanguigno, emoglobina.",
             "Se la pressione scende, attiva il protocollo di emorragia massiva: avvisa il centro trasfusionale."
           ],
@@ -627,7 +627,7 @@
           "stato": "si",
           "titolo": "Possibile shock",
           "azioni": [
-            "Chiama subito il rianimatore e l'ortopedico di guardia.",
+            "Chiama subito il rianimatore e lo strutturato di turno.",
             "Ossigeno, monitor, due accessi venosi.",
             "Cerca il sangue nascosto: coscia, bacino, addome, torace.",
             "Con febbre pensa alla sepsi, con mancanza di fiato all'embolia polmonare."
@@ -733,7 +733,7 @@
           "stato": "si",
           "titolo": "Possibile compressione nella colonna",
           "azioni": [
-            "Chiama subito l'ortopedico o il chirurgo vertebrale.",
+            "Chiama subito lo strutturato di turno o il chirurgo vertebrale.",
             "Risonanza in emergenza, idealmente entro 4 ore.",
             "Se ha fatto da poco un'anestesia spinale o epidurale, chiama anche l'anestesista: può essere un ematoma."
           ],
@@ -746,7 +746,7 @@
           "titolo": "Possibile ischemia o sindrome compartimentale",
           "azioni": [
             "Apri gesso e bendaggi fino alla cute.",
-            "Chiama subito l'ortopedico e il chirurgo vascolare.",
+            "Chiama subito lo strutturato di turno e il chirurgo vascolare.",
             "Scrivi polsi e ora."
           ],
           "schede": [
@@ -760,7 +760,7 @@
           "azioni": [
             "Allenta bendaggi, apri il gesso, riposiziona l'arto con delicatezza.",
             "Ha fatto un blocco anestetico? Scrivi a che ora: può essere l'effetto dell'anestesia.",
-            "Se non migliora subito, chiama l'ortopedico di guardia."
+            "Se non migliora subito, chiama lo strutturato di turno."
           ],
           "schede": [
             "deficit-neurologico"
