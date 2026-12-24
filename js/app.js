@@ -6,6 +6,7 @@
 //   #classificazioni    la pagina di una sezione
 //   #distretto-anca     la pagina di un distretto
 //   #preferiti          i preferiti
+//   #numeri             i numeri di telefono del reparto
 //   #garden             una scheda
 
 // ===== 1. DATI DI PARTENZA =====
@@ -13,40 +14,69 @@
 // Le sezioni: nome, file con le schede (è anche l'indirizzo) e descrizione.
 // Il colore e l'immagine di ogni sezione sono in css/stile.css, alla voce "tinte".
 const SEZIONI = [
+  { nome: "Percorsi di PS", file: "percorsi", descrizione: "Che cosa fare, passo per passo, trauma per trauma." },
+  { nome: "Regole per il PS", file: "regole", descrizione: "Domande guidate per decidere." },
+  { nome: "Che cosa succede?", file: "sintomi", descrizione: "Parti dal problema: una domanda alla volta." },
   { nome: "Emergenze", file: "emergenze", descrizione: "Cosa valutare, cosa fare subito e chi chiamare." },
-  { nome: "Anatomia radiologica", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
-  { nome: "Elettroliti", file: "elettroliti", descrizione: "Soglie, sintomi, ECG e trattamento." },
   { nome: "Classificazioni", file: "classificazioni", descrizione: "Criteri, interpretazione e limiti." },
+  { nome: "Anatomia radiologica", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
   { nome: "Test clinici", file: "test-clinici", descrizione: "Come si fanno e quanto sono affidabili." },
-  { nome: "Regole per il PS", file: "regole", descrizione: "Domande guidate: quando serve la radiografia." },
-  { nome: "Calcolatori", file: "calcolatori", descrizione: "Conversioni e calcoli." },
+  { nome: "Elettroliti", file: "elettroliti", descrizione: "Soglie, sintomi, ECG e trattamento." },
+  { nome: "Calcolatori", file: "calcolatori", descrizione: "Punteggi, dosi e conversioni." },
 ];
 
 // Le esigenze: raccolgono ciò che serve in un certo momento di lavoro.
-// Ogni gruppo elenca i codici ("id") delle schede, nell'ordine in cui compaiono.
-// "sezioni" sono i collegamenti in fondo alla pagina.
+// Ogni gruppo ha un "tipo", che decide l'aspetto:
+//   allarme    un solo strumento, grande e rosso
+//   strumenti  riquadri scuri            rapido  solo i titoli
+//   urgenti    solo i titoli, in rosso   problemi  riquadri con parole semplici
+//   zone       le parti del corpo ("schede" contiene i distretti)
+//   sezioni    collegamenti alle sezioni
 const ESIGENZE = [
   {
-    nome: "Pronto soccorso", file: "ps", descrizione: "Regole, emergenze e dosi per il paziente che arriva.",
+    nome: "Pronto soccorso", file: "ps", descrizione: "Prima le emergenze, poi scegli dove fa male.",
     gruppi: [
-      { titolo: "Strumenti", schede: ["ottawa-caviglia", "ottawa-ginocchio", "antibiotico-pediatrico"] },
-      { titolo: "Emergenze", schede: ["shock-emorragico", "lesione-vascolare", "sindrome-compartimentale", "infezione-articolare", "deficit-neurologico"] },
+      { titolo: "Prima di tutto: c'è un'emergenza?", tipo: "urgenti", schede: ["shock-emorragico", "lesione-vascolare", "sindrome-compartimentale", "frattura-esposta", "infezione-articolare", "deficit-neurologico"] },
+      { titolo: "Dove fa male?", tipo: "zone", schede: ["Colonna", "Spalla", "Gomito", "Polso e mano", "Anca", "Ginocchio", "Caviglia e piede"] },
+      { titolo: "Strumenti", tipo: "strumenti", schede: ["canadian-cspine", "ottawa-caviglia", "ottawa-ginocchio", "tetano", "antibiotico-pediatrico"] },
+      { titolo: "Prima di mandarlo a casa", tipo: "rapido", schede: ["dimissione-gesso"] },
+      { titolo: "Per approfondire", tipo: "sezioni", schede: ["classificazioni", "anatomia", "test-clinici"] },
     ],
-    sezioni: ["classificazioni", "anatomia", "test-clinici"],
   },
   {
-    nome: "Reparto", file: "reparto", descrizione: "Insulina, elettroliti e complicanze del paziente ricoverato.",
+    nome: "Reparto", file: "reparto", descrizione: "Parti da che cosa succede: il sito ti guida una domanda alla volta.",
     gruppi: [
-      { titolo: "Strumenti", schede: ["insulina", "equivalenza-steroidi", "antibiotico-pediatrico"] },
-      { titolo: "Se il paziente peggiora", schede: ["sindrome-compartimentale", "shock-emorragico", "lesione-vascolare", "embolia-polmonare-tvp", "embolia-grassosa", "febbre-postoperatoria", "infezione-articolare", "deficit-neurologico"] },
-      { titolo: "Elettroliti", schede: ["iponatriemia", "ipernatriemia", "ipokaliemia", "iperkaliemia", "ipocalcemia", "ipercalcemia", "ipomagnesiemia", "ipofosfatemia"] },
+      { titolo: "Il paziente sta male? Parti da qui", tipo: "allarme", schede: ["news2"] },
+      { titolo: "Che cosa succede?", tipo: "problemi", schede: ["dolore-arto", "respiro", "febbre", "confusione", "pressione-bassa", "non-muove", "glicemia", "esami-sangue"] },
+      { titolo: "Strumenti", tipo: "strumenti", schede: ["insulina", "wells-ep", "wells-tvp", "equivalenza-steroidi", "antibiotico-pediatrico"] },
+      { titolo: "So già che cos'è", tipo: "rapido", schede: ["sindrome-compartimentale", "shock-emorragico", "lesione-vascolare", "embolia-polmonare-tvp", "embolia-grassosa", "febbre-postoperatoria", "infezione-articolare", "deficit-neurologico"] },
+      { titolo: "Elettroliti", tipo: "rapido", schede: ["iponatriemia", "ipernatriemia", "ipokaliemia", "iperkaliemia", "ipocalcemia", "ipercalcemia", "ipomagnesiemia", "ipofosfatemia"] },
     ],
-    sezioni: ["emergenze", "elettroliti", "calcolatori"],
   },
 ];
 
+// Come chiamare i distretti nella domanda "Dove fa male?", quando il nome semplice è diverso.
+const NOMI_ZONE = { Colonna: "Collo e schiena" };
+
+// Le persone da chiamare. "cerca" sono le parole che le fanno comparire nelle schede.
+const PERSONE = [
+  { nome: "Rianimatore", cerca: ["rianimator"] },
+  { nome: "Ortopedico di guardia", cerca: ["ortopedic"] },
+  { nome: "Internista di guardia", cerca: ["internist"] },
+  { nome: "Chirurgo vascolare", cerca: ["vascolar"] },
+  { nome: "Percorso ictus o neurologo", cerca: ["ictus", "neurolog"] },
+  { nome: "Cardiologo", cerca: ["cardiolog"] },
+  { nome: "Nefrologo", cerca: ["nefrolog"] },
+  { nome: "Diabetologo", cerca: ["diabetolog", "endocrinolog"] },
+  { nome: "Infettivologo o microbiologo", cerca: ["infettivolog", "microbiolog"] },
+  { nome: "Centro trasfusionale", cerca: ["trasfusional"] },
+  { nome: "Pediatra", cerca: ["pediatr"] },
+  { nome: "Chirurgo vertebrale", cerca: ["vertebral"] },
+  { nome: "Radiologia", cerca: ["radiolog"] },
+];
+
 // Gli strumenti in evidenza nella pagina iniziale, e le sezioni per studiare.
-const IN_EVIDENZA = ["insulina", "antibiotico-pediatrico", "equivalenza-steroidi", "ottawa-caviglia", "ottawa-ginocchio"];
+const IN_EVIDENZA = ["news2", "esami-sangue", "insulina", "antibiotico-pediatrico", "tetano"];
 const PER_STUDIARE = ["anatomia", "classificazioni", "test-clinici", "elettroliti"];
 
 // I distretti, dall'alto in basso come sul corpo. "Generale" vale per più distretti.
@@ -91,6 +121,26 @@ function cambiaPreferito(id) {
   }
 }
 
+// I numeri di telefono del reparto: anche questi restano solo in questo browser.
+// Non vanno mai scritti nei file del sito, che sono pubblici.
+function leggiNumeri() {
+  try {                                                        // prova a leggere
+    return JSON.parse(localStorage.getItem("numeri")) || {};   // nome della persona e numero
+  } catch (errore) {                                           // se la memoria non è disponibile
+    return {};                                                 // nessun numero
+  }
+}
+
+// Salva un numero. Restituisce vero se ci è riuscito.
+function salvaNumero(nome, numero) {
+  try {                                                        // prova a salvare
+    localStorage.setItem("numeri", JSON.stringify({ ...leggiNumeri(), [nome]: numero })); // aggiunge o aggiorna
+    return true;                                               // riuscito
+  } catch (errore) {                                           // se non è possibile
+    return false;                                              // lo segnala
+  }
+}
+
 
 // ===== 3. RICERCA =====
 
@@ -106,6 +156,7 @@ function semplifica(testo) {
 function testoRicerca(s) {
   return semplifica([
     s.titolo, s.categoria, s.sezione.nome, s.distretto, s.definizione,    // campi principali
+    s.nomeBreve || "",                                                    // nome corto
     ...s.paroleChiave,                                                    // sinonimi
     ...s.criteri.map((c) => c.nome + " " + c.testo),                      // criteri
     ...(s.immagini || []).flatMap((m) => m.punti.map((p) => p.nome)),     // strutture nelle figure
@@ -193,6 +244,66 @@ function creaElencoRapido(elenco) {
   return griglia;                                             // lo restituisce
 }
 
+// Crea i collegamenti ad altre schede, partendo dai loro codici.
+function creaCollegamenti(codici) {
+  const gruppo = crea("div", "", "collegamenti");             // contenitore
+  trovaSchede(codici).forEach((s) => gruppo.append(creaLink("Apri: " + (s.nomeBreve || s.titolo), s.id, "pulsante"))); // un pulsante per scheda
+  return gruppo;                                              // lo restituisce
+}
+
+// Crea i pulsanti per telefonare alle persone nominate in un testo.
+function creaChiamate(testo) {
+  const gruppo = crea("div", "", "chiamate");                 // contenitore
+  const numeri = leggiNumeri();                               // i numeri salvati
+  const citate = PERSONE.filter((p) => p.cerca.some((c) => testo.toLowerCase().includes(c))); // le persone nominate
+  citate.filter((p) => numeri[p.nome]).forEach((p) => {       // quelle di cui c'è il numero
+    const link = crea("a", p.nome + ": " + numeri[p.nome], "pulsante chiama"); // nome e numero
+    link.href = "tel:" + numeri[p.nome].replace(/[^0-9+*#]/g, ""); // sul telefono, il clic chiama
+    gruppo.append(link);                                      // lo aggiunge
+  });
+  if (citate.some((p) => !numeri[p.nome])) gruppo.append(creaLink("Aggiungi i numeri di telefono", "numeri")); // manca qualche numero
+  return gruppo;                                              // lo restituisce
+}
+
+// Crea i riquadri con i problemi, in parole semplici.
+function creaProblemi(elenco) {
+  const griglia = crea("div", "", "problemi");                // contenitore
+  elenco.forEach((s) => {                                     // per ogni problema
+    const riquadro = creaLink("", s.id, "problema");          // il collegamento
+    riquadro.append(crea("strong", s.nomeBreve || s.titolo), crea("span", s.inBreve || "")); // problema ed esempi
+    griglia.append(riquadro);                                 // lo aggiunge
+  });
+  return griglia;                                             // la restituisce
+}
+
+// Crea i riquadri delle parti del corpo.
+function creaZone(distretti) {
+  const griglia = crea("div", "", "zone");                    // contenitore
+  distretti.forEach((d) => griglia.append(creaLink(NOMI_ZONE[d] || d, indirizzoDistretto(d), "zona tinta-" + indirizzoDistretto(d)))); // uno per parte
+  return griglia;                                             // la restituisce
+}
+
+// Crea un gruppo di una pagina "esigenza", secondo il suo tipo.
+function creaGruppo(gruppo) {
+  if (gruppo.tipo === "zone") return creaZone(gruppo.schede); // parti del corpo
+  if (gruppo.tipo === "sezioni") {                            // collegamenti alle sezioni
+    const altro = crea("div", "", "distretti");               // contenitore
+    altro.append(...gruppo.schede.map((file) => creaLink(SEZIONI.find((s) => s.file === file).nome, file))); // uno per sezione
+    return altro;
+  }
+  const elenco = trovaSchede(gruppo.schede);                  // negli altri casi sono schede
+  if (gruppo.tipo === "problemi") return creaProblemi(elenco); // parole semplici
+  if (gruppo.tipo === "rapido") return creaElencoRapido(elenco); // solo titoli
+  if (gruppo.tipo === "urgenti") {                            // solo titoli, in rosso
+    const urgenti = creaElencoRapido(elenco);                 // l'elenco
+    urgenti.classList.add("urgenti");                         // con il suo colore
+    return urgenti;
+  }
+  const strumenti = creaStrumenti(elenco);                    // strumenti
+  if (gruppo.tipo === "allarme") strumenti.classList.add("allarme"); // grande e rosso
+  return strumenti;
+}
+
 // Crea il riquadro colorato di una sezione o di un'esigenza.
 function creaRiquadro(dati) {
   const riquadro = creaLink("", dati.file, "riquadro tinta-" + dati.file); // con il suo colore
@@ -232,15 +343,35 @@ function paginaIniziale() {
   ];
 }
 
-// La pagina di un'esigenza: strumenti, elenchi rapidi e collegamenti alle sezioni.
+// La pagina di un'esigenza: un titolo e un gruppo dopo l'altro.
 function paginaEsigenza(esigenza) {
-  const gruppi = esigenza.gruppi.flatMap((g, i) => [          // per ogni gruppo
-    crea("h2", g.titolo),                                     // il titolo
-    (i === 0 ? creaStrumenti : creaElencoRapido)(trovaSchede(g.schede)), // il primo sono gli strumenti
-  ]);
-  const altro = crea("div", "", "distretti");                 // collegamenti alle sezioni
-  altro.append(...esigenza.sezioni.map((file) => creaLink(SEZIONI.find((s) => s.file === file).nome, file))); // uno per sezione
-  return [creaPercorso([]), creaTestata(esigenza.nome, esigenza.descrizione, esigenza.file), ...gruppi, crea("h2", "Tutte le schede"), altro]; // compone la pagina
+  const gruppi = esigenza.gruppi.flatMap((g) => [crea("h2", g.titolo), creaGruppo(g)]); // titolo e contenuto di ogni gruppo
+  const numeri = crea("div", "", "distretti");                // il collegamento ai numeri
+  numeri.append(creaLink("Aggiungi o cambia i numeri", "numeri")); // apre la pagina
+  return [creaPercorso([]), creaTestata(esigenza.nome, esigenza.descrizione, esigenza.file), ...gruppi, crea("h2", "Numeri di telefono"), numeri]; // compone la pagina
+}
+
+// La pagina con i numeri di telefono del reparto.
+function paginaNumeri() {
+  const numeri = leggiNumeri();                               // quelli già salvati
+  const blocco = crea("section", "", "blocco");               // il riquadro
+  const campi = crea("div", "", "campi");                     // i campi
+  const stato = crea("p", "Ogni numero si salva mentre lo scrivi.", "introduzione"); // messaggio
+  stato.setAttribute("role", "status");                       // letto quando cambia
+  PERSONE.forEach((p) => {                                    // un campo per persona
+    const campo = crea("input");                              // il campo
+    campo.type = "tel";                                       // tastiera da telefono
+    campo.autocomplete = "off";                               // nessun suggerimento
+    campo.value = numeri[p.nome] || "";                       // il numero già salvato
+    campo.addEventListener("input", () => {                   // mentre scrivi
+      stato.textContent = salvaNumero(p.nome, campo.value.trim()) // salva e lo dice
+        ? "Salvato in questo browser."
+        : "Questo browser non permette di salvare i numeri.";
+    });
+    campi.append(creaEtichetta(p.nome, campo));               // etichetta e campo
+  });
+  blocco.append(campi, stato);                                // compone il riquadro
+  return [creaPercorso([]), creaTestata("Numeri di telefono", "Compaiono nelle schede, quando c'è qualcuno da chiamare. Restano solo in questo browser: non vengono pubblicati.", "preferiti"), blocco]; // compone la pagina
 }
 
 // La pagina di una sezione: le schede in ordine di distretto.
@@ -258,7 +389,8 @@ function paginaSezione(sez) {
 // La pagina di un distretto: le schede con il colore della loro sezione.
 function paginaDistretto(nome) {
   const elenco = schede.filter((s) => s.distretto === nome);  // le schede del distretto
-  return [creaPercorso([]), creaTestata(nome, quante(elenco.length), indirizzoDistretto(nome)), ...(elenco.length > 0 // se ce ne sono
+  const da = provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []; // se arrivi dal pronto soccorso, puoi tornarci
+  return [creaPercorso(da), creaTestata(nome, quante(elenco.length), indirizzoDistretto(nome)), ...(elenco.length > 0 // se ce ne sono
     ? [creaElencoSchede(elenco, etichettaSezione)]            // le elenca
     : [crea("p", "Non ci sono ancora schede per questo distretto.", "introduzione")])]; // altrimenti lo dice
 }
@@ -306,13 +438,15 @@ function mostraPagina() {
   const distretto = DISTRETTI.find((d) => indirizzoDistretto(d) === indirizzo); // è un distretto?
   const scheda = schede.find((s) => s.id === indirizzo);      // è una scheda?
 
-  if (!scheda) provenienza = esigenza || null;                // ricorda da dove aprirai la prossima scheda
+  if (esigenza) provenienza = esigenza;                       // ricorda da dove aprirai le prossime schede
+  else if (indirizzo === "" || sezione) provenienza = null;   // dalla Home o da una sezione, dimentica
 
   let contenuto;                                              // gli elementi da mostrare
   if (testo !== "") contenuto = paginaRicerca(testo);         // la ricerca ha la precedenza
   else if (esigenza) contenuto = paginaEsigenza(esigenza);    // esigenza
   else if (sezione) contenuto = paginaSezione(sezione);       // sezione
   else if (distretto) contenuto = paginaDistretto(distretto); // distretto
+  else if (indirizzo === "numeri") contenuto = paginaNumeri(); // numeri di telefono
   else if (indirizzo === "preferiti") contenuto = paginaPreferiti(); // preferiti
   else if (scheda) contenuto = paginaScheda(scheda);          // scheda
   else contenuto = paginaIniziale();                          // in tutti gli altri casi, la pagina iniziale

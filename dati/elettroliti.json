@@ -37,8 +37,7 @@
         "urgente": true,
         "punti": [
           "Rianimatore, subito, se i sintomi sono gravi.",
-          "Internista, nefrologo o endocrinologo.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Internista, nefrologo o endocrinologo."
         ]
       },
       {
@@ -126,8 +125,7 @@
         "urgente": true,
         "punti": [
           "Medico esperto per tutti i casi gravi.",
-          "Subito, se ci sono segni neurologici, anche comparsi durante la terapia: possibile edema cerebrale.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Subito, se ci sono segni neurologici, anche comparsi durante la terapia: possibile edema cerebrale."
         ]
       },
       {
@@ -221,8 +219,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Rianimatore e nefrologo, subito, se è grave o l'ECG è alterato.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Rianimatore e nefrologo, subito, se è grave o l'ECG è alterato."
         ]
       },
       {
@@ -320,8 +317,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Rianimatore o cardiologo, se è grave, ci sono aritmie o serve una via centrale.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Rianimatore o cardiologo, se è grave, ci sono aritmie o serve una via centrale."
         ]
       },
       {
@@ -415,8 +411,7 @@
         "urgente": true,
         "punti": [
           "Rianimatore, subito, se c'è spasmo della laringe, convulsioni o aritmia.",
-          "Endocrinologo o internista.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Endocrinologo o internista."
         ]
       },
       {
@@ -504,8 +499,7 @@
         "urgente": true,
         "punti": [
           "Rianimatore, se c'è coma, aritmia o insufficienza renale grave.",
-          "Endocrinologo, internista o oncologo.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Endocrinologo, internista o oncologo."
         ]
       },
       {
@@ -580,8 +574,7 @@
         "titolo": "Chi chiamare",
         "urgente": true,
         "punti": [
-          "Rianimatore, se ci sono convulsioni o aritmie.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Rianimatore, se ci sono convulsioni o aritmie."
         ]
       },
       {
@@ -667,8 +660,7 @@
         "urgente": false,
         "punti": [
           "Internista o nutrizionista clinico.",
-          "Rianimatore, se c'è difficoltà respiratoria.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Rianimatore, se c'è difficoltà respiratoria."
         ]
       },
       {

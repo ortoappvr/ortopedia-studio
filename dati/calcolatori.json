@@ -1,5 +1,595 @@
 [
   {
+    "id": "news2",
+    "titolo": "NEWS2: quanto è grave?",
+    "nomeBreve": "Quanto è grave? (NEWS2)",
+    "inBreve": "Sette misure, un punteggio, chi chiamare",
+    "categoria": "Punteggio",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "parametri vitali",
+      "peggioramento",
+      "sepsi",
+      "saturazione",
+      "pressione",
+      "allarme"
+    ],
+    "definizione": "Punteggio che riassume i parametri vitali dell'adulto e dice con quale urgenza intervenire.",
+    "punteggio": {
+      "nome": "NEWS2",
+      "titolo": "Scegli i valori misurati adesso",
+      "esclusione": { "testo": "Ha meno di 16 anni, è in gravidanza, o ha una bronchite cronica che trattiene anidride carbonica (saturazione prescritta 88-92%)?", "seSi": "Questo punteggio non è adatto. Valuta il paziente direttamente e chiama l'internista, o il rianimatore se sta male." },
+      "voci": [
+        {
+          "nome": "Respiri al minuto",
+          "opzioni": [
+            { "testo": "8 o meno", "punti": 3 },
+            { "testo": "9-11", "punti": 1 },
+            { "testo": "12-20", "punti": 0 },
+            { "testo": "21-24", "punti": 2 },
+            { "testo": "25 o più", "punti": 3 }
+          ]
+        },
+        {
+          "nome": "Saturazione",
+          "opzioni": [
+            { "testo": "91% o meno", "punti": 3 },
+            { "testo": "92-93%", "punti": 2 },
+            { "testo": "94-95%", "punti": 1 },
+            { "testo": "96% o più", "punti": 0 }
+          ]
+        },
+        { "nome": "Sta ricevendo ossigeno?", "punti": 2 },
+        {
+          "nome": "Pressione massima",
+          "opzioni": [
+            { "testo": "90 o meno", "punti": 3 },
+            { "testo": "91-100", "punti": 2 },
+            { "testo": "101-110", "punti": 1 },
+            { "testo": "111-219", "punti": 0 },
+            { "testo": "220 o più", "punti": 3 }
+          ]
+        },
+        {
+          "nome": "Polso",
+          "opzioni": [
+            { "testo": "40 o meno", "punti": 3 },
+            { "testo": "41-50", "punti": 1 },
+            { "testo": "51-90", "punti": 0 },
+            { "testo": "91-110", "punti": 1 },
+            { "testo": "111-130", "punti": 2 },
+            { "testo": "131 o più", "punti": 3 }
+          ]
+        },
+        {
+          "nome": "Coscienza",
+          "opzioni": [
+            { "testo": "Sveglio e lucido", "punti": 0 },
+            { "testo": "Confuso (nuovo), sonnolento o non risponde", "punti": 3 }
+          ]
+        },
+        {
+          "nome": "Temperatura",
+          "opzioni": [
+            { "testo": "35,0 o meno", "punti": 3 },
+            { "testo": "35,1-36,0", "punti": 1 },
+            { "testo": "36,1-38,0", "punti": 0 },
+            { "testo": "38,1-39,0", "punti": 1 },
+            { "testo": "39,1 o più", "punti": 2 }
+          ]
+        }
+      ],
+      "rosso": {
+        "finoA": 5,
+        "stato": "stop",
+        "titolo": "un valore è molto alterato",
+        "azioni": [
+          "Un solo parametro vale 3 punti: il medico deve vedere il paziente con urgenza.",
+          "Correggi subito quel valore, se puoi.",
+          "Chiama l'internista o l'ortopedico di guardia.",
+          "Ripeti i parametri almeno ogni ora."
+        ]
+      },
+      "esiti": [
+        {
+          "fino": 0,
+          "stato": "no",
+          "titolo": "rischio basso",
+          "azioni": [
+            "Continua i controlli previsti.",
+            "Se qualcosa ti preoccupa, parti da «Che cosa succede?»."
+          ]
+        },
+        {
+          "fino": 4,
+          "stato": "no",
+          "titolo": "rischio basso",
+          "azioni": [
+            "Avvisa l'infermiere responsabile e decidete quando ripetere i parametri.",
+            "Cerca la causa dei valori alterati."
+          ]
+        },
+        {
+          "fino": 6,
+          "stato": "stop",
+          "titolo": "rischio medio, risposta urgente",
+          "azioni": [
+            "Il medico deve vedere il paziente subito, al più tardi entro 1 ora.",
+            "Chiama l'internista e l'ortopedico di guardia.",
+            "Pensa alla sepsi.",
+            "Ripeti i parametri almeno ogni ora."
+          ]
+        },
+        {
+          "fino": 99,
+          "stato": "si",
+          "titolo": "rischio alto, emergenza",
+          "azioni": [
+            "Chiama subito il rianimatore. Non lasciare solo il paziente.",
+            "Monitoraggio continuo dei parametri.",
+            "Ossigeno se serve, accesso venoso, emogasanalisi.",
+            "Avvisa l'ortopedico di guardia."
+          ]
+        }
+      ]
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [
+      "Il punteggio aiuta, non sostituisce il giudizio: se il paziente ti preoccupa, chiama anche con un punteggio basso.",
+      "Ripetilo: conta anche come cambia nel tempo."
+    ],
+    "limiti": [
+      "Non vale sotto i 16 anni e in gravidanza.",
+      "Chi trattiene anidride carbonica usa un'altra scala per la saturazione."
+    ],
+    "daVerificare": [
+      "Fasce di pressione, polso, temperatura e coscienza: controllarle con la tabella originale (Chart 1). La pagina non era leggibile per intero.",
+      "Chi chiamare e in quanto tempo: adattare all'organizzazione del proprio ospedale."
+    ],
+    "fonti": [
+      { "testo": "National Early Warning Score (NEWS) 2: standardising the assessment of acute-illness severity in the NHS. Royal College of Physicians, 2017 (estratti). © Royal College of Physicians 2017.", "url": "https://www.rcp.ac.uk/media/a4ibkkbf/news2-final-report_0_0.pdf", "consultata": true },
+      { "testo": "NEWS2 Chart 2: thresholds and triggers. Royal College of Physicians, 2017.", "url": "https://www.rcp.ac.uk/media/2acdezkd/news2-chart-2_news-thresholds-and-triggers_0.pdf", "consultata": true },
+      { "testo": "Clinical response to NEWS2 trigger thresholds, tabella 1, PMC9761428 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761428", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "esami-sangue",
+    "titolo": "Leggi un esame del sangue",
+    "nomeBreve": "Un esame è alterato",
+    "inBreve": "Sodio, potassio, calcio, magnesio, fosfato",
+    "categoria": "Calcolatore",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "sodio",
+      "potassio",
+      "calcio",
+      "magnesio",
+      "fosfato",
+      "elettroliti",
+      "laboratorio",
+      "referto"
+    ],
+    "definizione": "Scrivi il valore del referto: il sito dice se è alto o basso, quanto è grave e che cosa fare per primo.",
+    "esami": {
+      "titolo": "Che cosa dice il referto?",
+      "esami": [
+        {
+          "nome": "Sodio (Na)",
+          "unita": [
+            { "nome": "mmol/L (uguale a mEq/L)", "perMmol": 1 }
+          ],
+          "minimo": 90,
+          "massimo": 200,
+          "fasce": [
+            {
+              "sotto": 125,
+              "stato": "si",
+              "titolo": "Sodio molto basso (sotto 125)",
+              "azioni": [
+                "Ha convulsioni, vomito, confusione o sonnolenza? Chiama subito il rianimatore.",
+                "Se non ha sintomi, chiama l'internista. Non correggere in fretta.",
+                "Non dare liquidi ipotonici."
+              ],
+              "schede": [
+                "iponatriemia"
+              ]
+            },
+            {
+              "sotto": 130,
+              "stato": "stop",
+              "titolo": "Sodio basso, moderato",
+              "azioni": [
+                "Ha sintomi? Leggi l'elenco nella scheda: contano più del numero.",
+                "Controlla liquidi in vena e diuretici.",
+                "Chiama l'internista di guardia."
+              ],
+              "schede": [
+                "iponatriemia"
+              ]
+            },
+            {
+              "sotto": 135,
+              "stato": "stop",
+              "titolo": "Sodio basso, lieve",
+              "azioni": [
+                "Ha sintomi? Leggi l'elenco nella scheda: contano più del numero.",
+                "Controlla liquidi in vena e diuretici.",
+                "Ripeti l'esame."
+              ],
+              "schede": [
+                "iponatriemia"
+              ]
+            },
+            {
+              "sotto": 146,
+              "stato": "no",
+              "titolo": "Sodio normale",
+              "azioni": [
+                "Nessuna correzione necessaria.",
+                "Se il valore non torna con il paziente, ripeti il prelievo."
+              ]
+            },
+            {
+              "sotto": 150,
+              "stato": "stop",
+              "titolo": "Sodio alto, lieve",
+              "azioni": [
+                "Di solito manca acqua: beve? Ha febbre o diarrea?",
+                "Ripeti l'esame."
+              ],
+              "schede": [
+                "ipernatriemia"
+              ]
+            },
+            {
+              "sotto": 160,
+              "stato": "stop",
+              "titolo": "Sodio alto, moderato",
+              "azioni": [
+                "Chiama l'internista di guardia.",
+                "Correggi piano: vedi i limiti nella scheda."
+              ],
+              "schede": [
+                "ipernatriemia"
+              ]
+            },
+            {
+              "stato": "si",
+              "titolo": "Sodio molto alto (160 o più)",
+              "azioni": [
+                "Chiama subito l'internista, o il rianimatore se è confuso o sonnolento.",
+                "Non correggere in fretta: rischio di edema cerebrale."
+              ],
+              "schede": [
+                "ipernatriemia"
+              ]
+            }
+          ]
+        },
+        {
+          "nome": "Potassio (K)",
+          "unita": [
+            { "nome": "mmol/L (uguale a mEq/L)", "perMmol": 1 }
+          ],
+          "minimo": 1.5,
+          "massimo": 10,
+          "fasce": [
+            {
+              "sotto": 2.5,
+              "stato": "si",
+              "titolo": "Potassio molto basso (sotto 2,5)",
+              "azioni": [
+                "ECG adesso e monitor.",
+                "Chiama il rianimatore o il cardiologo.",
+                "Controlla il magnesio. Potassio in vena solo diluito, mai in bolo."
+              ],
+              "schede": [
+                "ipokaliemia"
+              ]
+            },
+            {
+              "sotto": 3.0,
+              "stato": "stop",
+              "titolo": "Potassio basso, moderato",
+              "azioni": [
+                "ECG. Se è alterato, trattalo come grave.",
+                "Controlla il magnesio e i farmaci.",
+                "Chiama l'internista di guardia."
+              ],
+              "schede": [
+                "ipokaliemia"
+              ]
+            },
+            {
+              "sotto": 3.5,
+              "stato": "stop",
+              "titolo": "Potassio basso, lieve",
+              "azioni": [
+                "Potassio per bocca, se possibile.",
+                "Controlla il magnesio e i diuretici."
+              ],
+              "schede": [
+                "ipokaliemia"
+              ]
+            },
+            {
+              "sotto": 5.1,
+              "stato": "no",
+              "titolo": "Potassio normale",
+              "azioni": [
+                "Nessuna correzione necessaria.",
+                "Se il valore non torna con il paziente, ripeti il prelievo."
+              ]
+            },
+            {
+              "sotto": 5.5,
+              "stato": "stop",
+              "titolo": "Potassio al limite alto",
+              "azioni": [
+                "Il campione può essere emolizzato: ripeti il prelievo.",
+                "Controlla funzione renale e farmaci."
+              ],
+              "schede": [
+                "iperkaliemia"
+              ]
+            },
+            {
+              "sotto": 6.0,
+              "stato": "stop",
+              "titolo": "Potassio alto, lieve",
+              "azioni": [
+                "Sospendi potassio e farmaci che lo aumentano.",
+                "Controlla la funzione renale e ripeti l'esame."
+              ],
+              "schede": [
+                "iperkaliemia"
+              ]
+            },
+            {
+              "sotto": 6.5,
+              "stato": "si",
+              "titolo": "Potassio alto, moderato (6,0-6,4)",
+              "azioni": [
+                "ECG adesso. Se è alterato o sta male: emergenza, chiama il rianimatore.",
+                "Chiama il nefrologo o l'internista di guardia."
+              ],
+              "schede": [
+                "iperkaliemia"
+              ]
+            },
+            {
+              "stato": "si",
+              "titolo": "Potassio molto alto (6,5 o più)",
+              "azioni": [
+                "Emergenza: chiama subito il rianimatore e il nefrologo.",
+                "ECG adesso e monitor.",
+                "Apri la scheda: prima si protegge il cuore."
+              ],
+              "schede": [
+                "iperkaliemia"
+              ]
+            }
+          ]
+        },
+        {
+          "nome": "Calcio totale (Ca)",
+          "unita": [
+            { "nome": "mg/dL", "perMmol": 4.008 },
+            { "nome": "mmol/L", "perMmol": 1 }
+          ],
+          "albumina": true,
+          "minimo": 1,
+          "massimo": 5,
+          "fasce": [
+            {
+              "sotto": 1.9,
+              "stato": "si",
+              "titolo": "Calcio molto basso (sotto 1,9 mmol/L)",
+              "azioni": [
+                "ECG adesso.",
+                "Spasmi, convulsioni o difficoltà a respirare: chiama subito il rianimatore.",
+                "Chiama l'internista. Controlla il magnesio."
+              ],
+              "schede": [
+                "ipocalcemia"
+              ]
+            },
+            {
+              "sotto": 2.2,
+              "stato": "stop",
+              "titolo": "Calcio basso",
+              "azioni": [
+                "Se ci sono formicolii o crampi, trattalo come grave.",
+                "Se l'albumina è bassa, correggi il valore: può essere normale.",
+                "Controlla il magnesio."
+              ],
+              "schede": [
+                "ipocalcemia"
+              ]
+            },
+            {
+              "sotto": 2.61,
+              "stato": "no",
+              "titolo": "Calcio normale",
+              "azioni": [
+                "Nessuna correzione necessaria.",
+                "Se il valore non torna con il paziente, ripeti il prelievo."
+              ]
+            },
+            {
+              "sotto": 3.0,
+              "stato": "stop",
+              "titolo": "Calcio alto",
+              "azioni": [
+                "Ripeti l'esame con l'albumina.",
+                "Pensa a tumore o paratiroidi.",
+                "Avvisa l'internista."
+              ],
+              "schede": [
+                "ipercalcemia"
+              ]
+            },
+            {
+              "sotto": 3.501,
+              "stato": "si",
+              "titolo": "Calcio alto, da trattare presto",
+              "azioni": [
+                "Chiama l'internista o l'endocrinologo.",
+                "ECG e funzione renale.",
+                "Reidratazione: vedi la scheda."
+              ],
+              "schede": [
+                "ipercalcemia"
+              ]
+            },
+            {
+              "stato": "si",
+              "titolo": "Calcio molto alto (sopra 3,5 mmol/L)",
+              "azioni": [
+                "Emergenza: chiama subito l'internista, o il rianimatore se è confuso.",
+                "ECG adesso e monitor."
+              ],
+              "schede": [
+                "ipercalcemia"
+              ]
+            }
+          ]
+        },
+        {
+          "nome": "Magnesio (Mg)",
+          "unita": [
+            { "nome": "mg/dL", "perMmol": 2.431 },
+            { "nome": "mmol/L", "perMmol": 1 }
+          ],
+          "minimo": 0.1,
+          "massimo": 5,
+          "fasce": [
+            {
+              "sotto": 0.5,
+              "stato": "si",
+              "titolo": "Magnesio molto basso (sotto 0,5 mmol/L)",
+              "azioni": [
+                "ECG e monitor.",
+                "Convulsioni o aritmie: chiama subito il rianimatore.",
+                "Chiama l'internista. Controlla potassio e calcio."
+              ],
+              "schede": [
+                "ipomagnesiemia"
+              ]
+            },
+            {
+              "sotto": 0.7,
+              "stato": "stop",
+              "titolo": "Magnesio basso",
+              "azioni": [
+                "Magnesio per bocca. Se ha sintomi, trattalo come grave.",
+                "Controlla potassio e calcio."
+              ],
+              "schede": [
+                "ipomagnesiemia"
+              ]
+            },
+            {
+              "sotto": 1.1,
+              "stato": "no",
+              "titolo": "Magnesio normale",
+              "azioni": [
+                "Nessuna correzione necessaria.",
+                "Se il valore non torna con il paziente, ripeti il prelievo."
+              ]
+            },
+            {
+              "stato": "stop",
+              "titolo": "Magnesio alto",
+              "azioni": [
+                "Sospendi magnesio, antiacidi e lassativi che lo contengono.",
+                "Controlla la funzione renale.",
+                "Chiama l'internista o il nefrologo: non c'è ancora una scheda dedicata."
+              ]
+            }
+          ]
+        },
+        {
+          "nome": "Fosfato o fosforo (P)",
+          "unita": [
+            { "nome": "mg/dL", "perMmol": 3.097 },
+            { "nome": "mmol/L", "perMmol": 1 }
+          ],
+          "minimo": 0.05,
+          "massimo": 6,
+          "fasce": [
+            {
+              "sotto": 0.3,
+              "stato": "si",
+              "titolo": "Fosfato molto basso (sotto 0,3 mmol/L)",
+              "azioni": [
+                "Respira a fatica o è molto debole? Chiama subito il rianimatore.",
+                "Chiama l'internista: serve fosfato in vena, con controllo stretto."
+              ],
+              "schede": [
+                "ipofosfatemia"
+              ]
+            },
+            {
+              "sotto": 0.8,
+              "stato": "stop",
+              "titolo": "Fosfato basso",
+              "azioni": [
+                "Ha mangiato poco nei giorni scorsi? Pensa alla rialimentazione.",
+                "Controlla potassio e magnesio."
+              ],
+              "schede": [
+                "ipofosfatemia"
+              ]
+            },
+            {
+              "sotto": 1.5,
+              "stato": "no",
+              "titolo": "Fosfato normale",
+              "azioni": [
+                "Nessuna correzione necessaria.",
+                "Se il valore non torna con il paziente, ripeti il prelievo."
+              ]
+            },
+            {
+              "stato": "stop",
+              "titolo": "Fosfato alto",
+              "azioni": [
+                "Controlla la funzione renale e il calcio.",
+                "Chiama l'internista o il nefrologo: non c'è ancora una scheda dedicata."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Vale solo per l'adulto e per il calcio totale, non per quello ionizzato dell'emogasanalisi."
+    ],
+    "daVerificare": [
+      "Limiti normali di calcio, magnesio e fosfato, e limite alto del potassio: valori generali. Contano quelli scritti sul referto del tuo laboratorio.",
+      "Correzione del calcio per l'albumina: formula comune (0,8 mg/dL per ogni g/dL di albumina sotto 4), fonte da aggiungere."
+    ],
+    "fonti": [
+      { "testo": "Emergency management of severe and moderately severely symptomatic hyponatraemia in adult patients. Society for Endocrinology, 2022.", "url": "https://www.endocrinology.org/media/xhrhxhxm/emergency-management-of-severe-and-moderately-severely-symptomatic-hyponatraemia-in-adult-patients-2022.pdf", "consultata": true },
+      { "testo": "Hypernatraemia guidelines. NHS Highland.", "url": "https://www.rightdecisions.scot.nhs.uk/tam-treatments-and-medicines-nhs-highland/adult-therapeutic-guidelines/fluid-and-electrolytes/hypernatraemia-guidelines/", "consultata": true },
+      { "testo": "Management of Hyperkalaemia in Adults. UK Kidney Association, aggiornamento luglio 2026 (letta in parte).", "url": "https://www.ukkidney.org/sites/default/files/documents/FINAL%20VERSION%20-%20UKKA%20CLINICAL%20PRACTICE%20GUIDELINE%20-%20MANAGEMENT%20OF%20HYPERKALAEMIA%20IN%20ADULTS%20-%20UPDATED%20JULY%202026_0.pdf", "consultata": true },
+      { "testo": "Hypokalaemia. NHS Specialist Pharmacy Service (estratto).", "url": "https://sps.nhs.uk/articles/hypokalaemia/", "consultata": true },
+      { "testo": "Emergency Endocrine Guidance: Acute Hypocalcaemia. Society for Endocrinology, copia di Gloucestershire Hospitals.", "url": "https://gloshospitals.nhs.uk/media/documents/Emergency_Guidance_Acute_Hypocalcaemia_in_Adults.pdf", "consultata": true },
+      { "testo": "Walsh J, Gittoes N, Selby P. Emergency management of acute hypercalcaemia in adult patients. Society for Endocrinology. Endocr Connect. 2016;5(5):G9-G11.", "url": "https://www.endocrinology.org/media/4277/emergency-guidance_acute-hypercalcaemia-in-adults.pdf", "consultata": true },
+      { "testo": "Treating acute hypomagnesaemia in adults. NHS Specialist Pharmacy Service (estratto).", "url": "https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/", "consultata": true },
+      { "testo": "Hypophosphataemia guidelines. NHS Highland (estratto).", "url": "https://www.rightdecisions.scot.nhs.uk/tam-treatments-and-medicines-nhs-highland/adult-therapeutic-guidelines/fluid-and-electrolytes/treatment-of-low-electrolytes-guidelines/hypophosphataemia-guidelines/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
     "id": "insulina",
     "titolo": "Schema iniziale di insulina",
     "nomeBreve": "Insulina",
@@ -115,6 +705,148 @@
       { "testo": "Umpierrez GE, et al. Schema basal-bolus per pazienti non critici, Endocrine Society 2012: tabella (dosi per kg, età e filtrato renale).", "url": "https://academic.oup.com/view-large/97184088", "consultata": true },
       { "testo": "Management of Hyperglycemia in Hospitalized Adult Patients in Non-Critical Care Settings. Endocrine Society, 2022 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9653018", "consultata": true },
       { "testo": "La gestione del paziente adulto con diabete o con iperglicemia ricoverato in setting clinico non critico. SIMI, AMD, SID e altri. SNLG, 2023 (letta in parte).", "url": "https://www.iss.it/documents/20126/8331678/LG-222_SIMI-et-al_Diabete-in-setting-non-critico", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "wells-ep",
+    "titolo": "Punteggio di Wells: embolia polmonare",
+    "nomeBreve": "Wells: embolia polmonare",
+    "inBreve": "Serve la TC o basta il D-dimero?",
+    "categoria": "Punteggio",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "EP",
+      "TEV",
+      "angio-TC",
+      "D-dimero"
+    ],
+    "definizione": "Stima quanto è probabile un'embolia polmonare e quale esame fare.",
+    "punteggio": {
+      "nome": "Wells",
+      "titolo": "Rispondi a ogni domanda",
+      "voci": [
+        { "nome": "Segni di trombosi venosa: gamba gonfia e dolore alla palpazione delle vene profonde?", "punti": 3 },
+        { "nome": "L'embolia polmonare è più probabile di ogni altra diagnosi?", "punti": 3 },
+        { "nome": "Polso sopra 100?", "punti": 1.5 },
+        { "nome": "A letto da più di 3 giorni, o operato nelle ultime 4 settimane?", "punti": 1.5 },
+        { "nome": "Ha già avuto una trombosi o un'embolia?", "punti": 1.5 },
+        { "nome": "Sangue con la tosse?", "punti": 1 },
+        { "nome": "Tumore in cura, curato negli ultimi 6 mesi o in fase palliativa?", "punti": 1 }
+      ],
+      "esiti": [
+        {
+          "fino": 4,
+          "stato": "stop",
+          "titolo": "embolia poco probabile",
+          "azioni": [
+            "D-dimero: se è positivo, angio-TC polmonare.",
+            "Dopo un intervento o una frattura il D-dimero è spesso alto comunque: decidi con lo specialista se è utile.",
+            "Chiama l'internista di guardia, se il sospetto resta."
+          ],
+          "schede": [
+            "embolia-polmonare-tvp"
+          ]
+        },
+        {
+          "fino": 99,
+          "stato": "si",
+          "titolo": "embolia probabile",
+          "azioni": [
+            "Angio-TC polmonare immediata.",
+            "Chiama l'internista di guardia.",
+            "Se la TC tarda, decidi con lui l'anticoagulante. Avvisa prima l'ortopedico, se è operato o fratturato."
+          ],
+          "schede": [
+            "embolia-polmonare-tvp"
+          ]
+        }
+      ]
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Se il paziente è instabile non calcolare: chiama il rianimatore."
+    ],
+    "daVerificare": [
+      "Dopo un intervento o una frattura il D-dimero è spesso alto comunque: decidi con lo specialista se è utile."
+    ],
+    "fonti": [
+      { "testo": "Two-level Wells score tables. NHS Dorset, dalle linee guida NICE.", "url": "https://nhsdorset.nhs.uk/Downloads/aboutus/finance/03_CVDS_0036%20Community%20DVT/03_CVDS_0036%20Appendix%20C%20Wells%20Score%20Tables.pdf", "consultata": true },
+      { "testo": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158). NICE, schema visivo e raccomandazioni (estratti).", "url": "https://www.nice.org.uk/guidance/ng158", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "wells-tvp",
+    "titolo": "Punteggio di Wells: trombosi venosa",
+    "nomeBreve": "Wells: trombosi venosa",
+    "inBreve": "Serve l'ecografia o basta il D-dimero?",
+    "categoria": "Punteggio",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "TVP",
+      "TEV",
+      "ecografia",
+      "polpaccio"
+    ],
+    "definizione": "Stima quanto è probabile una trombosi venosa profonda della gamba e quale esame fare.",
+    "punteggio": {
+      "nome": "Wells",
+      "titolo": "Rispondi a ogni domanda",
+      "voci": [
+        { "nome": "Tumore in cura, curato negli ultimi 6 mesi o in fase palliativa?", "punti": 1 },
+        { "nome": "Paralisi, debolezza o gesso recente a una gamba?", "punti": 1 },
+        { "nome": "A letto da 3 giorni o più, o intervento importante nelle ultime 12 settimane?", "punti": 1 },
+        { "nome": "Dolore lungo le vene profonde?", "punti": 1 },
+        { "nome": "Tutta la gamba gonfia?", "punti": 1 },
+        { "nome": "Polpaccio più grande dell'altro di almeno 3 cm?", "punti": 1 },
+        { "nome": "Edema che lascia il segno del dito, solo su quella gamba?", "punti": 1 },
+        { "nome": "Vene superficiali visibili, non varicose?", "punti": 1 },
+        { "nome": "Ha già avuto una trombosi venosa?", "punti": 1 },
+        { "nome": "Un'altra diagnosi è almeno altrettanto probabile?", "punti": -2 }
+      ],
+      "esiti": [
+        {
+          "fino": 1,
+          "stato": "stop",
+          "titolo": "trombosi poco probabile",
+          "azioni": [
+            "D-dimero, con risultato entro 4 ore: se è positivo, ecografia.",
+            "Dopo un intervento o una frattura il D-dimero è spesso alto comunque: decidi con lo specialista se è utile."
+          ],
+          "schede": [
+            "embolia-polmonare-tvp"
+          ]
+        },
+        {
+          "fino": 99,
+          "stato": "si",
+          "titolo": "trombosi probabile",
+          "azioni": [
+            "Ecografia delle vene prossimali entro 4 ore.",
+            "Chiama l'internista di guardia.",
+            "Se l'ecografia tarda, decidi con lui l'anticoagulante. Avvisa prima l'ortopedico, se è operato o fratturato."
+          ],
+          "schede": [
+            "embolia-polmonare-tvp"
+          ]
+        }
+      ]
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Dopo un intervento o una frattura il D-dimero è spesso alto comunque: decidi con lo specialista se è utile."
+    ],
+    "fonti": [
+      { "testo": "Two-level Wells score tables. NHS Dorset, dalle linee guida NICE.", "url": "https://nhsdorset.nhs.uk/Downloads/aboutus/finance/03_CVDS_0036%20Community%20DVT/03_CVDS_0036%20Appendix%20C%20Wells%20Score%20Tables.pdf", "consultata": true },
+      { "testo": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158). NICE, schema visivo e raccomandazioni (estratti).", "url": "https://www.nice.org.uk/guidance/ng158", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."

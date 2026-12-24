@@ -6,6 +6,8 @@ Il formato JSON non ammette commenti, quindi la spiegazione dei campi è qui.
 
 | File | Sezione del sito |
 |---|---|
+| `percorsi.json` | Percorsi di PS |
+| `sintomi.json` | Che cosa succede? (pagina Reparto) |
 | `emergenze.json` | Emergenze |
 | `elettroliti.json` | Elettroliti |
 | `anatomia.json` | Anatomia radiologica |
@@ -65,7 +67,18 @@ I tre esiti sono `seSi`, `seNo` e `seEscluso`.
 
 **`dosePediatrica`**: per ogni farmaco `mgKg` (mg per kg), `massimo` (mg, mai superato), `quando` e `ripetizione`. Facoltativi: `mgMl` (concentrazione massima), `mgMinuto` (velocità massima) e `minutiMinimi`.
 
-**`flusso`**: passaggi di un'emergenza, con `titolo`, `urgente` (`true` o `false`), `punti` e `rami` (coppie `se` e `allora`).
+**`flusso`**: passaggi di un'emergenza, con `titolo`, `urgente` (`true` o `false`), `punti`, `rami` (coppie `se` e `allora`) e `schede` (codici delle schede da collegare). Nel passaggio «Chi chiamare» i numeri di telefono compaiono da soli.
+
+**`albero`**: domande guidate, una alla volta.
+- `inizio`: il nome del primo nodo.
+- `nodi`: ogni nodo ha `domanda`, `elenco` (facoltativo) e `opzioni`. Ogni opzione ha `testo` e una sola destinazione: `vai` (un altro nodo) oppure `esito`.
+- `esiti`: ogni risultato ha `titolo`, `azioni`, `schede` e `stato`: `si` rosso, `stop` giallo, `no` blu.
+
+**`punteggio`**: `voci` con i loro `punti` (oppure `opzioni`, se le risposte non sono Sì e No) ed `esiti` in ordine crescente. `fino` è il punteggio più alto di quella fascia.
+
+**`esami`**: per ogni esame `unita` (`perMmol` = quanto vale 1 mmol/L in quell'unità), `minimo` e `massimo` accettati in mmol/L, e `fasce` in ordine crescente. `sotto` è il limite superiore, escluso.
+
+I numeri di telefono non si scrivono in questi file, che sono pubblici: si inseriscono nella pagina «Numeri di telefono» e restano nel browser.
 
 ## Regole di scrittura
 

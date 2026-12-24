@@ -1,9 +1,9 @@
-// STRUMENTI.JS: le parti interattive (percorsi, regole con domande, convertitore).
+// STRUMENTI.JS: le parti interattive (percorsi, domande guidate, punteggi, calcoli).
 
 // ===== 1. PERCORSO DI EMERGENZA =====
 
-// Crea l'elenco numerato dei passaggi.
-function creaFlusso(passi) {
+// Crea l'elenco dei passaggi. Con "spuntabili" ogni passaggio ha la casella "Fatto".
+function creaFlusso(passi, spuntabili) {
   const elenco = crea("ol", "", "flusso");           // elenco ordinato
   passi.forEach((p) => {                             // per ogni passaggio
     const li = crea("li", "", p.urgente ? "passo urgente" : "passo"); // rosso se urgente
@@ -16,6 +16,16 @@ function creaFlusso(passi) {
       rami.append(ramo);                             // la aggiunge alle altre
     });
     if (rami.children.length > 0) li.append(rami);   // le mette nel passaggio, se ce ne sono
+    if (p.schede) li.append(creaCollegamenti(p.schede)); // collegamenti ad altre schede (vedi app.js)
+    if (p.titolo.startsWith("Chi chiamare")) li.append(creaChiamate((p.punti || []).join(" "))); // numeri di telefono (vedi app.js)
+    if (spuntabili) {                                // casella "Fatto"
+      const label = crea("label", "", "fatto");      // l'etichetta
+      const casella = crea("input");                 // la casella
+      casella.type = "checkbox";                     // si può spuntare
+      casella.addEventListener("change", () => li.classList.toggle("completato", casella.checked)); // attenua il passaggio
+      label.append(casella, "Fatto");                // casella e testo
+      li.append(label);                              // la aggiunge
+    }
     elenco.append(li);                               // aggiunge il passaggio
   });
   return elenco;                                     // restituisce il percorso
@@ -26,8 +36,8 @@ function creaFlusso(passi) {
 
 let numeroGruppi = 0; // serve a dare un nome diverso a ogni domanda
 
-// Crea una domanda con i pulsanti Sì e No.
-function creaDomanda(testo, alCambio) {
+// Crea una domanda con i suoi pulsanti. Se non indichi le opzioni, sono Sì e No.
+function creaDomanda(testo, alCambio, opzioni = ["Sì", "No"]) {
   const nome = "domanda-" + (numeroGruppi += 1);     // nome unico: collega tra loro Sì e No
   const gruppo = crea("div", "", "domanda");         // contenitore
   gruppo.setAttribute("role", "radiogroup");         // spiega ai lettori di schermo che è una scelta
@@ -35,7 +45,7 @@ function creaDomanda(testo, alCambio) {
   etichetta.id = nome;                               // serve per collegarla al gruppo
   gruppo.setAttribute("aria-labelledby", nome);      // la collega
   const risposte = crea("div", "", "risposte");      // contenitore dei pulsanti
-  ["Sì", "No"].forEach((r) => {                      // per ogni risposta
+  opzioni.forEach((r) => {                           // per ogni risposta
     const label = crea("label");                     // il pulsante
     const input = crea("input");                     // il cerchietto
     input.type = "radio";                            // scelta singola
@@ -369,5 +379,198 @@ function creaDosePediatrica(dati) {
     calcola();                                       // messaggio iniziale
   }
   disegna();                                         // primo disegno
+  return riquadro;                                   // restituisce il riquadro
+}
+
+
+// ===== 7. DOMANDE GUIDATE, UNA ALLA VOLTA =====
+// I dati sono un "albero": ogni nodo ha una domanda, ogni risposta porta
+// a un altro nodo ("vai") oppure a un risultato ("esito").
+
+// Crea il riquadro del risultato.
+function creaRisultato(esito) {
+  const parti = [creaEsito(esito.titolo, esito.stato)]; // il titolo colorato
+  if (esito.azioni) {                                // cosa fare, in ordine
+    const elenco = crea("ol", "", "azioni");         // elenco numerato
+    esito.azioni.forEach((a) => elenco.append(crea("li", a))); // un punto per azione
+    parti.push(elenco);                              // lo aggiunge
+  }
+  parti.push(creaChiamate([esito.titolo, ...(esito.azioni || [])].join(" "))); // i numeri da chiamare
+  if (esito.schede) parti.push(creaCollegamenti(esito.schede)); // le schede da aprire
+  return parti;                                      // restituisce le parti
+}
+
+// Crea il riquadro con le domande guidate.
+function creaAlbero(dati) {
+  const riquadro = crea("section", "", "blocco strumento albero"); // il riquadro
+  let strada = [];                                   // le risposte date: [nodo, risposta]
+
+  // Mostra il nodo o il risultato in cui ci troviamo.
+  function mostra(spostaLettura) {
+    let nodo = dati.nodi[dati.inizio];               // si parte dal primo nodo
+    let esito = null;                                // ancora nessun risultato
+    const fatte = crea("ol", "", "strada");          // riepilogo delle risposte
+    strada.forEach(([domanda, opzione]) => {         // per ogni risposta data
+      const riga = crea("li", domanda + " ");        // la domanda
+      riga.append(crea("strong", opzione.testo));    // la risposta
+      fatte.append(riga);                            // la aggiunge
+      if (opzione.esito) esito = dati.esiti[opzione.esito]; // è un risultato
+      else nodo = dati.nodi[opzione.vai];            // oppure il nodo successivo
+    });
+
+    const parti = [];                                // gli elementi da mostrare
+    if (strada.length > 0) parti.push(fatte);        // prima il riepilogo
+    if (esito) {                                     // se siamo arrivati in fondo
+      parti.push(...creaRisultato(esito));           // il risultato
+    } else {                                         // altrimenti la domanda
+      parti.push(crea("h2", nodo.domanda));          // il testo
+      if (nodo.elenco) parti.push(creaElenco(nodo.elenco)); // le voci da controllare
+      const scelte = crea("div", "", "scelte");      // i pulsanti grandi
+      nodo.opzioni.forEach((o) => {                  // per ogni risposta possibile
+        const pulsante = crea("button", o.testo, "scelta"); // il pulsante
+        pulsante.type = "button";                    // un pulsante semplice
+        pulsante.addEventListener("click", () => {   // al clic:
+          strada.push([nodo.domanda, o]);            // ricorda la risposta
+          mostra(true);                              // e va avanti
+        });
+        scelte.append(pulsante);                     // lo aggiunge
+      });
+      parti.push(scelte);                            // i pulsanti
+    }
+
+    if (strada.length > 0) {                         // se hai già risposto a qualcosa
+      const comandi = crea("div", "", "comandi");    // i comandi in fondo
+      const indietro = crea("button", "Torna indietro", "pulsante chiaro"); // corregge l'ultima risposta
+      indietro.type = "button";
+      indietro.addEventListener("click", () => { strada.pop(); mostra(true); }); // toglie l'ultima
+      const daCapo = crea("button", "Ricomincia", "pulsante chiaro"); // riparte
+      daCapo.type = "button";
+      daCapo.addEventListener("click", () => { strada = []; mostra(true); }); // le toglie tutte
+      comandi.append(indietro, daCapo);              // li mette insieme
+      parti.push(comandi);                           // li aggiunge
+    }
+    riquadro.replaceChildren(...parti);              // sostituisce il contenuto
+    if (spostaLettura) {                             // dopo un clic
+      const punto = riquadro.querySelector("h2, .esito"); // la nuova domanda o il risultato
+      punto.tabIndex = -1;                           // permette di spostarci la lettura
+      punto.focus({ preventScroll: true });          // i lettori di schermo la leggono
+      const alto = riquadro.getBoundingClientRect().top; // dove si trova il riquadro
+      if (alto < 0) window.scrollBy(0, alto - 16);   // se è uscito dallo schermo, torna su
+    }
+  }
+  mostra(false);                                     // prima domanda
+  return riquadro;                                   // restituisce il riquadro
+}
+
+
+// ===== 8. PUNTEGGI =====
+
+// Somma i punti e sceglie il risultato. "scelte" contiene l'opzione scelta per ogni voce.
+function calcolaPunteggio(dati, scelte) {
+  const totale = scelte.reduce((somma, o) => somma + o.punti, 0); // la somma
+  const rosso = dati.rosso && scelte.some((o) => o.punti === 3); // una voce da sola vale 3 punti?
+  const fascia = dati.esiti.find((e) => totale <= e.fino); // la prima fascia che contiene il totale
+  const usaRosso = rosso && totale < dati.rosso.finoA; // con totale basso conta la voce rossa
+  return { totale, esito: usaRosso ? dati.rosso : fascia }; // totale e risultato
+}
+
+// Crea il riquadro di un punteggio.
+function creaPunteggio(dati) {
+  const riquadro = crea("section", "", "blocco strumento"); // il riquadro
+  function disegna() {                               // disegna (o ridisegna) tutto
+    const scelte = dati.voci.map(() => null);        // nessuna risposta all'inizio
+    let escluso;                                     // risposta alla domanda iniziale, se c'è
+    const risultato = crea("div");                   // spazio per il risultato
+    risultato.setAttribute("aria-live", "polite");   // letto quando cambia
+    const mostra = (...elementi) => risultato.replaceChildren(...elementi); // sostituisce il risultato
+
+    // Ricalcola a ogni risposta.
+    function calcola() {
+      if (escluso === "Sì") return mostra(creaEsito(dati.esclusione.seSi, "stop")); // punteggio non adatto
+      const mancano = scelte.filter((s) => s === null).length + (dati.esclusione && !escluso ? 1 : 0); // risposte che mancano
+      if (mancano > 0) return mostra(creaEsito(mancano === 1 ? "Manca 1 risposta." : "Mancano " + mancano + " risposte.", "")); // lo dice
+      const { totale, esito } = calcolaPunteggio(dati, scelte); // il calcolo
+      return mostra(...creaRisultato({ ...esito, titolo: dati.nome + " " + scriviNumero(totale) + ": " + esito.titolo })); // totale e cosa fare
+    }
+
+    const domande = dati.voci.map((v, i) => {        // crea le voci
+      const opzioni = v.opzioni || [{ testo: "Sì", punti: v.punti }, { testo: "No", punti: 0 }]; // Sì e No, se non indicato
+      return creaDomanda(v.nome, (r) => {            // la domanda
+        scelte[i] = opzioni.find((o) => o.testo === r); // ricorda l'opzione scelta
+        calcola();                                   // e ricalcola
+      }, opzioni.map((o) => o.testo));
+    });
+    if (dati.esclusione) domande.unshift(creaDomanda(dati.esclusione.testo, (r) => { escluso = r; calcola(); })); // la domanda iniziale
+    const azzera = crea("button", "Azzera", "pulsante"); // per un altro paziente
+    azzera.type = "button";                          // un pulsante semplice
+    azzera.addEventListener("click", () => { disegna(); riquadro.querySelector("input").focus(); }); // ricomincia
+    riquadro.replaceChildren(crea("h2", dati.titolo), ...domande, risultato, azzera); // compone il riquadro
+    calcola();                                       // messaggio iniziale
+  }
+  disegna();                                         // primo disegno
+  return riquadro;                                   // restituisce il riquadro
+}
+
+
+// ===== 9. ESAMI DEL SANGUE =====
+
+// Trova la fascia di un valore già espresso in mmol/L.
+const trovaFascia = (esame, valore) => esame.fasce.find((f) => f.sotto === undefined || valore < f.sotto);
+
+// Crea il riquadro che interpreta un esame.
+function creaEsami(dati) {
+  const riquadro = crea("section", "", "blocco strumento"); // il riquadro
+  const opzione = (testo, valore) => {               // crea una voce di menu
+    const voce = crea("option", testo);              // il testo
+    voce.value = valore;                             // il valore
+    return voce;
+  };
+  const menuEsame = crea("select");                  // menu degli esami
+  menuEsame.append(opzione("Scegli l'esame", ""), ...dati.esami.map((e, i) => opzione(e.nome, String(i)))); // le voci
+  const menuUnita = crea("select");                  // menu delle unità di misura
+  const valore = creaCampoPeso();                    // campo del valore
+  const albumina = creaCampoPeso();                  // campo dell'albumina, solo per il calcio
+  const etichettaAlbumina = creaEtichetta("Albumina in g/dL (vuoto se il calcio è già corretto)", albumina); // la sua etichetta
+  const campi = crea("div", "", "campi");            // contenitore
+  campi.append(creaEtichetta("Esame", menuEsame), creaEtichetta("Valore", valore), creaEtichetta("Unità scritta sul referto", menuUnita), etichettaAlbumina); // i campi
+  const risultato = crea("div");                     // spazio per il risultato
+  risultato.setAttribute("aria-live", "polite");     // letto quando cambia
+  const mostra = (...elementi) => risultato.replaceChildren(...elementi); // sostituisce il risultato
+
+  // Riempie il menu delle unità quando cambia l'esame.
+  function cambiaEsame() {
+    const esame = dati.esami[menuEsame.value];       // l'esame scelto
+    const unita = esame ? esame.unita : [];          // le sue unità
+    menuUnita.replaceChildren(...(unita.length === 1 ? [] : [opzione("Scegli l'unità", "")]), ...unita.map((u, i) => opzione(u.nome, String(i)))); // nessuna scelta automatica se sono due
+    etichettaAlbumina.hidden = !(esame && esame.albumina); // l'albumina serve solo per il calcio
+    valore.value = "";                               // valore da riscrivere
+    albumina.value = "";                             // anche l'albumina
+    calcola();                                       // aggiorna
+  }
+
+  // Ricalcola a ogni modifica.
+  function calcola() {
+    const esame = dati.esami[menuEsame.value];       // l'esame scelto
+    const unita = esame && menuUnita.value !== "" ? esame.unita[Number(menuUnita.value)] : null; // l'unità scelta
+    if (!esame || !unita || valore.value.trim() === "") return mostra(creaEsito("Scegli l'esame, scrivi il valore e scegli l'unità del referto.", "")); // manca qualcosa
+    const letto = leggiNumero(valore.value);         // legge il numero
+    if (Number.isNaN(letto)) return mostra(creaEsito("Scrivi solo un numero, per esempio 3,2.", "stop")); // non è un numero
+    let mmol = letto / unita.perMmol;                // lo porta in mmol/L
+    let nota = "";                                   // spiegazione della correzione
+    if (mmol < esame.minimo || mmol > esame.massimo) return mostra(creaEsito("Valore impossibile con questa unità: ricontrolla il numero e l'unità sul referto.", "stop")); // blocco di sicurezza
+    if (esame.albumina && albumina.value.trim() !== "") { // calcio da correggere
+      const alb = leggiNumero(albumina.value);       // legge l'albumina
+      if (Number.isNaN(alb) || alb < 1 || alb > 6) return mostra(creaEsito("Albumina fuori intervallo: scrivila in g/dL, per esempio 3,2.", "stop")); // blocco di sicurezza
+      mmol += 0.2 * (4 - alb);                       // 0,2 mmol/L per ogni g/dL sotto 4
+      nota = "Calcio corretto per l'albumina: " + mmol.toLocaleString("it-IT", { maximumFractionDigits: 2 }) + " mmol/L. "; // lo scrive
+    }
+    const fascia = trovaFascia(esame, Math.round(mmol * 100) / 100); // trova la fascia
+    return mostra(...creaRisultato({ ...fascia, titolo: nota + fascia.titolo })); // la mostra
+  }
+
+  menuEsame.addEventListener("change", cambiaEsame); // cambia esame
+  [menuUnita, valore, albumina].forEach((c) => c.addEventListener("input", calcola)); // ricalcola
+  riquadro.append(crea("h2", dati.titolo), campi, risultato); // compone il riquadro
+  cambiaEsame();                                     // stato iniziale
   return riquadro;                                   // restituisce il riquadro
 }

@@ -1,5 +1,127 @@
 [
   {
+    "id": "canadian-cspine",
+    "titolo": "Regola canadese per il collo (Canadian C-Spine)",
+    "nomeBreve": "Trauma al collo",
+    "inBreve": "Serve l'imaging? Si può togliere il collare?",
+    "categoria": "Regola decisionale",
+    "distretto": "Colonna",
+    "paroleChiave": [
+      "collare",
+      "rachide cervicale",
+      "TC del collo",
+      "C-spine",
+      "collo"
+    ],
+    "definizione": "Decide se serve l'imaging del rachide cervicale dopo un trauma, in un paziente sveglio e stabile.",
+    "accuratezza": [
+      { "studio": "Stiell 2001, studio originale", "sensibilita": "100% (98-100)", "specificita": "42,5% (40-44)" }
+    ],
+    "albero": {
+      "inizio": "esclusi",
+      "nodi": {
+        "esclusi": {
+          "domanda": "C'è almeno una di queste condizioni?",
+          "elenco": [
+            "Non è del tutto sveglio e lucido (GCS sotto 15).",
+            "Pressione o respiro instabili.",
+            "Ha meno di 16 anni, o è in gravidanza.",
+            "Paralisi, o ferita penetrante.",
+            "Malattia della colonna già nota o intervento al collo.",
+            "Trauma di più di 48 ore fa."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "nonapplicabile" },
+            { "testo": "No", "vai": "rischio" }
+          ]
+        },
+        "rischio": {
+          "domanda": "C'è almeno uno di questi fattori ad alto rischio?",
+          "elenco": [
+            "65 anni o più.",
+            "Formicolio a braccia o gambe.",
+            "Caduta da 1 metro o più, o da 5 gradini.",
+            "Colpo sulla testa lungo l'asse del collo, per esempio un tuffo.",
+            "Incidente ad alta velocità, con ribaltamento o sbalzo dal veicolo.",
+            "Incidente in moto o in bicicletta."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "imaging" },
+            { "testo": "No", "vai": "basso" }
+          ]
+        },
+        "basso": {
+          "domanda": "C'è almeno uno di questi fattori favorevoli?",
+          "elenco": [
+            "Tamponamento semplice.",
+            "È seduto in pronto soccorso.",
+            "Ha camminato dopo il trauma.",
+            "Il dolore è comparso più tardi, non subito.",
+            "Nessun dolore toccando le vertebre al centro del collo."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "vai": "ruota" },
+            { "testo": "No", "esito": "imaging" }
+          ]
+        },
+        "ruota": {
+          "domanda": "Riesce a ruotare da solo la testa di 45° a destra e a sinistra, anche se fa male?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "noimaging" },
+            { "testo": "No", "esito": "imaging" }
+          ]
+        }
+      },
+      "esiti": {
+        "nonapplicabile": {
+          "stato": "stop",
+          "titolo": "La regola non si può usare",
+          "azioni": [
+            "Lascia il collare.",
+            "Decidi l'imaging con il medico responsabile."
+          ]
+        },
+        "imaging": {
+          "stato": "si",
+          "titolo": "Serve l'imaging del collo",
+          "azioni": [
+            "Lascia il collare.",
+            "Chiedi TC o radiografia, secondo il protocollo.",
+            "Se trovi una frattura o un deficit, chiama l'ortopedico o il chirurgo vertebrale."
+          ]
+        },
+        "noimaging": {
+          "stato": "no",
+          "titolo": "Imaging non necessario secondo la regola",
+          "azioni": [
+            "Il collare si può togliere.",
+            "Spiega di tornare se compaiono formicolii, debolezza o dolore che aumenta."
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [
+      "Nello studio originale la regola ha trovato tutte le 151 lesioni importanti (sensibilità 100%, intervallo 98-100%)."
+    ],
+    "limiti": [
+      "Nel dubbio lascia il collare e chiedi l'imaging."
+    ],
+    "daVerificare": [
+      "Elenco dei meccanismi pericolosi: letto solo in parte nelle fonti, completato con conoscenze generali.",
+      "Scelta tra radiografia e TC: seguire il protocollo locale.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Stiell IG, et al. The Canadian C-Spine Rule for radiography in alert and stable trauma patients. JAMA. 2001;286(15):1841 (riassunto).", "url": "https://jamanetwork.com/journals/jama/article-abstract/194296", "consultata": true },
+      { "testo": "A Pragmatic Evaluation of the Canadian C-Spine Rule by Paramedics, protocollo (criteri di inclusione ed esclusione).", "url": "https://cdn.clinicaltrials.gov/large-docs/66/NCT02786966/Prot_SAP_000.pdf", "consultata": true },
+      { "testo": "Canadian C-spine rules. Radiopaedia (estratto).", "url": "https://radiopaedia.org/articles/canadian-c-spine-rules-3?lang=gb", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
     "id": "ottawa-caviglia",
     "titolo": "Regole di Ottawa: caviglia e piede",
     "nomeBreve": "Ottawa caviglia e piede",
@@ -121,6 +243,121 @@
       { "testo": "Diagnostic Accuracy of Ottawa Knee Rule for Diagnosis of Fracture in Patients with Knee Trauma. Arch Acad Emerg Med. 2023;11(1):e30 (riassunto).", "url": "https://distantreader.org/stacks/journals/aaem/aaem-1934.pdf", "consultata": true },
       { "testo": "The Ottawa knee rules. Australian Family Physician, aprile 2012 (estratto).", "url": "https://www.racgp.org.au/afp/2012/april/the-ottawa-knee-rules", "consultata": true },
       { "testo": "Bachmann LM, et al. The accuracy of the Ottawa knee rule to rule out knee fractures. Ann Intern Med. 2004;140(2):121-124. PMID 14734335 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/14734335/", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "tetano",
+    "titolo": "Tetano: serve il vaccino?",
+    "nomeBreve": "Tetano",
+    "inBreve": "Vaccino e immunoglobuline dopo una ferita",
+    "categoria": "Regola decisionale",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "antitetanica",
+      "ferita",
+      "vaccino",
+      "immunoglobuline",
+      "richiamo"
+    ],
+    "definizione": "Decide se dopo una ferita servono il vaccino antitetanico e le immunoglobuline.",
+    "albero": {
+      "inizio": "difese",
+      "nodi": {
+        "difese": {
+          "domanda": "Ha un'infezione da HIV o difese immunitarie molto basse, e la ferita è sporca?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "entrambi" },
+            { "testo": "No", "vai": "ferita" }
+          ]
+        },
+        "ferita": {
+          "domanda": "La ferita è a rischio? Basta uno di questi.",
+          "elenco": [
+            "Sporca di terra, feci o saliva.",
+            "Profonda, da punta o da schiacciamento.",
+            "Frattura esposta.",
+            "Tessuti morti, ustione o congelamento."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "vai": "dosiR" },
+            { "testo": "No", "vai": "dosiP" }
+          ]
+        },
+        "dosiR": {
+          "domanda": "Ha fatto almeno 3 dosi di vaccino nella vita? Se non lo sa, rispondi No.",
+          "opzioni": [
+            { "testo": "Sì", "vai": "anniR" },
+            { "testo": "No", "esito": "entrambi" }
+          ]
+        },
+        "dosiP": {
+          "domanda": "Ha fatto almeno 3 dosi di vaccino nella vita? Se non lo sa, rispondi No.",
+          "opzioni": [
+            { "testo": "Sì", "vai": "anniP" },
+            { "testo": "No", "esito": "vaccino" }
+          ]
+        },
+        "anniR": {
+          "domanda": "Quanti anni sono passati dall'ultima dose?",
+          "opzioni": [
+            { "testo": "Meno di 5", "esito": "niente" },
+            { "testo": "5 o più, o non lo sa", "esito": "vaccino" }
+          ]
+        },
+        "anniP": {
+          "domanda": "Quanti anni sono passati dall'ultima dose?",
+          "opzioni": [
+            { "testo": "Meno di 10", "esito": "niente" },
+            { "testo": "10 o più, o non lo sa", "esito": "vaccino" }
+          ]
+        }
+      },
+      "esiti": {
+        "entrambi": {
+          "stato": "si",
+          "titolo": "Vaccino e immunoglobuline",
+          "azioni": [
+            "Vaccino antitetanico.",
+            "Immunoglobuline antitetaniche: di solito 250 UI intramuscolo. Controlla la scheda tecnica.",
+            "Due punti di iniezione diversi, due siringhe.",
+            "Pulisci bene la ferita. Scrivi dose, lotto e sede.",
+            "Se non ha completato il ciclo, spiega come farlo."
+          ]
+        },
+        "vaccino": {
+          "stato": "stop",
+          "titolo": "Solo vaccino",
+          "azioni": [
+            "Una dose di vaccino antitetanico.",
+            "Pulisci bene la ferita. Scrivi dose, lotto e sede.",
+            "Se non ha completato il ciclo, spiega come farlo."
+          ]
+        },
+        "niente": {
+          "stato": "no",
+          "titolo": "Non serve nulla per il tetano",
+          "azioni": [
+            "La copertura è sufficiente.",
+            "Pulisci bene la ferita e scrivi la data dell'ultimo vaccino."
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Per i bambini il tipo di vaccino dipende dall'età: chiedi al pediatra."
+    ],
+    "daVerificare": [
+      "Indicazioni statunitensi: alcune schede tecniche italiane usano 10 anni anche per le ferite a rischio. Confrontare con il protocollo e con il Ministero della Salute.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Profilassi del tetano nel trattamento di routine delle ferite. Manuale MSD, versione italiana, dalle indicazioni CDC 2025.", "url": "https://www.msdmanuals.com/it/professionale/multimedia/table/profilassi-del-tetano-nel-trattamento-di-routine-delle-ferite", "consultata": true },
+      { "testo": "Tetanus Gamma, posologia. Codifa (estratto: 250 UI, fino a 500 UI in casi particolari).", "url": "https://www.codifa.it/farmaci/t/tetanus-gamma-immunoglobulina-umana-antitetanica-immunoglobuline-specifiche", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."

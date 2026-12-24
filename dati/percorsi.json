@@ -1,0 +1,824 @@
+[
+  {
+    "id": "frattura-esposta",
+    "titolo": "Frattura esposta",
+    "categoria": "Percorso di PS",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "Gustilo",
+      "osso esposto",
+      "ferita",
+      "antibiotico",
+      "lavaggio",
+      "fotografia"
+    ],
+    "definizione": "Frattura con una ferita che comunica con l'esterno. Nelle prime ore contano antibiotico, allineamento e protezione della ferita.",
+    "flusso": [
+      {
+        "titolo": "Subito",
+        "urgente": true,
+        "punti": [
+          "Se sanguina: pressione diretta.",
+          "Controlla polsi, sensibilità e movimento. Scrivi l'ora.",
+          "Antibiotico in vena il prima possibile, al più tardi entro 1 ora dal trauma.",
+          "Verifica la copertura per il tetano."
+        ],
+        "schede": [
+          "tetano",
+          "antibiotico-pediatrico"
+        ]
+      },
+      {
+        "titolo": "La ferita",
+        "urgente": false,
+        "punti": [
+          "Togli solo lo sporco grossolano.",
+          "Fotografala con lo strumento autorizzato dall'ospedale, non con il telefono personale.",
+          "Copri con garza bagnata di fisiologica e una pellicola.",
+          "Non lavarla in pronto soccorso: il lavaggio si fa in sala operatoria."
+        ]
+      },
+      {
+        "titolo": "L'arto",
+        "urgente": false,
+        "punti": [
+          "Riallinea e immobilizza con una stecca.",
+          "Ricontrolla polsi e nervi dopo la manovra e scrivi il risultato.",
+          "Radiografie, poi TC se serve."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico di guardia, subito.",
+          "Chirurgo plastico, per la copertura.",
+          "Chirurgo vascolare, se il polso è assente o diverso dall'altro lato."
+        ],
+        "schede": [
+          "lesione-vascolare"
+        ]
+      },
+      {
+        "titolo": "Quando va operata",
+        "urgente": false,
+        "rami": [
+          { "se": "Contaminazione grave (terra, acqua, liquami) o lesione vascolare", "allora": "Subito." },
+          { "se": "Trauma ad alta energia", "allora": "Entro 12 ore." },
+          { "se": "Tutte le altre", "allora": "Entro 24 ore." }
+        ]
+      },
+      {
+        "titolo": "Mentre aspetti la sala",
+        "urgente": false,
+        "punti": [
+          "Ricontrolla l'arto: la frattura esposta non esclude la sindrome compartimentale."
+        ],
+        "schede": [
+          "sindrome-compartimentale",
+          "gustilo-anderson"
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Lo standard riguarda ossa lunghe, retropiede e mesopiede. Per mano, polso, avampiede e dita valgono principi simili."
+    ],
+    "daVerificare": [
+      "Antibiotico e dose nell'adulto: seguire il protocollo locale, non sono inseriti.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOAST: Open Fractures. British Orthopaedic Association, dicembre 2017.", "url": "https://www.boa.ac.uk/resource/boast-4-pdf.html", "consultata": true },
+      { "testo": "Open fractures. South East Scotland Major Trauma Guidelines (estratto: tempi).", "url": "https://www.rightdecisions.scot.nhs.uk/south-east-scotland-major-trauma-guidelines/orthopaedicsplastics/open-fractures", "consultata": true },
+      { "testo": "Profilassi del tetano nel trattamento di routine delle ferite. Manuale MSD, versione italiana.", "url": "https://www.msdmanuals.com/it/professionale/multimedia/table/profilassi-del-tetano-nel-trattamento-di-routine-delle-ferite", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "lussazione-spalla",
+    "titolo": "Lussazione anteriore di spalla",
+    "categoria": "Percorso di PS",
+    "distretto": "Spalla",
+    "paroleChiave": [
+      "spalla lussata",
+      "riduzione",
+      "nervo ascellare",
+      "Bankart",
+      "tutore"
+    ],
+    "definizione": "La testa dell'omero esce in avanti dalla glena. È anteriore in circa 95 casi su 100.",
+    "flusso": [
+      {
+        "titolo": "Prima della manovra",
+        "urgente": true,
+        "punti": [
+          "Controlla il polso radiale.",
+          "Controlla la sensibilità sopra il deltoide (nervo ascellare) e il movimento di mano e polso. Scrivilo.",
+          "Radiografia in due proiezioni, compresa l'ascellare o una alternativa."
+        ]
+      },
+      {
+        "titolo": "Decisione",
+        "urgente": false,
+        "rami": [
+          { "se": "C'è una frattura, o la spalla è bloccata da giorni", "allora": "Non ridurre da solo: chiama l'ortopedico e valuta la TC." },
+          { "se": "Il braccio è freddo o senza polso", "allora": "Emergenza: chiama subito ortopedico e chirurgo vascolare." },
+          { "se": "Lussazione senza fratture", "allora": "Riduzione con anestesia locale nell'articolazione o sedazione, da parte di chi è capace di farla." }
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": false,
+        "punti": [
+          "Ortopedico di guardia, se c'è frattura, deficit dei nervi o la riduzione non riesce.",
+          "Rianimatore o anestesista, per la sedazione."
+        ]
+      },
+      {
+        "titolo": "Dopo la manovra",
+        "urgente": false,
+        "punti": [
+          "Tutore.",
+          "Nuova radiografia: conferma la riduzione e cerca una frattura del bordo della glena.",
+          "Ricontrolla polso e sensibilità e scrivilo."
+        ],
+        "schede": [
+          "dimissione-gesso"
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Manovra di riduzione, durata del tutore e controllo ambulatoriale: non inseriti, decide l'ortopedico.",
+      "Passaggi senza una fonte dedicata: buona pratica generale, da controllare con un medico esperto.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Shoulder Dislocations, Emergency Department. Royal Children's Hospital Melbourne (estratto).", "url": "https://www.rch.org.au/clinicalguide/guideline_index/fractures/Shoulder_Dislocations_-_Emergency_Department/", "consultata": true },
+      { "testo": "Shoulder Dislocations. MSD Manual, Professional Edition (estratto).", "url": "https://www.msdmanuals.com/professional/injuries-poisoning/dislocations/shoulder-dislocations", "consultata": true },
+      { "testo": "Traumatic anterior shoulder dislocation, revisione narrativa. PMC10331046 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10331046", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "sovracondiloidea-bambino",
+    "titolo": "Frattura sovracondiloidea di omero nel bambino",
+    "categoria": "Percorso di PS",
+    "distretto": "Gomito",
+    "paroleChiave": [
+      "bambino",
+      "gomito",
+      "Gartland",
+      "polso radiale",
+      "interosseo anteriore",
+      "mano rosa"
+    ],
+    "definizione": "È la frattura di gomito più comune nel bambino. Se è scomposta può danneggiare arteria e nervi.",
+    "flusso": [
+      {
+        "titolo": "Cosa valutare, e scrivere",
+        "urgente": true,
+        "punti": [
+          "Polso radiale e tempo di riempimento capillare delle dita.",
+          "Nervo radiale: estende polso e pollice.",
+          "Nervo mediano, con l'interosseo anteriore: fa il segno OK con pollice e indice.",
+          "Nervo ulnare: allarga le dita.",
+          "Cute: ferite o pelle tesa sull'osso."
+        ]
+      },
+      {
+        "titolo": "È urgente se c'è almeno uno di questi",
+        "urgente": true,
+        "punti": [
+          "Polso radiale assente.",
+          "Mano o dita mal perfuse.",
+          "Frattura esposta.",
+          "Cute a rischio."
+        ],
+        "schede": [
+          "lesione-vascolare",
+          "sindrome-compartimentale"
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico di guardia, per tutte le fratture scomposte. Subito, se è urgente.",
+          "Pediatra, secondo il protocollo."
+        ]
+      },
+      {
+        "titolo": "Quando va operata",
+        "urgente": false,
+        "rami": [
+          { "se": "Se c'è un segno di urgenza", "allora": "Subito, anche di notte. Scrivi il motivo." },
+          { "se": "Se è scomposta, senza segni di urgenza", "allora": "Il giorno stesso del trauma. Di notte non è necessario." }
+        ]
+      },
+      {
+        "titolo": "Mentre aspetti",
+        "urgente": false,
+        "punti": [
+          "Controlla l'analgesia e ripeti l'esame di polso e nervi.",
+          "Dolore che aumenta: pensa alla sindrome compartimentale."
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Come controllare l'interosseo anteriore (segno OK): conoscenza generale, non dalla fonte citata.",
+      "Farmaci per il dolore nel bambino: non inseriti, seguire il protocollo.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOAST: Supracondylar Fractures of the Humerus in Children. British Orthopaedic Association, ottobre 2020.", "url": "https://boa.ac.uk/resource/boast-11-pdf.html", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "frattura-polso",
+    "titolo": "Frattura di polso (radio distale)",
+    "categoria": "Percorso di PS",
+    "distretto": "Polso e mano",
+    "paroleChiave": [
+      "Colles",
+      "Smith",
+      "radio distale",
+      "gesso",
+      "blocco di Bier"
+    ],
+    "definizione": "Frattura del radio vicino al polso nell'adulto, spesso dopo una caduta sulla mano.",
+    "flusso": [
+      {
+        "titolo": "Cosa valutare, e scrivere",
+        "urgente": false,
+        "punti": [
+          "Meccanismo del trauma.",
+          "Cute: ferite?",
+          "Circolazione e sensibilità della mano, in particolare pollice, indice e medio (nervo mediano).",
+          "Radiografia del polso in due proiezioni, frontale e laterale."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico di guardia, subito, se è esposta, se la mano è addormentata o fredda, o se la deformità è importante."
+        ],
+        "schede": [
+          "frattura-esposta"
+        ]
+      },
+      {
+        "titolo": "Scomposta: va ridotta?",
+        "urgente": false,
+        "rami": [
+          { "se": "Meno di 65 anni", "allora": "L'ortopedico valuta riduzione e intervento: contano gradino articolare, inclinazione e accorciamento." },
+          { "se": "65 anni o più, spostata verso il dorso", "allora": "Si può scegliere il trattamento senza intervento, se non c'è deformità importante o deficit dei nervi." },
+          { "se": "Spostata verso il palmo", "allora": "È instabile: l'ortopedico valuta l'intervento con placca." }
+        ]
+      },
+      {
+        "titolo": "Riduzione e gesso",
+        "urgente": false,
+        "punti": [
+          "Se va ridotta, è raccomandata un'anestesia regionale fatta da chi è addestrato.",
+          "Gesso con polso in posizione neutra: evita la flessione forzata.",
+          "Dopo il gesso ricontrolla circolazione e sensibilità."
+        ]
+      },
+      {
+        "titolo": "Tempi",
+        "urgente": false,
+        "punti": [
+          "Ambulatorio fratture entro 72 ore.",
+          "Se va operata: entro 72 ore se è articolare, entro una settimana se non lo è."
+        ],
+        "schede": [
+          "dimissione-gesso"
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Vale per l'adulto: nel bambino le indicazioni sono diverse."
+    ],
+    "daVerificare": [
+      "Deficit del nervo mediano: la scelta di chiamare subito è buona pratica generale.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOAST: The Management of Distal Radial Fractures. British Orthopaedic Association, dicembre 2017.", "url": "https://www.boa.ac.uk/resource/boast-16-pdf.html", "consultata": true },
+      { "testo": "Fractures (non-complex): recommendations (NG38). NICE (estratto).", "url": "https://nice.org.uk/guidance/NG38/chapter/recommendations", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "frattura-femore",
+    "titolo": "Sospetta frattura di femore prossimale",
+    "categoria": "Percorso di PS",
+    "distretto": "Anca",
+    "paroleChiave": [
+      "collo del femore",
+      "pertrocanterica",
+      "anziano",
+      "caduta",
+      "48 ore",
+      "anca"
+    ],
+    "definizione": "Frattura dell'anca, quasi sempre in un anziano caduto. L'intervento va fatto presto: entro 48 ore.",
+    "flusso": [
+      {
+        "titolo": "Quando sospettarla",
+        "urgente": false,
+        "punti": [
+          "Dolore all'inguine o all'anca dopo una caduta.",
+          "Non riesce a caricare.",
+          "Gamba accorciata e ruotata verso l'esterno. Se è composta può mancare."
+        ]
+      },
+      {
+        "titolo": "Subito",
+        "urgente": true,
+        "punti": [
+          "Tratta il dolore senza aspettare la radiografia.",
+          "Controlla polsi, sensibilità e cute di talloni e sacro.",
+          "Perché è caduto? Pensa a sincope, infezione, farmaci.",
+          "Quanto tempo è rimasto a terra?"
+        ]
+      },
+      {
+        "titolo": "Esami",
+        "urgente": false,
+        "punti": [
+          "Radiografia del bacino e laterale dell'anca.",
+          "ECG, emocromo, funzione renale, elettroliti, coagulazione, gruppo sanguigno.",
+          "Chiedi quali anticoagulanti o antiaggreganti prende e l'ora dell'ultima dose."
+        ]
+      },
+      {
+        "titolo": "Radiografia negativa, ma non riesce a caricare",
+        "urgente": true,
+        "punti": [
+          "Non mandarlo a casa: può esserci una frattura non visibile. Chiedi all'ortopedico una risonanza o una TC."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": false,
+        "punti": [
+          "Ortopedico di guardia, per il ricovero.",
+          "Anestesista, per il blocco nervoso e la preparazione.",
+          "Internista o geriatra, se è instabile o ha più malattie."
+        ]
+      },
+      {
+        "titolo": "Obiettivo",
+        "urgente": false,
+        "punti": [
+          "Intervento entro 48 ore. Se qualcosa lo ritarda, scrivi che cosa e chi deve risolverlo."
+        ],
+        "schede": [
+          "garden",
+          "pauwels"
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Analgesia, blocco nervoso ed esami: buona pratica generale. Le linee guida SIOT e NICE non sono state lette per intero.",
+      "Scelta di risonanza o TC con radiografia negativa: da confrontare con la linea guida.",
+      "Gestione degli anticoagulanti prima dell'intervento: non inserita, seguire il protocollo.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Frattura del femore prossimale nell'anziano. Policlinico San Matteo, 2023 (estratto: intervento entro 48 ore).", "url": "https://www.sanmatteo.org/site/home/area-comunicazione/calendario/documento19747.html", "consultata": true },
+      { "testo": "Linee guida SIOT 2022 sulla frattura del femore prossimale nell'anziano.", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "trauma-ginocchio",
+    "titolo": "Trauma di ginocchio",
+    "categoria": "Percorso di PS",
+    "distretto": "Ginocchio",
+    "paroleChiave": [
+      "ginocchio gonfio",
+      "lussazione di ginocchio",
+      "piatto tibiale",
+      "crociato",
+      "menisco"
+    ],
+    "definizione": "Prima escludi ciò che mette in pericolo la gamba, poi decidi se serve la radiografia.",
+    "flusso": [
+      {
+        "titolo": "Prima di tutto",
+        "urgente": true,
+        "punti": [
+          "Deformità, o ginocchio che si muove in tutte le direzioni: pensa a una lussazione, anche se è già rientrata da sola.",
+          "Polsi del piede, sempre confrontati con l'altro lato. Scrivi l'ora.",
+          "Forza e sensibilità del piede (nervo peroneo)."
+        ],
+        "schede": [
+          "lesione-vascolare"
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico e chirurgo vascolare, subito, se il polso è assente o diverso dall'altro lato."
+        ]
+      },
+      {
+        "titolo": "Serve la radiografia?",
+        "urgente": false,
+        "punti": [
+          "Rispondi alla regola di Ottawa."
+        ],
+        "schede": [
+          "ottawa-ginocchio"
+        ]
+      },
+      {
+        "titolo": "Dopo la radiografia",
+        "urgente": false,
+        "rami": [
+          { "se": "Frattura", "allora": "Chiama l'ortopedico. Se è scomposta sul piatto tibiale, sorveglia polsi e compartimenti." },
+          { "se": "Nessuna frattura", "allora": "Esamina i legamenti, se il dolore lo permette. Altrimenti va rivisto dopo qualche giorno." }
+        ],
+        "schede": [
+          "schatzker",
+          "lachman"
+        ]
+      },
+      {
+        "titolo": "Ginocchio caldo e gonfio senza trauma",
+        "urgente": false,
+        "punti": [
+          "Pensa a un'infezione."
+        ],
+        "schede": [
+          "infezione-articolare"
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Trattamento e tempi di controllo delle lesioni di legamenti e menischi: non inseriti.",
+      "Passaggi senza una fonte dedicata: buona pratica generale, da controllare con un medico esperto.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Diagnosis and management of arterial injuries associated with musculoskeletal trauma. British Orthopaedic Association, giugno 2026.", "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html", "consultata": true },
+      { "testo": "Diagnostic Accuracy of Ottawa Knee Rule for Diagnosis of Fracture in Patients with Knee Trauma. Arch Acad Emerg Med. 2023;11(1):e30 (riassunto).", "url": "https://distantreader.org/stacks/journals/aaem/aaem-1934.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "frattura-caviglia",
+    "titolo": "Trauma di caviglia",
+    "categoria": "Percorso di PS",
+    "distretto": "Caviglia e piede",
+    "paroleChiave": [
+      "malleolo",
+      "distorsione",
+      "lussazione",
+      "Maisonneuve",
+      "Weber"
+    ],
+    "definizione": "Se la caviglia è deformata, riduzione e stecca vengono prima di tutto il resto.",
+    "flusso": [
+      {
+        "titolo": "Guarda la caviglia",
+        "urgente": true,
+        "rami": [
+          { "se": "È deformata", "allora": "Riduci e metti la stecca con urgenza. Radiografia prima, ma solo se non fa perdere tempo." },
+          { "se": "C'è una ferita", "allora": "Trattala come frattura esposta." },
+          { "se": "Non è deformata", "allora": "Usa la regola di Ottawa per decidere la radiografia." }
+        ],
+        "schede": [
+          "frattura-esposta",
+          "ottawa-caviglia"
+        ]
+      },
+      {
+        "titolo": "Cosa valutare, e scrivere",
+        "urgente": false,
+        "punti": [
+          "Meccanismo, cute, circolazione e sensibilità.",
+          "Diabete, neuropatia, malattia vascolare, fumo: cambiano il trattamento.",
+          "Dolore alto sul perone: serve la radiografia di tutta la gamba (frattura di Maisonneuve)."
+        ]
+      },
+      {
+        "titolo": "Radiografie",
+        "urgente": false,
+        "punti": [
+          "Laterale vera e proiezione del mortaio, centrate sulla caviglia."
+        ]
+      },
+      {
+        "titolo": "Dopo una riduzione",
+        "urgente": false,
+        "punti": [
+          "Ricontrolla circolazione e sensibilità.",
+          "Nuova radiografia: la riduzione deve essere buona prima che lasci il pronto soccorso."
+        ]
+      },
+      {
+        "titolo": "Chi chiamare",
+        "urgente": true,
+        "punti": [
+          "Ortopedico di guardia, se è deformata, esposta o instabile."
+        ]
+      },
+      {
+        "titolo": "È stabile?",
+        "urgente": false,
+        "rami": [
+          { "se": "Stabile", "allora": "Analgesia, tutore e carico secondo il dolore." },
+          { "se": "Dubbio", "allora": "Controllo entro 2 settimane con nuova radiografia, sotto carico se possibile." },
+          { "se": "Instabile, meno di 60 anni", "allora": "Intervento il giorno stesso o quello dopo, nella maggior parte dei casi." },
+          { "se": "Instabile, oltre 60 anni", "allora": "Decide l'ortopedico: intervento o gesso modellato, se la riduzione tiene." }
+        ],
+        "schede": [
+          "weber",
+          "dimissione-gesso"
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Lo standard vale per fratture chiuse nell'adulto. Non riguarda fratture del pilone, fratture esposte e bambini."
+    ],
+    "daVerificare": [
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOAST: The Management of Ankle Fractures. British Orthopaedic Association, agosto 2016.", "url": "https://www.boa.ac.uk/resource/boast-12-pdf.html", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "mal-di-schiena",
+    "titolo": "Mal di schiena in pronto soccorso",
+    "categoria": "Percorso di PS",
+    "distretto": "Colonna",
+    "paroleChiave": [
+      "lombalgia",
+      "sciatica",
+      "segnali di allarme",
+      "cauda equina",
+      "spondilodiscite",
+      "metastasi",
+      "aneurisma"
+    ],
+    "definizione": "Quasi sempre passa da solo. Le domande servono a trovare i pochi casi pericolosi.",
+    "albero": {
+      "inizio": "stabile",
+      "nodi": {
+        "stabile": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Pressione bassa, svenimento o pallore.",
+            "Dolore improvviso e violento, o massa che pulsa nell'addome."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "aorta" },
+            { "testo": "No", "vai": "cauda" }
+          ]
+        },
+        "cauda": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Non riesce a urinare, o perde urine o feci.",
+            "Sensibilità ridotta tra le cosce, sui genitali o intorno all'ano.",
+            "Sciatica o debolezza a entrambe le gambe.",
+            "Debolezza importante o che peggiora."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "cauda" },
+            { "testo": "No", "vai": "infezione" }
+          ]
+        },
+        "infezione": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Febbre.",
+            "Difese immunitarie basse, o droghe in vena.",
+            "Infezione recente o infiltrazione alla schiena."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "infezione" },
+            { "testo": "No", "vai": "tumore" }
+          ]
+        },
+        "tumore": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Ha o ha avuto un tumore.",
+            "Ha perso peso senza motivo.",
+            "Dolore forte di notte, che non passa a riposo."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "tumore" },
+            { "testo": "No", "vai": "frattura" }
+          ]
+        },
+        "frattura": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Trauma importante.",
+            "Anche una piccola caduta, se è anziano o ha l'osteoporosi.",
+            "Prende cortisone da molto tempo."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "frattura" },
+            { "testo": "No", "esito": "comune" }
+          ]
+        }
+      },
+      "esiti": {
+        "aorta": {
+          "stato": "si",
+          "titolo": "Possibile emergenza vascolare",
+          "azioni": [
+            "Chiama subito il rianimatore e il chirurgo vascolare.",
+            "Monitor, due accessi venosi, gruppo sanguigno.",
+            "Imaging urgente dell'aorta."
+          ]
+        },
+        "cauda": {
+          "stato": "si",
+          "titolo": "Sospetta cauda equina",
+          "azioni": [
+            "Chiama subito l'ortopedico o il chirurgo vertebrale.",
+            "Risonanza in emergenza, idealmente entro 4 ore dall'arrivo. La TC non la sostituisce.",
+            "Scrivi forza, sensibilità perineale e funzione della vescica."
+          ],
+          "schede": [
+            "deficit-neurologico"
+          ]
+        },
+        "infezione": {
+          "stato": "si",
+          "titolo": "Sospetta infezione della colonna",
+          "azioni": [
+            "Emocromo, proteina C reattiva, emocolture.",
+            "Risonanza urgente della colonna.",
+            "Chiama l'ortopedico o il chirurgo vertebrale. Se è stabile, colture prima degli antibiotici."
+          ]
+        },
+        "tumore": {
+          "stato": "si",
+          "titolo": "Sospetta metastasi o frattura patologica",
+          "azioni": [
+            "Esame neurologico completo.",
+            "Risonanza: urgente se ci sono deficit.",
+            "Chiama l'ortopedico. Controlla anche il calcio."
+          ],
+          "schede": [
+            "ipercalcemia"
+          ]
+        },
+        "frattura": {
+          "stato": "stop",
+          "titolo": "Cerca una frattura",
+          "azioni": [
+            "Fallo stare fermo finché non hai le immagini.",
+            "Radiografia o TC della colonna.",
+            "Chiama l'ortopedico, se c'è una frattura o un deficit."
+          ]
+        },
+        "comune": {
+          "stato": "no",
+          "titolo": "Nessun segnale di allarme tra quelli chiesti",
+          "azioni": [
+            "Di regola non servono radiografie.",
+            "Analgesia, e invito a muoversi appena possibile.",
+            "Spiega di tornare subito se non urina, se perde sensibilità tra le cosce, se la gamba perde forza o se compare febbre."
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "I segnali di allarme non sono perfetti: molti tumori della colonna non ne hanno nessuno. Se il quadro non convince, chiedi un parere."
+    ],
+    "daVerificare": [
+      "Esami da chiedere in ogni situazione e segni di aneurisma: in parte buona pratica generale.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Warning signs (red flags) for specific spinal causes of low back pain, tabella 1. Dtsch Arztebl Int. 2016;113(13):223-234.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4857557/table/T1", "consultata": true },
+      { "testo": "Segnali di allarme secondo l'American College of Radiology, tabella 2, PMC7529135 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7529135", "consultata": true },
+      { "testo": "Re-evaluating Red Flags for Back Pain. American College of Emergency Physicians, 2022 (estratto).", "url": "https://www.acep.org/sportsmedicine/newsroom/newsroom-articles/august2022/re-evaluating-red-flags-for-back-pain", "consultata": true },
+      { "testo": "Cauda equina syndrome. British Association of Urological Surgeons (estratto).", "url": "https://www.baus.org.uk/trainees/cauda_equina_syndrome.aspx", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "dimissione-gesso",
+    "titolo": "Dimissione con gesso o tutore",
+    "categoria": "Percorso di PS",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "gesso",
+      "stecca",
+      "tutore",
+      "trombosi",
+      "istruzioni",
+      "casa"
+    ],
+    "definizione": "Controlli e istruzioni prima che il paziente torni a casa con un arto immobilizzato.",
+    "flusso": [
+      {
+        "titolo": "Dopo aver messo il gesso",
+        "urgente": true,
+        "punti": [
+          "Ricontrolla dita: colore, calore, sensibilità, movimento. Scrivilo.",
+          "Se aumenta il dolore o compare formicolio: apri il gesso fino alla cute."
+        ],
+        "schede": [
+          "sindrome-compartimentale"
+        ]
+      },
+      {
+        "titolo": "Gamba immobilizzata: rischio di trombosi",
+        "urgente": false,
+        "punti": [
+          "Valutalo e scrivilo per tutti, dai 16 anni in su.",
+          "Chiedi: trombosi precedenti, tumore, pillola o gravidanza, obesità, età, può caricare?",
+          "Se il rischio supera quello di sanguinamento, profilassi secondo il protocollo."
+        ]
+      },
+      {
+        "titolo": "Spiega di tornare subito se",
+        "urgente": true,
+        "punti": [
+          "Il dolore aumenta e non passa con i farmaci.",
+          "Le dita diventano fredde, bianche, blu o addormentate.",
+          "La gamba si gonfia, manca il fiato o c'è dolore al petto.",
+          "Il gesso si rompe, si bagna o stringe."
+        ]
+      },
+      {
+        "titolo": "Consegna per iscritto",
+        "urgente": false,
+        "punti": [
+          "Data del controllo.",
+          "Se può caricare e come tenere l'arto.",
+          "Un numero da chiamare."
+        ]
+      }
+    ],
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [],
+    "daVerificare": [
+      "Farmaco, dose e durata della profilassi della trombosi: seguire il protocollo locale.",
+      "Consigli su arto sollevato e gesso asciutto: buona pratica generale.",
+      "Protocollo del proprio pronto soccorso: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Peripheral Nerve Injury. British Orthopaedic Association, dicembre 2021 (estratto).", "url": "https://www.boa.ac.uk/resource/boast-peripheral-nerve-injury.html", "consultata": true },
+      { "testo": "Venous thromboembolism in adults, quality statement 2: lower limb immobilisation (QS201). NICE, 2021.", "url": "https://www.nice.org.uk/guidance/qs201/chapter/quality-statement-2-venous-thromboembolism-risk-assessment-for-people-with-lower-limb", "consultata": true },
+      { "testo": "Temporary lower limb immobilisation and venous thromboembolism. PMC6951266 (estratto).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6951266", "consultata": true },
+      { "testo": "BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities. British Orthopaedic Association, aggiornamento luglio 2025.", "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]

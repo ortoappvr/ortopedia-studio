@@ -38,8 +38,7 @@
         "urgente": true,
         "punti": [
           "Ortopedico di guardia, subito: non aspettare la rivalutazione.",
-          "Un chirurgo esperto, in grado di decidere.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Un chirurgo esperto, in grado di decidere."
         ]
       },
       {
@@ -125,8 +124,7 @@
         "urgente": true,
         "punti": [
           "Ortopedico e chirurgo vascolare (o plastico), insieme e di persona.",
-          "Rianimatore, se il paziente è instabile.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Rianimatore, se il paziente è instabile."
         ]
       },
       {
@@ -209,8 +207,7 @@
         "urgente": true,
         "punti": [
           "Rianimatore, ortopedico e centro trasfusionale.",
-          "Chirurgo vascolare o radiologo interventista, secondo la sede.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Chirurgo vascolare o radiologo interventista, secondo la sede."
         ]
       },
       {
@@ -292,8 +289,7 @@
         "punti": [
           "Rianimatore, subito, se c'è ipotensione, sincope o ipossia grave.",
           "Medico internista o cardiologo di guardia.",
-          "Ortopedico, prima di anticoagulare un paziente operato o fratturato da poco: va valutato il rischio di sanguinamento.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Ortopedico, prima di anticoagulare un paziente operato o fratturato da poco: va valutato il rischio di sanguinamento."
         ]
       },
       {
@@ -302,6 +298,9 @@
         "rami": [
           { "se": "Wells oltre 4 punti: probabile", "allora": "Angio-TC polmonare immediata. Se non si può fare subito, anticoagulazione provvisoria nell'attesa, salvo controindicazioni." },
           { "se": "Wells fino a 4 punti: poco probabile", "allora": "D-dimero. Se è positivo, angio-TC polmonare." }
+        ],
+        "schede": [
+          "wells-ep"
         ]
       },
       {
@@ -310,6 +309,9 @@
         "rami": [
           { "se": "Wells 2 punti o più: probabile", "allora": "Ecografia delle vene prossimali entro 4 ore. Se non è possibile, anticoagulazione provvisoria ed ecografia entro 24 ore." },
           { "se": "Wells fino a 1 punto: poco probabile", "allora": "D-dimero, con risultato entro 4 ore. Se è positivo, ecografia." }
+        ],
+        "schede": [
+          "wells-tvp"
         ]
       }
     ],
@@ -321,12 +323,12 @@
     ],
     "daVerificare": [
       "D-dimero dopo un intervento o una frattura: spesso è alto comunque. Decidere con gli specialisti se è utile in reparto.",
-      "Punteggio di Wells: qui ci sono solo le soglie. Le singole voci vanno prese dalla linea guida.",
       "Embolia polmonare con instabilità emodinamica (trombolisi e alternative): indicazioni non inserite, decidono gli specialisti.",
       "Farmaco, dose e momento dell'anticoagulazione: seguire il protocollo locale."
     ],
     "fonti": [
-      { "testo": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158). NICE, schema visivo e raccomandazioni (estratti).", "url": "https://www.nice.org.uk/guidance/ng158", "consultata": true }
+      { "testo": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158). NICE, schema visivo e raccomandazioni (estratti).", "url": "https://www.nice.org.uk/guidance/ng158", "consultata": true },
+      { "testo": "Two-level Wells score tables. NHS Dorset, dalle linee guida NICE.", "url": "https://nhsdorset.nhs.uk/Downloads/aboutus/finance/03_CVDS_0036%20Community%20DVT/03_CVDS_0036%20Appendix%20C%20Wells%20Score%20Tables.pdf", "consultata": true }
     ],
     "dataVerifica": "2026-12-24",
     "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
@@ -372,8 +374,7 @@
         "urgente": true,
         "punti": [
           "Rianimatore, subito: può servire la ventilazione meccanica.",
-          "Ortopedico di guardia.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Ortopedico di guardia."
         ]
       },
       {
@@ -458,8 +459,7 @@
         "urgente": true,
         "punti": [
           "Ortopedico di guardia.",
-          "Rianimatore, se il paziente è instabile.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Rianimatore, se il paziente è instabile."
         ]
       },
       {
@@ -548,8 +548,7 @@
         "urgente": false,
         "punti": [
           "Ortopedico di guardia, se la ferita è sospetta o c'è una protesi.",
-          "Rianimatore, se il paziente è instabile.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Rianimatore, se il paziente è instabile."
         ]
       },
       {
@@ -629,8 +628,7 @@
         "urgente": true,
         "punti": [
           "Ortopedico di guardia, o chirurgo vertebrale per colonna e cauda equina.",
-          "Neurologo o percorso ictus, per i segni cerebrali.",
-          "Numeri di telefono: usa quelli del tuo reparto."
+          "Neurologo o percorso ictus, per i segni cerebrali."
         ]
       },
       {

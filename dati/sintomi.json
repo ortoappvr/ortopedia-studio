@@ -1,0 +1,930 @@
+[
+  {
+    "id": "dolore-arto",
+    "titolo": "Dolore forte a un braccio o a una gamba",
+    "nomeBreve": "Dolore forte all'arto",
+    "inBreve": "Sotto il gesso, dopo un intervento, che non passa",
+    "categoria": "Problema in reparto",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "dolore",
+      "gesso stretto",
+      "gamba gonfia",
+      "polpaccio"
+    ],
+    "definizione": "Trova la causa pericolosa prima di aumentare gli antidolorifici.",
+    "albero": {
+      "inizio": "freddo",
+      "nodi": {
+        "freddo": {
+          "domanda": "L'arto è freddo, pallido, o il polso manca o è diverso dall'altro lato?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "vascolare" },
+            { "testo": "No", "vai": "compartimento" }
+          ]
+        },
+        "compartimento": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Dolore troppo forte per la lesione, o che aumenta.",
+            "Dolore quando allunghi le dita passivamente.",
+            "Serve sempre più antidolorifico.",
+            "Formicolio nuovo in un arto teso o ingessato."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "compartimento" },
+            { "testo": "No", "vai": "nervo" }
+          ]
+        },
+        "nervo": {
+          "domanda": "Non muove o non sente qualcosa che prima muoveva o sentiva?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "nervo" },
+            { "testo": "No", "vai": "tvp" }
+          ]
+        },
+        "tvp": {
+          "domanda": "Una sola gamba è gonfia, calda o dolente al polpaccio?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "tvp" },
+            { "testo": "No", "vai": "infezione" }
+          ]
+        },
+        "infezione": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Febbre.",
+            "Ferita arrossata o che secerne.",
+            "Articolazione calda e gonfia."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "infezione" },
+            { "testo": "No", "esito": "altro" }
+          ]
+        }
+      },
+      "esiti": {
+        "vascolare": {
+          "stato": "si",
+          "titolo": "Possibile lesione vascolare",
+          "azioni": [
+            "Chiama subito l'ortopedico e il chirurgo vascolare.",
+            "Scrivi polsi e ora.",
+            "Togli ciò che stringe l'arto."
+          ],
+          "schede": [
+            "lesione-vascolare"
+          ]
+        },
+        "compartimento": {
+          "stato": "si",
+          "titolo": "Possibile sindrome compartimentale",
+          "azioni": [
+            "Apri gesso e bendaggi fino a vedere la cute.",
+            "Chiama subito l'ortopedico di guardia.",
+            "Rivaluta entro 30 minuti. Non fermarti a un altro antidolorifico."
+          ],
+          "schede": [
+            "sindrome-compartimentale"
+          ]
+        },
+        "nervo": {
+          "stato": "si",
+          "titolo": "Deficit neurologico nuovo",
+          "azioni": [
+            "Allenta bendaggi, apri il gesso, riposiziona l'arto.",
+            "Chiama l'ortopedico di guardia.",
+            "Scrivi che cosa manca e da che ora."
+          ],
+          "schede": [
+            "deficit-neurologico"
+          ]
+        },
+        "tvp": {
+          "stato": "stop",
+          "titolo": "Possibile trombosi venosa",
+          "azioni": [
+            "Calcola il punteggio di Wells.",
+            "Chiama l'internista di guardia. Avvisa l'ortopedico prima di dare anticoagulanti."
+          ],
+          "schede": [
+            "wells-tvp",
+            "embolia-polmonare-tvp"
+          ]
+        },
+        "infezione": {
+          "stato": "stop",
+          "titolo": "Possibile infezione",
+          "azioni": [
+            "Misura i parametri e calcola il NEWS2.",
+            "Chiama l'ortopedico di guardia prima di iniziare antibiotici."
+          ],
+          "schede": [
+            "infezione-articolare",
+            "febbre-postoperatoria"
+          ]
+        },
+        "altro": {
+          "stato": "no",
+          "titolo": "Nessun segno di allarme tra quelli chiesti",
+          "azioni": [
+            "Dai l'antidolorifico prescritto.",
+            "Rifai queste domande entro 1 ora: i segni possono comparire dopo.",
+            "Se il dolore non passa, chiama l'ortopedico di guardia.",
+            "Scrivi che cosa hai controllato."
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le domande aiutano a non dimenticare nulla. Se sei preoccupato, chiama anche se il sito non lo dice."
+    ],
+    "daVerificare": [
+      "Rivalutazione entro 1 ora: scelta prudente, non presa da una fonte.",
+      "Valori di allarme: sono quelli che nel NEWS2 valgono da soli 3 punti. Ricontrollare con la tabella originale.",
+      "Protocollo del proprio reparto: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Diagnosis and Management of Compartment Syndrome of the Extremities. British Orthopaedic Association, aggiornamento luglio 2025.", "url": "https://www.boa.ac.uk/resource/boast-10-pdf.html", "consultata": true },
+      { "testo": "BOASt: Diagnosis and management of arterial injuries associated with musculoskeletal trauma. British Orthopaedic Association, giugno 2026.", "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html", "consultata": true },
+      { "testo": "National Early Warning Score (NEWS) 2. Royal College of Physicians, 2017 (estratti: soglie di risposta).", "url": "https://www.rcp.ac.uk/media/2acdezkd/news2-chart-2_news-thresholds-and-triggers_0.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "respiro",
+    "titolo": "Manca il fiato o la saturazione è bassa",
+    "nomeBreve": "Manca il fiato",
+    "inBreve": "Saturazione bassa, dolore al petto, tosse",
+    "categoria": "Problema in reparto",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "dispnea",
+      "saturazione",
+      "ossigeno",
+      "dolore toracico"
+    ],
+    "definizione": "Dopo una frattura o un intervento pensa sempre all'embolia polmonare.",
+    "albero": {
+      "inizio": "allarme",
+      "nodi": {
+        "allarme": {
+          "domanda": "Il paziente ha almeno uno di questi segni?",
+          "elenco": [
+            "Respira 8 volte al minuto o meno, oppure 25 o più.",
+            "Saturazione 91% o meno.",
+            "Pressione massima 90 o meno.",
+            "Polso 40 o meno, oppure 131 o più.",
+            "È confuso, sonnolento o non risponde."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "allarme" },
+            { "testo": "No", "vai": "ep" }
+          ]
+        },
+        "ep": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Comparsa improvvisa.",
+            "Dolore al petto, o sangue con la tosse.",
+            "Una gamba gonfia.",
+            "Polso sopra 100."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "ep" },
+            { "testo": "No", "vai": "grassosa" }
+          ]
+        },
+        "grassosa": {
+          "domanda": "Ha una frattura di femore, tibia o bacino da meno di 3 giorni?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "grassosa" },
+            { "testo": "No", "vai": "febbre" }
+          ]
+        },
+        "febbre": {
+          "domanda": "Ha febbre o tosse con catarro?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "polmonite" },
+            { "testo": "No", "esito": "altro" }
+          ]
+        }
+      },
+      "esiti": {
+        "allarme": {
+          "stato": "si",
+          "titolo": "Emergenza respiratoria",
+          "azioni": [
+            "Chiama subito il rianimatore. Non lasciare solo il paziente.",
+            "Ossigeno se la saturazione è bassa, monitor, accesso venoso.",
+            "Chiama anche l'ortopedico di guardia."
+          ],
+          "schede": [
+            "embolia-polmonare-tvp",
+            "embolia-grassosa"
+          ]
+        },
+        "ep": {
+          "stato": "si",
+          "titolo": "Possibile embolia polmonare",
+          "azioni": [
+            "Ossigeno se serve, ECG, emogasanalisi, accesso venoso.",
+            "Calcola il punteggio di Wells.",
+            "Chiama l'internista di guardia. Avvisa l'ortopedico prima di dare anticoagulanti."
+          ],
+          "schede": [
+            "wells-ep",
+            "embolia-polmonare-tvp"
+          ]
+        },
+        "grassosa": {
+          "stato": "si",
+          "titolo": "Pensa anche all'embolia grassosa",
+          "azioni": [
+            "Controlla lo stato di coscienza e cerca puntini rossi su torace, ascelle e occhi.",
+            "Emogasanalisi e radiografia del torace.",
+            "Chiama il rianimatore e l'ortopedico."
+          ],
+          "schede": [
+            "embolia-grassosa",
+            "wells-ep"
+          ]
+        },
+        "polmonite": {
+          "stato": "stop",
+          "titolo": "Possibile polmonite",
+          "azioni": [
+            "Radiografia del torace, esami ed emocolture.",
+            "Calcola il NEWS2.",
+            "Chiama l'internista di guardia."
+          ],
+          "schede": [
+            "news2",
+            "febbre-postoperatoria"
+          ]
+        },
+        "altro": {
+          "stato": "stop",
+          "titolo": "La causa non è chiara",
+          "azioni": [
+            "Radiografia del torace, ECG, emogasanalisi.",
+            "Calcola il NEWS2 e ripetilo.",
+            "Chiama l'internista di guardia: la mancanza di fiato va sempre spiegata."
+          ],
+          "schede": [
+            "news2",
+            "wells-ep"
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le domande aiutano a non dimenticare nulla. Se sei preoccupato, chiama anche se il sito non lo dice."
+    ],
+    "daVerificare": [
+      "Finestra di 3 giorni per l'embolia grassosa: da confrontare con la scheda dedicata.",
+      "Valori di allarme: sono quelli che nel NEWS2 valgono da soli 3 punti. Ricontrollare con la tabella originale.",
+      "Protocollo del proprio reparto: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Venous thromboembolic diseases: diagnosis, management and thrombophilia testing (NG158). NICE, schema visivo e raccomandazioni (estratti).", "url": "https://www.nice.org.uk/guidance/ng158", "consultata": true },
+      { "testo": "Shaikh N. Emergency management of fat embolism syndrome. J Emerg Trauma Shock. 2009;2(1):29-33. PMID 19561953.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2700578", "consultata": true },
+      { "testo": "National Early Warning Score (NEWS) 2. Royal College of Physicians, 2017 (estratti: soglie di risposta).", "url": "https://www.rcp.ac.uk/media/2acdezkd/news2-chart-2_news-thresholds-and-triggers_0.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "febbre",
+    "titolo": "Febbre",
+    "nomeBreve": "Febbre",
+    "inBreve": "Prima o dopo un intervento",
+    "categoria": "Problema in reparto",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "temperatura",
+      "brividi",
+      "sepsi"
+    ],
+    "definizione": "Conta più come sta il paziente del numero sul termometro.",
+    "albero": {
+      "inizio": "allarme",
+      "nodi": {
+        "allarme": {
+          "domanda": "Il paziente ha almeno uno di questi segni?",
+          "elenco": [
+            "Respira 8 volte al minuto o meno, oppure 25 o più.",
+            "Saturazione 91% o meno.",
+            "Pressione massima 90 o meno.",
+            "Polso 40 o meno, oppure 131 o più.",
+            "È confuso, sonnolento o non risponde."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "allarme" },
+            { "testo": "No", "vai": "articolazione" }
+          ]
+        },
+        "articolazione": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Articolazione calda, gonfia e molto dolorosa.",
+            "Ferita arrossata, aperta o che secerne.",
+            "Ha una protesi e il dolore è aumentato."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "infezione" },
+            { "testo": "No", "vai": "giorno" }
+          ]
+        },
+        "giorno": {
+          "domanda": "Quanti giorni sono passati dall'intervento?",
+          "opzioni": [
+            { "testo": "Fino a 2 giorni", "esito": "precoce" },
+            { "testo": "Più di 2 giorni", "esito": "tardiva" },
+            { "testo": "Non è stato operato", "esito": "tardiva" }
+          ]
+        }
+      },
+      "esiti": {
+        "allarme": {
+          "stato": "si",
+          "titolo": "Possibile sepsi",
+          "azioni": [
+            "Chiama subito il rianimatore. Non lasciare solo il paziente.",
+            "Ossigeno se la saturazione è bassa, monitor, accesso venoso.",
+            "Attiva il protocollo sepsi: colture e antibiotici non devono aspettare.",
+            "Chiama anche l'ortopedico di guardia."
+          ],
+          "schede": [
+            "febbre-postoperatoria",
+            "news2"
+          ]
+        },
+        "infezione": {
+          "stato": "si",
+          "titolo": "Possibile infezione di ferita o articolazione",
+          "azioni": [
+            "Chiama subito l'ortopedico di guardia.",
+            "Emocromo, proteina C reattiva, emocolture.",
+            "Se è stabile, niente antibiotici prima dei prelievi."
+          ],
+          "schede": [
+            "infezione-articolare"
+          ]
+        },
+        "precoce": {
+          "stato": "no",
+          "titolo": "Spesso è la normale reazione all'intervento",
+          "azioni": [
+            "Visita: ferita, torace, gambe, urine, accessi venosi.",
+            "Esami solo se trovi un segno che li giustifica.",
+            "Ripeti i parametri. Se peggiora, ricomincia da capo."
+          ],
+          "schede": [
+            "febbre-postoperatoria"
+          ]
+        },
+        "tardiva": {
+          "stato": "stop",
+          "titolo": "Cerca un'infezione",
+          "azioni": [
+            "Visita: ferita, torace, gambe, urine, accessi venosi.",
+            "Emocromo, radiografia del torace, urine con coltura, emocolture.",
+            "Chiama l'ortopedico o l'internista di guardia con i risultati."
+          ],
+          "schede": [
+            "febbre-postoperatoria",
+            "news2"
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le domande aiutano a non dimenticare nulla. Se sei preoccupato, chiama anche se il sito non lo dice."
+    ],
+    "daVerificare": [
+      "Valori di allarme: sono quelli che nel NEWS2 valgono da soli 3 punti. Ricontrollare con la tabella originale.",
+      "Protocollo del proprio reparto: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Postoperative Fever. StatPearls, NCBI Bookshelf (estratto).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482299/", "consultata": true },
+      { "testo": "Coakley G, et al. BSR & BHPR, BOA, RCGP and BSAC guidelines for management of the hot swollen joint in adults. Rheumatology (Oxford). 2006;45(8):1039-1041.", "url": "https://scispace.com/pdf/bsr-bhpr-boa-rcgp-and-bsac-guidelines-for-management-of-the-48icqkcoim.pdf", "consultata": true },
+      { "testo": "National Early Warning Score (NEWS) 2. Royal College of Physicians, 2017 (estratti: soglie di risposta).", "url": "https://www.rcp.ac.uk/media/2acdezkd/news2-chart-2_news-thresholds-and-triggers_0.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "confusione",
+    "titolo": "È confuso, agitato o troppo sonnolento",
+    "nomeBreve": "È confuso",
+    "inBreve": "Agitato, sonnolento, parla in modo strano",
+    "categoria": "Problema in reparto",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "delirium",
+      "agitazione",
+      "sonnolenza",
+      "ictus",
+      "ipoglicemia"
+    ],
+    "definizione": "Una confusione nuova è sempre un segnale: non dare la colpa all'età.",
+    "albero": {
+      "inizio": "glicemia",
+      "nodi": {
+        "glicemia": {
+          "domanda": "Misura la glicemia adesso. È sotto 70 mg/dL?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "ipoglicemia" },
+            { "testo": "No", "vai": "ictus" }
+          ]
+        },
+        "ictus": {
+          "domanda": "Bocca storta, debolezza di un lato, o difficoltà a parlare?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "ictus" },
+            { "testo": "No", "vai": "allarme" }
+          ]
+        },
+        "allarme": {
+          "domanda": "Il paziente ha almeno uno di questi segni?",
+          "elenco": [
+            "Non si sveglia, o risponde solo al dolore.",
+            "Respira 8 volte al minuto o meno, oppure 25 o più.",
+            "Saturazione 91% o meno.",
+            "Pressione massima 90 o meno.",
+            "Polso 40 o meno, oppure 131 o più."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "allarme" },
+            { "testo": "No", "vai": "caduta" }
+          ]
+        },
+        "caduta": {
+          "domanda": "È caduto o ha battuto la testa, o prende anticoagulanti?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "testa" },
+            { "testo": "No", "esito": "delirium" }
+          ]
+        }
+      },
+      "esiti": {
+        "ipoglicemia": {
+          "stato": "si",
+          "titolo": "Ipoglicemia",
+          "azioni": [
+            "Se è sveglio e deglutisce: 15 g di zuccheri semplici per bocca.",
+            "Se è confuso o non deglutisce bene: niente per bocca, glucosata in vena e chiama il rianimatore.",
+            "Ricontrolla la glicemia dopo 15 minuti.",
+            "Sospendi l'insulina prevista finché non è rivalutata."
+          ],
+          "schede": [
+            "insulina"
+          ]
+        },
+        "ictus": {
+          "stato": "si",
+          "titolo": "Possibile ictus",
+          "azioni": [
+            "Attiva subito il percorso ictus.",
+            "Scrivi l'ora in cui è stato visto bene l'ultima volta.",
+            "Scrivi se prende anticoagulanti e la data dell'intervento."
+          ],
+          "schede": [
+            "deficit-neurologico"
+          ]
+        },
+        "allarme": {
+          "stato": "si",
+          "titolo": "Emergenza",
+          "azioni": [
+            "Chiama subito il rianimatore. Non lasciare solo il paziente.",
+            "Ossigeno se la saturazione è bassa, monitor, accesso venoso.",
+            "Chiama anche l'ortopedico di guardia."
+          ],
+          "schede": [
+            "news2"
+          ]
+        },
+        "testa": {
+          "stato": "si",
+          "titolo": "Possibile sanguinamento in testa",
+          "azioni": [
+            "Chiama il medico di guardia e l'ortopedico: valutare subito la TC del cranio.",
+            "Scrivi quale anticoagulante prende e l'ora dell'ultima dose."
+          ],
+          "schede": [
+            "news2"
+          ]
+        },
+        "delirium": {
+          "stato": "stop",
+          "titolo": "Possibile delirium: cerca la causa",
+          "azioni": [
+            "Dolore? Non riesce a urinare? È stitico?",
+            "Infezione? Controlla urine, torace e ferita.",
+            "Farmaci nuovi: oppioidi, sedativi, antistaminici?",
+            "Beve alcol ogni giorno? Pensa all'astinenza.",
+            "Controlla sodio, calcio, funzione renale, emocromo.",
+            "Chiama l'internista di guardia. Evita i sedativi, se non è un pericolo per sé."
+          ],
+          "schede": [
+            "esami-sangue",
+            "news2"
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le domande aiutano a non dimenticare nulla. Se sei preoccupato, chiama anche se il sito non lo dice."
+    ],
+    "daVerificare": [
+      "Cause e gestione del delirium, ictus e trauma cranico: buona pratica generale. Fonti dedicate da aggiungere con l'ortogeriatria.",
+      "Valori di allarme: sono quelli che nel NEWS2 valgono da soli 3 punti. Ricontrollare con la tabella originale.",
+      "Protocollo del proprio reparto: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Trialogue. La gestione dell'iperglicemia in area medica. AMD, FADOI, SID, 2012 (ipoglicemia).", "url": "https://italjmed.org/ijm/article/download/itjm.2012.123/pdf/322", "consultata": true },
+      { "testo": "National Early Warning Score (NEWS) 2. Royal College of Physicians, 2017 (estratti: soglie di risposta).", "url": "https://www.rcp.ac.uk/media/2acdezkd/news2-chart-2_news-thresholds-and-triggers_0.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "pressione-bassa",
+    "titolo": "Pressione bassa o sanguinamento",
+    "nomeBreve": "Pressione bassa o sangue",
+    "inBreve": "Pallido, sudato, sanguina, sviene",
+    "categoria": "Problema in reparto",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "ipotensione",
+      "sanguinamento",
+      "sincope",
+      "drenaggio"
+    ],
+    "definizione": "In ortopedia, fino a prova contraria, è un sanguinamento.",
+    "albero": {
+      "inizio": "sangue",
+      "nodi": {
+        "sangue": {
+          "domanda": "Vedi sangue: ferita, drenaggio, medicazione bagnata?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "emorragia" },
+            { "testo": "No", "vai": "pressione" }
+          ]
+        },
+        "pressione": {
+          "domanda": "Com'è il paziente adesso?",
+          "opzioni": [
+            { "testo": "Pressione massima 90 o meno", "esito": "shock" },
+            { "testo": "Pressione sopra 90, ma sta male", "vai": "segni" },
+            { "testo": "Pressione sopra 90, sta bene", "esito": "controllo" }
+          ]
+        },
+        "segni": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Polso sopra 110.",
+            "Pelle pallida, fredda o sudata.",
+            "Confuso o agitato.",
+            "Urina poco."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "shock" },
+            { "testo": "No", "esito": "controllo" }
+          ]
+        }
+      },
+      "esiti": {
+        "emorragia": {
+          "stato": "si",
+          "titolo": "Emorragia: ferma il sangue",
+          "azioni": [
+            "Premi con forza sulla ferita, senza interruzioni.",
+            "Fatti aiutare: chiama il rianimatore e l'ortopedico di guardia.",
+            "Due accessi venosi, gruppo sanguigno, emoglobina.",
+            "Se la pressione scende, attiva il protocollo di emorragia massiva: avvisa il centro trasfusionale."
+          ],
+          "schede": [
+            "shock-emorragico"
+          ]
+        },
+        "shock": {
+          "stato": "si",
+          "titolo": "Possibile shock",
+          "azioni": [
+            "Chiama subito il rianimatore e l'ortopedico di guardia.",
+            "Ossigeno, monitor, due accessi venosi.",
+            "Cerca il sangue nascosto: coscia, bacino, addome, torace.",
+            "Con febbre pensa alla sepsi, con mancanza di fiato all'embolia polmonare."
+          ],
+          "schede": [
+            "shock-emorragico",
+            "embolia-polmonare-tvp",
+            "febbre-postoperatoria"
+          ]
+        },
+        "controllo": {
+          "stato": "stop",
+          "titolo": "Ora è stabile: controllalo di nuovo",
+          "azioni": [
+            "Ripeti pressione e polso tra 15 minuti.",
+            "Guarda medicazione, drenaggi e coscia.",
+            "Chiedi emoglobina. Controlla i farmaci per la pressione.",
+            "Calcola il NEWS2. Se peggiora, chiama il rianimatore."
+          ],
+          "schede": [
+            "news2"
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le domande aiutano a non dimenticare nulla. Se sei preoccupato, chiama anche se il sito non lo dice."
+    ],
+    "daVerificare": [
+      "Polso sopra 110 e nuova misura dopo 15 minuti: scelte prudenti, non prese da una fonte.",
+      "Valori di allarme: sono quelli che nel NEWS2 valgono da soli 3 punti. Ricontrollare con la tabella originale.",
+      "Protocollo del proprio reparto: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Diagnosis and management of arterial injuries associated with musculoskeletal trauma. British Orthopaedic Association, giugno 2026.", "url": "https://www.boa.ac.uk/resource/diagnosis-and-management-of-arterial-injuries-associated-with-musculoskeletal-trauma.html", "consultata": true },
+      { "testo": "National Early Warning Score (NEWS) 2. Royal College of Physicians, 2017 (estratti: soglie di risposta).", "url": "https://www.rcp.ac.uk/media/2acdezkd/news2-chart-2_news-thresholds-and-triggers_0.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "non-muove",
+    "titolo": "Non muove, non sente o non riesce a urinare",
+    "nomeBreve": "Non muove o non sente",
+    "inBreve": "Debolezza, formicolio, non urina",
+    "categoria": "Problema in reparto",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "paralisi",
+      "debolezza",
+      "formicolio",
+      "ritenzione",
+      "piede cadente"
+    ],
+    "definizione": "Tre domande per capire se il problema è nella testa, nella schiena o nell'arto.",
+    "albero": {
+      "inizio": "ictus",
+      "nodi": {
+        "ictus": {
+          "domanda": "Bocca storta, difficoltà a parlare, o debolezza di metà corpo?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "ictus" },
+            { "testo": "No", "vai": "schiena" }
+          ]
+        },
+        "schiena": {
+          "domanda": "C'è almeno uno di questi segni?",
+          "elenco": [
+            "Non riesce a urinare, o perde urine o feci.",
+            "Non sente bene tra le cosce o intorno all'ano.",
+            "Problema a entrambe le gambe."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "cauda" },
+            { "testo": "No", "vai": "arto" }
+          ]
+        },
+        "arto": {
+          "domanda": "L'arto è freddo, pallido, molto dolente o teso?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "ischemia" },
+            { "testo": "No", "esito": "nervo" }
+          ]
+        }
+      },
+      "esiti": {
+        "ictus": {
+          "stato": "si",
+          "titolo": "Possibile ictus",
+          "azioni": [
+            "Attiva subito il percorso ictus.",
+            "Scrivi l'ora in cui è stato visto bene l'ultima volta.",
+            "Scrivi se prende anticoagulanti e la data dell'intervento."
+          ],
+          "schede": [
+            "deficit-neurologico"
+          ]
+        },
+        "cauda": {
+          "stato": "si",
+          "titolo": "Possibile compressione nella colonna",
+          "azioni": [
+            "Chiama subito l'ortopedico o il chirurgo vertebrale.",
+            "Risonanza in emergenza, idealmente entro 4 ore.",
+            "Se ha fatto da poco un'anestesia spinale o epidurale, chiama anche l'anestesista: può essere un ematoma."
+          ],
+          "schede": [
+            "deficit-neurologico"
+          ]
+        },
+        "ischemia": {
+          "stato": "si",
+          "titolo": "Possibile ischemia o sindrome compartimentale",
+          "azioni": [
+            "Apri gesso e bendaggi fino alla cute.",
+            "Chiama subito l'ortopedico e il chirurgo vascolare.",
+            "Scrivi polsi e ora."
+          ],
+          "schede": [
+            "sindrome-compartimentale",
+            "lesione-vascolare"
+          ]
+        },
+        "nervo": {
+          "stato": "stop",
+          "titolo": "Possibile sofferenza di un nervo",
+          "azioni": [
+            "Allenta bendaggi, apri il gesso, riposiziona l'arto con delicatezza.",
+            "Ha fatto un blocco anestetico? Scrivi a che ora: può essere l'effetto dell'anestesia.",
+            "Se non migliora subito, chiama l'ortopedico di guardia."
+          ],
+          "schede": [
+            "deficit-neurologico"
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le domande aiutano a non dimenticare nulla. Se sei preoccupato, chiama anche se il sito non lo dice."
+    ],
+    "daVerificare": [
+      "Ematoma dopo anestesia spinale: buona pratica generale, fonte da aggiungere.",
+      "Valori di allarme: sono quelli che nel NEWS2 valgono da soli 3 punti. Ricontrollare con la tabella originale.",
+      "Protocollo del proprio reparto: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "BOASt: Peripheral Nerve Injury. British Orthopaedic Association, dicembre 2021 (estratto).", "url": "https://www.boa.ac.uk/resource/boast-peripheral-nerve-injury.html", "consultata": true },
+      { "testo": "Cauda equina syndrome. British Association of Urological Surgeons (estratto).", "url": "https://www.baus.org.uk/trainees/cauda_equina_syndrome.aspx", "consultata": true },
+      { "testo": "National Early Warning Score (NEWS) 2. Royal College of Physicians, 2017 (estratti: soglie di risposta).", "url": "https://www.rcp.ac.uk/media/2acdezkd/news2-chart-2_news-thresholds-and-triggers_0.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "glicemia",
+    "titolo": "Glicemia alta o bassa",
+    "nomeBreve": "Glicemia alta o bassa",
+    "inBreve": "Che cosa fare con il numero che leggi",
+    "categoria": "Problema in reparto",
+    "distretto": "Generale",
+    "paroleChiave": [
+      "iperglicemia",
+      "ipoglicemia",
+      "diabete",
+      "stick"
+    ],
+    "definizione": "Scegli la fascia della glicemia che hai appena misurato.",
+    "albero": {
+      "inizio": "valore",
+      "nodi": {
+        "valore": {
+          "domanda": "Quanto è la glicemia, in mg/dL?",
+          "opzioni": [
+            { "testo": "Sotto 70", "vai": "deglutisce" },
+            { "testo": "Da 70 a 139", "esito": "normale" },
+            { "testo": "Da 140 a 400", "vai": "insulina" },
+            { "testo": "Sopra 400", "esito": "altissima" }
+          ]
+        },
+        "deglutisce": {
+          "domanda": "È sveglio e riesce a deglutire?",
+          "opzioni": [
+            { "testo": "Sì", "esito": "bassa" },
+            { "testo": "No", "esito": "coma" }
+          ]
+        },
+        "insulina": {
+          "domanda": "È un caso particolare?",
+          "elenco": [
+            "Vomita, respira in fretta, è molto assetato o confuso.",
+            "È in gravidanza o ha meno di 18 anni.",
+            "Ha un diabete di tipo 1, o fa già insulina a casa."
+          ],
+          "opzioni": [
+            { "testo": "Sì", "esito": "specialista" },
+            { "testo": "No", "esito": "schema" }
+          ]
+        }
+      },
+      "esiti": {
+        "coma": {
+          "stato": "si",
+          "titolo": "Ipoglicemia grave",
+          "azioni": [
+            "Chiama subito il rianimatore. Niente per bocca.",
+            "Glucosata 33% in vena, poi glucosata 10%.",
+            "Ricontrolla la glicemia dopo 15 minuti."
+          ],
+          "schede": [
+            "insulina"
+          ]
+        },
+        "bassa": {
+          "stato": "si",
+          "titolo": "Ipoglicemia",
+          "azioni": [
+            "Dai 15 g di zuccheri semplici per bocca.",
+            "Ricontrolla dopo 15 minuti. Se è sotto 100, ripeti.",
+            "Non dare l'insulina prevista finché lo schema non è rivalutato.",
+            "Scrivi l'episodio e avvisa il medico che ha prescritto lo schema."
+          ],
+          "schede": [
+            "insulina"
+          ]
+        },
+        "normale": {
+          "stato": "no",
+          "titolo": "Nessuna azione urgente",
+          "azioni": [
+            "Continua lo schema prescritto.",
+            "Se è sotto 100 e fa insulina, chiedi se la dose va ridotta."
+          ],
+          "schede": [
+            "insulina"
+          ]
+        },
+        "schema": {
+          "stato": "stop",
+          "titolo": "Glicemia alta",
+          "azioni": [
+            "Ricontrolla la misura.",
+            "Se resta alta e non ha già una terapia, calcola lo schema iniziale.",
+            "Fallo controllare dal diabetologo o dall'internista."
+          ],
+          "schede": [
+            "insulina"
+          ]
+        },
+        "specialista": {
+          "stato": "stop",
+          "titolo": "Non calcolare da solo",
+          "azioni": [
+            "Chiama il diabetologo o l'internista di guardia.",
+            "Se vomita, respira in fretta o è confuso: emogasanalisi e chetoni, può essere chetoacidosi. Chiama anche il rianimatore."
+          ],
+          "schede": [
+            "insulina"
+          ]
+        },
+        "altissima": {
+          "stato": "si",
+          "titolo": "Glicemia molto alta",
+          "azioni": [
+            "Chiama subito l'internista o il diabetologo.",
+            "Emogasanalisi, chetoni, sodio, potassio, funzione renale.",
+            "Accesso venoso. Se è confuso, chiama il rianimatore."
+          ],
+          "schede": [
+            "insulina",
+            "esami-sangue"
+          ]
+        }
+      }
+    },
+    "titoloCriteri": "",
+    "criteri": [],
+    "interpretazione": [],
+    "limiti": [
+      "Le domande aiutano a non dimenticare nulla. Se sei preoccupato, chiama anche se il sito non lo dice."
+    ],
+    "daVerificare": [
+      "Ricerca della chetoacidosi: buona pratica generale.",
+      "Valori di allarme: sono quelli che nel NEWS2 valgono da soli 3 punti. Ricontrollare con la tabella originale.",
+      "Protocollo del proprio reparto: da confrontare."
+    ],
+    "fonti": [
+      { "testo": "Trialogue. La gestione dell'iperglicemia in area medica. AMD, FADOI, SID, 2012.", "url": "https://italjmed.org/ijm/article/download/itjm.2012.123/pdf/322", "consultata": true },
+      { "testo": "Schema basal-bolus, Endocrine Society 2012: tabella (soglie 140 e 400 mg/dL).", "url": "https://academic.oup.com/view-large/97184088", "consultata": true },
+      { "testo": "National Early Warning Score (NEWS) 2. Royal College of Physicians, 2017 (estratti: soglie di risposta).", "url": "https://www.rcp.ac.uk/media/2acdezkd/news2-chart-2_news-thresholds-and-triggers_0.pdf", "consultata": true }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]
