@@ -1,1 +1,115 @@
-[]
+[
+  {
+    "id": "garden",
+    "titolo": "Classificazione di Garden",
+    "categoria": "Classificazione",
+    "distretto": "Anca",
+    "paroleChiave": ["collo del femore", "collo femorale", "femore prossimale", "frattura sottocapitata", "intracapsulare", "mediale"],
+    "definizione": "Classifica le fratture sottocapitate (intracapsulari) del collo del femore in base alla scomposizione, valutata sulla radiografia anteroposteriore.",
+    "titoloCriteri": "Criteri",
+    "criteri": [
+      { "nome": "Tipo I", "testo": "Frattura incompleta, non scomposta. Comprende le fratture impattate in valgo." },
+      { "nome": "Tipo II", "testo": "Frattura completa, non scomposta. Le trabecole mediali non sono deviate." },
+      { "nome": "Tipo III", "testo": "Frattura completa, parzialmente scomposta. La testa si inclina in varo e le sue trabecole mediali non sono più allineate con quelle del bacino." },
+      { "nome": "Tipo IV", "testo": "Frattura completa, totalmente scomposta. La testa torna in posizione normale nell'acetabolo e le sue trabecole sono di nuovo allineate con quelle del bacino." }
+    ],
+    "interpretazione": [
+      "Tipi I e II: non scomposte, considerate stabili. In genere si trattano con osteosintesi, conservando la testa.",
+      "Tipi III e IV: scomposte, considerate instabili. In genere si trattano con protesi, parziale o totale.",
+      "La scelta reale dipende anche da età, condizioni e richieste funzionali del paziente: seguire linee guida e protocollo locale."
+    ],
+    "limiti": [
+      "In uno studio con 10 osservatori e 100 fratture, l'accordo sui quattro tipi era scarso (kappa 0,31). Distinguendo solo tra non scomposte e scomposte saliva a 0,52.",
+      "Nata per la radiografia anteroposteriore: con la TC alcune fratture cambiano tipo."
+    ],
+    "daVerificare": [
+      "Rischio di osteonecrosi e di mancata consolidazione per ciascun tipo: valori non inseriti, manca una fonte controllata."
+    ],
+    "fonti": [
+      { "testo": "Garden classification of subcapital femoral neck fractures. Radiopaedia.org.", "url": "https://radiopaedia.org/articles/garden-classification-of-hip-fractures", "consultata": true },
+      { "testo": "van Embden D, et al. The reliability of a simplified Garden classification for intracapsular hip fractures. Orthop Traumatol Surg Res. 2012;98(4):405-408 (riassunto).", "url": "https://repub.eur.nl/pub/91570", "consultata": true },
+      { "testo": "Garden RS. Low-angle fixation in fractures of the femoral neck. J Bone Joint Surg Br. 1961;43-B:647-663.", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "pauwels",
+    "titolo": "Classificazione di Pauwels",
+    "categoria": "Classificazione",
+    "distretto": "Anca",
+    "paroleChiave": ["collo del femore", "collo femorale", "femore prossimale", "angolo di Pauwels", "forze di taglio", "intracapsulare", "mediale"],
+    "definizione": "Classifica le fratture del collo del femore in base all'inclinazione della rima di frattura rispetto all'orizzontale, sulla radiografia anteroposteriore.",
+    "titoloCriteri": "Criteri",
+    "criteri": [
+      { "nome": "Tipo I", "testo": "Angolo fino a 30°. Prevalgono le forze di compressione, che favoriscono la consolidazione." },
+      { "nome": "Tipo II", "testo": "Angolo tra 30° e 50°. Compaiono forze di taglio, che possono ostacolare la consolidazione." },
+      { "nome": "Tipo III", "testo": "Angolo oltre 50°. Prevalgono le forze di taglio, con una componente in varo significativa." }
+    ],
+    "interpretazione": [
+      "Più la rima è verticale, maggiori sono le forze di taglio e in varo, e quindi il rischio atteso di scomposizione e mancata consolidazione.",
+      "Oggi serve soprattutto a ragionare sulla scelta del mezzo di sintesi. Le indicazioni terapeutiche originali del 1935 sono superate."
+    ],
+    "limiti": [
+      "Non esiste un modo unico di misurare l'angolo: la rotazione dell'arto e la scelta della linea orizzontale cambiano il risultato.",
+      "L'accordo tra osservatori varia molto tra gli studi: kappa 0,31 in uno, 0,46-0,56 in un altro.",
+      "Alcuni studi non hanno trovato una relazione tra il tipo di Pauwels e la mancata consolidazione."
+    ],
+    "daVerificare": [
+      "Angolo di 50° esatti: alcune fonti lo assegnano al tipo II, altre al tipo III. Controllare sul testo originale."
+    ],
+    "fonti": [
+      { "testo": "Nandi S. Revisiting Pauwels' classification of femoral neck fractures. World J Orthop. 2021;12(11):811-815.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8613682", "consultata": true },
+      { "testo": "Shen M, et al. An update on the Pauwels classification. 2016 (riassunto e definizioni).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5154085", "consultata": true },
+      { "testo": "van Embden D, et al. The Pauwels classification for intracapsular hip fractures: is it reliable? Injury. 2010 (riassunto).", "url": "https://repub.eur.nl/pub/27518", "consultata": true },
+      { "testo": "Reliability of Fracture Neck of Femur Classification Systems. Newcastle University ePrints (riassunto).", "url": "https://eprints.ncl.ac.uk/272621", "consultata": true },
+      { "testo": "Pauwels F. Der Schenkelhalsbruch, ein mechanisches Problem. Z Orthop Ihre Grenzgeb. 1935;63.", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  },
+  {
+    "id": "lachman",
+    "titolo": "Test di Lachman",
+    "categoria": "Test clinico",
+    "distretto": "Ginocchio",
+    "paroleChiave": ["LCA", "ACL", "legamento crociato anteriore", "instabilità", "lassità", "trauma distorsivo"],
+    "definizione": "Valuta l'integrità del legamento crociato anteriore (LCA) misurando quanto la tibia trasla in avanti rispetto al femore.",
+    "titoloCriteri": "Esecuzione",
+    "criteri": [
+      { "nome": "1. Posizione", "testo": "Paziente supino, con la muscolatura della coscia rilassata." },
+      { "nome": "2. Ginocchio", "testo": "Flettere il ginocchio a 20-30°, con l'arto in lieve rotazione esterna." },
+      { "nome": "3. Femore", "testo": "Con una mano afferrare e stabilizzare il femore distale." },
+      { "nome": "4. Tibia", "testo": "Con l'altra mano afferrare la tibia prossimale, con il pollice sulla tuberosità tibiale." },
+      { "nome": "5. Trazione", "testo": "Portare la tibia in avanti tenendo fermo il femore. Valutare quanto si sposta e come si arresta." },
+      { "nome": "6. Confronto", "testo": "Ripetere allo stesso modo sul ginocchio sano." }
+    ],
+    "interpretazione": [
+      "Positivo: traslazione anteriore maggiore rispetto al lato sano e assenza di un arresto netto.",
+      "Arresto di tipo A: netto e duro. Arresto di tipo B: molle o assente."
+    ],
+    "accuratezza": [
+      { "studio": "Benjaminse 2006, metanalisi", "sensibilita": "85% (83-87)", "specificita": "94% (92-95)" },
+      { "studio": "Sokal 2022, metanalisi: tutte le lesioni", "sensibilita": "81% (73-87)", "specificita": "85% (73-92)" },
+      { "studio": "Sokal 2022: lesioni complete", "sensibilita": "68% (54-79)", "specificita": "79% (51-93)" }
+    ],
+    "limiti": [
+      "La metanalisi del 2022 conclude che l'accuratezza del test era stata sovrastimata in passato.",
+      "La contrazione dei muscoli flessori, per dolore o difesa, può nascondere la lassità.",
+      "Una lesione del crociato posteriore può falsare il risultato: la tibia parte già spostata all'indietro."
+    ],
+    "daVerificare": [
+      "Gradi in millimetri (1+, 2+, 3+): le fonti usano limiti diversi, quindi non sono stati inseriti."
+    ],
+    "fonti": [
+      { "testo": "Benjaminse A, Gokeler A, van der Schans CP. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. J Orthop Sports Phys Ther. 2006;36(5):267-288. PMID 16715828 (riassunto).", "url": "https://pubmed.ncbi.nlm.nih.gov/16715828/", "consultata": true },
+      { "testo": "Sokal PA, Norris R, Maddox TW, Oldershaw RA. The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated. Knee Surg Sports Traumatol Arthrosc. 2022;30(10):3287-3303. PMID 35150292.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9464183/", "consultata": true },
+      { "testo": "Lachman Test. StatPearls, NCBI Bookshelf (estratti).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK554415/", "consultata": true },
+      { "testo": "Anterior Cruciate Ligament Knee Injury. StatPearls, NCBI Bookshelf (estratti).", "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/", "consultata": true },
+      { "testo": "The influence of anesthesia-body mass index and chronicity of the injury on the reliability of diagnostic tests for anterior cruciate ligament rupture (estratto: posizione delle mani).", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8743609/", "consultata": true },
+      { "testo": "Torg JS, Conrad W, Kalen V. Clinical diagnosis of anterior cruciate ligament instability in the athlete. Am J Sports Med. 1976;4(2):84-93.", "url": "", "consultata": false }
+    ],
+    "dataVerifica": "2026-12-24",
+    "statoVerifica": "Bozza: dati confrontati con le fonti online, manca la revisione di un medico."
+  }
+]

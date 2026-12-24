@@ -1,1 +1,71 @@
-<!-- La pagina: la scriveremo nel Passo 4 -->
+<!-- Dice al browser che questo file è una pagina HTML moderna -->
+<!DOCTYPE html>
+<!-- Apre la pagina e dichiara che la lingua è l'italiano -->
+<html lang="it">
+
+<!-- "head": informazioni per il browser, non visibili nella pagina -->
+<head>
+  <!-- Permette di scrivere correttamente le lettere accentate -->
+  <meta charset="UTF-8">
+  <!-- Adatta la pagina alla larghezza dello schermo, anche sul telefono -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Chiede ai motori di ricerca di non elencare il sito (non lo rende privato!) -->
+  <meta name="robots" content="noindex">
+  <!-- Il titolo che compare nella linguetta del browser -->
+  <title>Ortopedia Studio</title>
+  <!-- Per ora nessuna icona nella linguetta: evita un avviso di file mancante -->
+  <link rel="icon" href="data:,">
+  <!-- Collega il file che definisce l'aspetto grafico -->
+  <link rel="stylesheet" href="css/stile.css">
+  <!-- Collega il file del comportamento; "defer" = eseguilo quando la pagina è pronta -->
+  <script src="js/app.js" defer></script>
+</head>
+
+<!-- "body": tutto ciò che si vede nella pagina -->
+<body>
+
+  <!-- Testata: nome del sito e ricerca -->
+  <header class="testata">
+    <!-- Titolo principale della pagina -->
+    <h1>Ortopedia Studio</h1>
+    <!-- Etichetta della ricerca; "for" la collega al campo con id "ricerca" -->
+    <label for="ricerca">Cerca una classificazione, un test o un segno</label>
+    <!-- Campo in cui si scrive; il "placeholder" è l'esempio in grigio -->
+    <input id="ricerca" type="search" placeholder="Per esempio: collo femore" autocomplete="off">
+  </header>
+
+  <!-- Avvertenza sempre visibile -->
+  <p class="avvertenza">
+    Strumento di studio per specializzandi: non sostituisce la decisione clinica.
+    Non inserire dati di pazienti.
+  </p>
+
+  <!-- Contenitore delle due colonne: distretti e schede -->
+  <div class="colonne">
+
+    <!-- "nav": zona di navigazione; "aria-label" la descrive ai lettori di schermo -->
+    <nav class="distretti" aria-label="Distretti anatomici">
+      <!-- Titolo della colonna -->
+      <h2>Distretti</h2>
+      <!-- Elenco vuoto: lo riempie app.js -->
+      <ul id="elenco-distretti"></ul>
+    </nav>
+
+    <!-- "main": il contenuto principale -->
+    <main>
+      <!-- Numero di schede trovate; "aria-live" lo fa leggere quando cambia -->
+      <p id="conteggio" class="conteggio" aria-live="polite">Caricamento delle schede…</p>
+      <!-- Contenitore vuoto: app.js ci mette le schede -->
+      <div id="elenco-schede"></div>
+    </main>
+
+  <!-- Chiude il contenitore delle due colonne -->
+  </div>
+
+  <!-- Messaggio mostrato solo se JavaScript è disattivato nel browser -->
+  <noscript>Per usare il sito attiva JavaScript nelle impostazioni del browser.</noscript>
+
+<!-- Chiude la parte visibile -->
+</body>
+<!-- Chiude la pagina -->
+</html>

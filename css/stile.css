@@ -1,1 +1,250 @@
-/* Aspetto grafico: lo scriveremo nel Passo 4 */
+/* ===== 1. COLORI =====
+   ":root" vale per tutta la pagina. Ogni colore ha un nome:
+   per cambiarlo ovunque basta modificarlo qui. */
+:root {
+  --gesso: #f4f7f7;          /* sfondo della pagina */
+  --bianco: #ffffff;         /* sfondo dei campi */
+  --inchiostro: #17303a;     /* testo */
+  --telino: #17616b;         /* verde-azzurro dei telini chirurgici */
+  --telino-chiaro: #d9eaeb;  /* sfondo della voce selezionata */
+  --linea: #b9c9cc;          /* linee di separazione */
+  --iodio: #6e3b05;          /* testo delle parti da verificare */
+  --iodio-chiaro: #f9dfa3;   /* sfondo delle parti da verificare */
+}
+
+/* ===== 2. REGOLE GENERALI ===== */
+* {                          /* "*" significa: tutti gli elementi */
+  box-sizing: border-box;    /* bordi e spazi interni contano nella larghezza */
+}
+
+body {                       /* l'intera pagina */
+  margin: 0;                 /* toglie il bordo bianco predefinito */
+  background: var(--gesso);  /* usa il colore "gesso" definito sopra */
+  color: var(--inchiostro);  /* colore del testo */
+  font-family: "Segoe UI", "Avenir Next", Roboto, sans-serif; /* caratteri, in ordine di preferenza */
+  font-size: 1.0625rem;      /* grandezza del testo: circa 17 pixel */
+  line-height: 1.55;         /* distanza tra le righe */
+}
+
+a {                          /* i collegamenti */
+  color: var(--telino);      /* colore del collegamento */
+  overflow-wrap: anywhere;   /* manda a capo gli indirizzi troppo lunghi */
+}
+
+:focus-visible {             /* l'elemento raggiunto con il tasto Tab */
+  outline: 3px solid var(--iodio); /* contorno ben visibile */
+  outline-offset: 2px;       /* piccolo spazio tra elemento e contorno */
+}
+
+/* ===== 3. TESTATA E RICERCA ===== */
+.testata {                   /* il punto indica una "class" dell'HTML */
+  background: var(--telino); /* sfondo colorato */
+  color: var(--bianco);      /* testo bianco */
+  padding: 1.75rem clamp(1rem, 4vw, 3rem) 2rem; /* spazio interno: sopra, lati, sotto */
+}
+
+.testata h1 {                /* il titolo dentro la testata */
+  margin: 0 0 1.25rem;       /* spazio solo sotto */
+  font-size: clamp(1.75rem, 4vw, 2.5rem); /* si adatta allo schermo */
+  line-height: 1.1;          /* righe ravvicinate */
+  letter-spacing: -0.02em;   /* lettere leggermente più vicine */
+}
+
+.testata label {             /* la scritta sopra il campo di ricerca */
+  display: block;            /* occupa una riga intera */
+  margin-bottom: 0.4rem;     /* spazio sotto */
+}
+
+.testata input {             /* il campo di ricerca */
+  width: 100%;               /* largo quanto lo spazio disponibile... */
+  max-width: 40rem;          /* ...ma non oltre questa misura */
+  padding: 0.8rem 1rem;      /* spazio interno */
+  border: 0;                 /* nessun bordo */
+  border-radius: 4px;        /* angoli appena arrotondati */
+  background: var(--bianco); /* sfondo bianco */
+  color: var(--inchiostro);  /* testo scuro */
+  font: inherit;             /* stesso carattere della pagina */
+}
+
+.testata input:focus-visible { /* il campo mentre ci scrivi */
+  outline-color: var(--iodio-chiaro); /* contorno chiaro, visibile sul fondo scuro */
+}
+
+/* ===== 4. AVVERTENZA ===== */
+.avvertenza {                /* la fascia sotto la testata */
+  margin: 0;                 /* nessuno spazio esterno */
+  padding: 0.7rem clamp(1rem, 4vw, 3rem); /* spazio interno */
+  background: var(--telino-chiaro); /* sfondo chiaro */
+}
+
+/* ===== 5. LE DUE COLONNE ===== */
+.colonne {                   /* contiene distretti e schede */
+  display: grid;             /* dispone gli elementi in una griglia */
+  grid-template-columns: 13rem minmax(0, 46rem); /* prima colonna fissa, seconda flessibile */
+  gap: clamp(1.5rem, 5vw, 4rem); /* spazio tra le colonne */
+  padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; /* spazio interno */
+}
+
+/* ===== 6. DISTRETTI ===== */
+.distretti h2 {              /* il titolo "Distretti" */
+  margin: 0 0 0.6rem;        /* spazio solo sotto */
+  font-size: 1.0625rem;      /* grande come il testo */
+}
+
+.distretti ul {              /* l'elenco */
+  list-style: none;          /* toglie i pallini */
+  margin: 0;                 /* nessuno spazio esterno */
+  padding: 0;                /* nessuno spazio interno */
+  border-left: 2px solid var(--linea); /* linea verticale, come un asse del corpo */
+}
+
+.distretti button {          /* ogni distretto è un pulsante */
+  display: flex;             /* mette nome e numero sulla stessa riga */
+  justify-content: space-between; /* nome a sinistra, numero a destra */
+  gap: 0.75rem;              /* spazio minimo tra i due */
+  width: 100%;               /* largo quanto la colonna */
+  min-height: 2.75rem;       /* abbastanza alto da toccarlo con il dito */
+  align-items: center;       /* centra in verticale */
+  padding: 0.3rem 0.9rem;    /* spazio interno */
+  border: 0;                 /* nessun bordo */
+  background: none;          /* nessuno sfondo */
+  color: inherit;            /* stesso colore del testo */
+  font: inherit;             /* stesso carattere */
+  text-align: left;          /* testo a sinistra */
+  cursor: pointer;           /* il cursore diventa una manina */
+}
+
+.distretti button:hover {    /* quando ci passi sopra con il mouse */
+  text-decoration: underline; /* sottolinea */
+}
+
+.distretti button[aria-pressed="true"] { /* il distretto selezionato */
+  background: var(--telino-chiaro); /* sfondo chiaro */
+  box-shadow: -2px 0 0 var(--telino), inset 3px 0 0 var(--telino); /* ispessisce la linea a sinistra */
+  font-weight: 650;          /* testo più marcato */
+}
+
+/* ===== 7. ELENCO DELLE SCHEDE ===== */
+.conteggio {                 /* "3 schede" */
+  margin: 0 0 0.6rem;        /* spazio solo sotto */
+}
+
+.scheda {                    /* ogni scheda apribile */
+  border-top: 1px solid var(--linea); /* linea sopra */
+}
+
+.scheda:last-child {         /* l'ultima scheda */
+  border-bottom: 1px solid var(--linea); /* linea anche sotto */
+}
+
+.scheda summary {            /* la riga su cui si clicca */
+  padding: 1rem 0;           /* spazio sopra e sotto */
+  cursor: pointer;           /* il cursore diventa una manina */
+}
+
+.scheda summary h2 {         /* il titolo della scheda */
+  display: inline;           /* resta accanto al triangolino */
+  font-size: 1.3rem;         /* più grande del testo */
+  line-height: 1.25;         /* righe ravvicinate */
+}
+
+.tipo {                      /* "Classificazione, anca" */
+  display: block;            /* va su una riga propria */
+  padding-left: 1.1rem;      /* allineato al titolo */
+}
+
+.contenuto {                 /* ciò che appare aprendo la scheda */
+  padding: 0 0 2rem 1.1rem;  /* spazio sotto e a sinistra */
+}
+
+.contenuto h3 {              /* titoletti: Criteri, Interpretazione... */
+  margin: 1.6rem 0 0.4rem;   /* spazio sopra e sotto */
+  font-size: 1.0625rem;      /* grande come il testo */
+  color: var(--telino);      /* colorati */
+}
+
+.contenuto p {               /* i paragrafi */
+  margin: 0 0 0.5rem;        /* spazio solo sotto */
+}
+
+.contenuto ul {              /* gli elenchi puntati */
+  margin: 0;                 /* nessuno spazio esterno */
+  padding-left: 1.2rem;      /* rientro per i pallini */
+}
+
+.criteri {                   /* elenco "nome: descrizione" */
+  display: grid;             /* griglia */
+  grid-template-columns: 7.5rem minmax(0, 1fr); /* nome a sinistra, testo a destra */
+  gap: 0.6rem 1rem;          /* spazio tra righe e colonne */
+  margin: 0;                 /* nessuno spazio esterno */
+}
+
+.criteri dt {                /* il nome: "Tipo I" */
+  font-weight: 650;          /* marcato */
+}
+
+.criteri dd {                /* la descrizione */
+  margin: 0;                 /* toglie il rientro predefinito */
+}
+
+/* ===== 8. TABELLA SENSIBILITÀ E SPECIFICITÀ ===== */
+.tabella {                   /* contenitore della tabella */
+  overflow-x: auto;          /* se non ci sta, scorre di lato */
+}
+
+table {                      /* la tabella */
+  width: 100%;               /* larga quanto il contenitore */
+  border-collapse: collapse; /* una sola linea tra le celle */
+  font-variant-numeric: tabular-nums; /* cifre tutte della stessa larghezza */
+}
+
+th,                          /* le intestazioni... */
+td {                         /* ...e le celle */
+  padding: 0.5rem 1rem 0.5rem 0; /* spazio interno */
+  border-bottom: 1px solid var(--linea); /* linea sotto */
+  text-align: left;          /* testo a sinistra */
+  vertical-align: top;       /* allineate in alto */
+}
+
+/* ===== 9. PARTI DA VERIFICARE ===== */
+.da-verificare {             /* il riquadro color iodio */
+  margin-top: 1.6rem;        /* spazio sopra */
+  padding: 0.9rem 1.1rem;    /* spazio interno */
+  background: var(--iodio-chiaro); /* sfondo giallo-bruno */
+  color: var(--iodio);       /* testo marrone scuro */
+}
+
+.contenuto .da-verificare h3 { /* il titolo del riquadro */
+  margin-top: 0;             /* nessuno spazio sopra */
+  color: inherit;            /* stesso colore del riquadro */
+}
+
+.nota-scheda {               /* data di verifica e avvertenza in fondo */
+  margin-top: 1.6rem;        /* spazio sopra */
+  padding-top: 0.8rem;       /* spazio interno sopra */
+  border-top: 1px solid var(--linea); /* linea sopra */
+}
+
+/* ===== 10. SCHERMI PICCOLI =====
+   Queste regole valgono solo se lo schermo è largo al massimo 760 pixel. */
+@media (max-width: 760px) {
+  .colonne {                 /* le due colonne... */
+    grid-template-columns: minmax(0, 1fr); /* ...diventano una sola */
+    padding-top: 1.25rem;    /* meno spazio sopra */
+  }
+  .distretti ul {            /* i distretti... */
+    display: flex;           /* ...si mettono in riga... */
+    flex-wrap: wrap;         /* ...e vanno a capo quando serve */
+    border-left: 0;          /* senza la linea verticale */
+  }
+  .distretti button[aria-pressed="true"] { /* distretto selezionato */
+    box-shadow: inset 0 -3px 0 var(--telino); /* la linea passa sotto */
+  }
+  .criteri {                 /* nome e descrizione... */
+    grid-template-columns: minmax(0, 1fr); /* ...uno sotto l'altra */
+    gap: 0.1rem;             /* vicini tra loro */
+  }
+  .criteri dd {              /* dopo ogni descrizione... */
+    margin-bottom: 0.7rem;   /* ...un po' di spazio */
+  }
+}
