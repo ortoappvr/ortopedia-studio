@@ -1,0 +1,16 @@
+# File creati dal sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# File con chiavi e password: mai online
+.env
+.env.*
+
+# Le schede: stanno nel database Supabase, non su GitHub
+dati/
+
+# Documenti di lavoro: manuali, protocolli, revisioni
+*.docx
+*.pdf
+*.xlsx

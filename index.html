@@ -1,0 +1,68 @@
+<!-- Dice al browser che questo file è una pagina HTML moderna -->
+<!DOCTYPE html>
+<!-- Apre la pagina e dichiara che la lingua è l'italiano -->
+<html lang="it">
+
+<!-- "head": informazioni per il browser, non visibili nella pagina -->
+<head>
+  <!-- Permette di scrivere correttamente le lettere accentate -->
+  <meta charset="UTF-8">
+  <!-- Adatta la pagina alla larghezza dello schermo, anche sul telefono -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Chiede ai motori di ricerca di non elencare il sito (non lo rende privato!) -->
+  <meta name="robots" content="noindex">
+  <!-- Dice al browser che esistono sia la versione chiara sia quella scura -->
+  <meta name="color-scheme" content="light dark">
+  <!-- Il titolo che compare nella linguetta del browser -->
+  <title>Ortopedia Studio</title>
+  <!-- Icona della linguetta: lo stesso segno della testata, file in "immagini" -->
+  <link rel="icon" href="immagini/segno.svg" type="image/svg+xml">
+  <!-- Carica subito il carattere del sito, così il testo non cambia aspetto dopo -->
+  <link rel="preload" href="carattere/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Collega il file che definisce l'aspetto grafico -->
+  <link rel="stylesheet" href="css/stile.css">
+  <!-- Collega i file di comportamento, in ordine; "defer" = eseguili a pagina pronta -->
+  <script src="js/configurazione.js" defer></script>
+  <script src="js/accesso.js" defer></script>
+  <script src="js/schede.js" defer></script>
+  <script src="js/strumenti.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<!-- "body": tutto ciò che si vede nella pagina -->
+<!-- La classe "fuori" nasconde ricerca, preferiti e account finché non sei entrato -->
+<body class="fuori">
+
+  <!-- Barra in alto, uguale in tutte le pagine: nome, ricerca e preferiti -->
+  <header class="barra">
+    <!-- Nome del sito: cliccandolo si torna alla pagina iniziale -->
+    <a class="nome" href="#">
+      <!-- Il segno: una testa sferica nella sua cavità, come un'articolazione -->
+      <img src="immagini/segno.svg" alt="" width="32" height="32">
+      Ortopedia Studio
+    </a>
+    <!-- Etichetta della ricerca, letta dai lettori di schermo -->
+    <label class="solo-lettori" for="ricerca">Cerca nel sito</label>
+    <!-- Campo di ricerca; il "placeholder" è l'esempio in grigio -->
+    <input id="ricerca" type="search" placeholder="Cerca una scheda" autocomplete="off">
+    <!-- I collegamenti a preferiti e account -->
+    <nav class="voci" aria-label="Le tue pagine">
+      <a id="vai-preferiti" href="#preferiti">Preferiti</a>
+      <a id="vai-account" href="#account">Account</a>
+    </nav>
+  </header>
+
+  <!-- La pagina: app.js ci mette di volta in volta il contenuto giusto -->
+  <main id="pagina"><p>Caricamento…</p></main>
+
+  <!-- Avvertenza in fondo a tutte le pagine -->
+  <footer class="avvertenza">Strumento di studio: non sostituisce la decisione clinica. Non inserire dati di pazienti.</footer>
+
+  <!-- Messaggio mostrato solo se JavaScript è disattivato nel browser -->
+  <noscript>Per usare il sito attiva JavaScript nelle impostazioni del browser.</noscript>
+
+<!-- Chiude la parte visibile -->
+</body>
+<!-- Chiude la pagina -->
+</html>

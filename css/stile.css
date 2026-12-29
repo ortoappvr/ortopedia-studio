@@ -1,0 +1,1554 @@
+/* STILE.CSS: l'aspetto del sito. Una regola dice "questi elementi appaiono così". */
+
+/* ===== 1. CARATTERE ===== */
+@font-face {                   /* carica il carattere dalla cartella del sito */
+  font-family: "Onest";        /* il nome con cui lo usiamo */
+  src: url("../carattere/onest.woff2") format("woff2"); /* dove si trova */
+  font-weight: 100 900;        /* contiene tutti gli spessori */
+  font-display: swap;          /* intanto mostra il testo con un altro carattere */
+}
+
+/* ===== 2. COLORI =====
+   Ogni colore ha un nome: per cambiarlo ovunque basta modificarlo qui. */
+:root {
+  color-scheme: light dark;    /* il sito esiste in versione chiara e scura */
+  --fondo: #eceef6;            /* sfondo della pagina */
+  --superficie: #ffffff;       /* sfondo dei riquadri */
+  --testo: #17183b;            /* testo principale: blu notte */
+  --testo-tenue: #55577a;      /* testo secondario */
+  --linea: #d8dbea;            /* linee sottili */
+  --accento: #2431c9;          /* collegamenti e risposte scelte */
+  --accento-tenue: #e4e6fb;    /* sfondo leggero dello stesso colore */
+  --su-accento: #ffffff;       /* testo sopra l'accento */
+  --giallo: #ffc531;           /* avvisi */
+  --giallo-tenue: #ffe9b0;     /* sfondo delle parti da verificare */
+  --su-giallo-tenue: #17183b;  /* testo sopra quello sfondo */
+  --rosso: #c4122f;            /* emergenze */
+  --rosso-tenue: #fbe3e6;      /* sfondo leggero dello stesso colore */
+  --strumento: #17183b;        /* sfondo degli strumenti */
+}
+
+/* Versione scura: si attiva da sola se il dispositivo usa il tema scuro. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0f1022;          /* gli stessi nomi di sopra... */
+    --superficie: #1b1d38;     /* ...con colori adatti al buio */
+    --testo: #eef0fb;
+    --testo-tenue: #b0b3d2;
+    --linea: #343760;
+    --accento: #aab3ff;
+    --accento-tenue: #2a2e5c;
+    --su-accento: #11122a;
+    --giallo-tenue: #3b3014;
+    --su-giallo-tenue: #ffe09a;
+    --rosso: #ff8d9b;
+    --rosso-tenue: #45202c;
+    --strumento: #2c3068;
+  }
+}
+
+/* ===== 3. TINTE =====
+   Il colore e l'immagine di ogni sezione e di ogni distretto.
+   "tinta" è lo sfondo, "su-tinta" il testo che ci sta sopra. */
+[class*="tinta-"] {            /* valori di partenza, validi se non c'è di meglio */
+  --tinta: #17183b;            /* blu notte */
+  --su-tinta: #ffffff;         /* testo bianco */
+}
+
+.tinta-percorsi,               /* percorsi: rosso come il pronto soccorso */
+.tinta-emergenze {             /* rosso */
+  --tinta: #c4122f;
+}
+
+.tinta-ps {                    /* pronto soccorso: rosso come le emergenze */
+  --tinta: #c4122f;
+}
+
+.tinta-sintomi,                /* sintomi: come il reparto */
+.tinta-reparto {               /* reparto: petrolio */
+  --tinta: #0b5a75;
+}
+
+.tinta-ortogeriatria {         /* ortogeriatria: prugna */
+  --tinta: #6b2a63;
+}
+
+.tinta-indicazioni,            /* le tre sezioni chirurgiche: come la sala operatoria */
+.tinta-accessi,
+.tinta-chirurgia,
+.tinta-sala-operatoria {       /* sala operatoria: viola */
+  --tinta: #4b2a8f;
+}
+
+.tinta-riduzioni {             /* manovre: arancione bruciato */
+  --tinta: #a63c06;
+}
+
+.tinta-anatomia {              /* blu */
+  --tinta: #2431c9;
+}
+
+.tinta-elettroliti {           /* giallo, con testo scuro */
+  --tinta: #ffc531;
+  --su-tinta: #17183b;
+}
+
+.tinta-classificazioni {       /* verde */
+  --tinta: #086b52;
+}
+
+.tinta-test-clinici {          /* lilla, con testo scuro */
+  --tinta: #cfc6ff;
+  --su-tinta: #17183b;
+}
+
+.tinta-regole {                /* come i riquadri normali */
+  --tinta: var(--superficie);
+  --su-tinta: var(--testo);
+}
+
+.tinta-preferiti,              /* preferiti... */
+.tinta-ricerca {               /* ...e risultati: nessun riquadro colorato */
+  --tinta: transparent;
+  --su-tinta: var(--testo);
+}
+
+/* L'immagine: sta dietro al testo e prende il colore della tinta. */
+[class*="tinta-"]::before {    /* un elemento creato dal CSS, non presente nell'HTML */
+  position: absolute;          /* posizione libera */
+  inset: 0 0 0 auto;           /* attaccata a destra */
+  z-index: -1;                 /* dietro al testo */
+  width: 62%;                  /* larghezza */
+  background-repeat: no-repeat; /* una sola volta */
+  background-size: cover;      /* riempie lo spazio */
+  mix-blend-mode: screen;      /* il nero della radiografia sparisce, resta l'osso */
+  opacity: 0.6;                /* un po' trasparente */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%); /* sfuma verso sinistra */
+  mask-image: linear-gradient(to right, transparent, #000 45%); /* lo stesso, per gli altri browser */
+}
+
+.tinta-emergenze::before,
+.tinta-ps::before,
+.tinta-percorsi::before,
+.tinta-distretto-caviglia-e-piede::before {
+  content: "";                 /* necessario perché l'elemento compaia */
+  background-image: url("../immagini/sfondo-caviglia-frontale.jpg"); /* la radiografia */
+  background-position: 50% 70%; /* quale parte mostrare */
+}
+
+.tinta-indicazioni::before,
+.tinta-accessi::before,
+.tinta-chirurgia::before,
+.tinta-sala-operatoria::before,
+.tinta-distretto-caviglia-e-piede::before {
+  content: "";
+  background-image: url("../immagini/sfondo-caviglia-laterale.jpg");
+  background-position: 50% 70%;
+}
+
+.tinta-anatomia::before {
+  content: "";
+  background-image: url("../immagini/sfondo-ginocchio-laterale.jpg");
+  background-position: 50% 28%;
+}
+
+.tinta-classificazioni::before,
+.tinta-distretto-gomito::before {
+  content: "";
+  background-image: url("../immagini/sfondo-gomito-laterale.jpg");
+  background-position: 100% 80%;
+}
+
+.tinta-riduzioni::before,
+.tinta-ortogeriatria::before,
+.tinta-reparto::before,
+.tinta-sintomi::before,
+.tinta-distretto-ginocchio::before {
+  content: "";
+  background-image: url("../immagini/sfondo-ginocchio-frontale.jpg");
+  background-position: 50% 45%;
+}
+
+.tinta-elettroliti::before,    /* disegni: niente sfumatura né trasparenza */
+.tinta-test-clinici::before {
+  content: "";
+  inset: 0 2rem 0 auto;        /* un po' staccati dal bordo */
+  width: 15rem;                /* larghezza */
+  background-size: contain;    /* interi, senza tagli */
+  background-position: 100% 50%; /* a destra, al centro */
+  mix-blend-mode: normal;      /* colori normali */
+  opacity: 1;                  /* pieni */
+  -webkit-mask-image: none;    /* senza sfumatura */
+  mask-image: none;
+}
+
+.tinta-elettroliti::before {
+  background-image: url("../immagini/sfondo-ecg.svg");
+}
+
+.tinta-test-clinici::before {
+  background-image: url("../immagini/sfondo-goniometro.svg");
+  width: 10rem;
+}
+
+/* ===== 4. REGOLE GENERALI ===== */
+*,                             /* "*" significa: tutti gli elementi... */
+*::before,                     /* ...compresi quelli creati dal CSS */
+*::after {
+  box-sizing: border-box;      /* bordi e spazi interni contano nella larghezza */
+}
+
+body {                         /* l'intera pagina */
+  margin: 0;                   /* toglie il bordo predefinito */
+  background: var(--fondo);    /* colore di sfondo */
+  color: var(--testo);         /* colore del testo */
+  font-family: "Onest", "Segoe UI", system-ui, sans-serif; /* il carattere, con le riserve */
+  font-size: 1.0625rem;        /* grandezza del testo: 17 pixel */
+  line-height: 1.5;            /* distanza tra le righe */
+}
+
+a {                            /* i collegamenti */
+  color: var(--accento);       /* colore */
+}
+
+button,                        /* pulsanti... */
+input,                         /* ...campi... */
+select {                       /* ...e menu a tendina */
+  font: inherit;               /* stesso carattere della pagina */
+  color: inherit;              /* stesso colore del testo */
+}
+
+:focus-visible {               /* l'elemento raggiunto con il tasto Tab */
+  outline: 3px solid var(--testo); /* contorno ben visibile */
+  outline-offset: 3px;         /* piccolo spazio intorno */
+}
+
+.solo-lettori {                /* testo per i soli lettori di schermo */
+  position: absolute;          /* fuori dalla disposizione normale */
+  width: 1px;                  /* praticamente invisibile */
+  height: 1px;                 /* ma ancora leggibile dai lettori */
+  overflow: hidden;            /* nasconde ciò che esce */
+  clip-path: inset(50%);       /* ritaglia tutto */
+}
+
+/* ===== 5. BARRA IN ALTO ===== */
+.barra,                        /* la barra... */
+#pagina,                       /* ...il contenuto... */
+.avvertenza {                  /* ...e la riga in fondo: stessa larghezza */
+  width: min(100% - 2.5rem, 75rem); /* mai più larghi di così */
+  margin-inline: auto;         /* al centro */
+}
+
+.barra {                       /* la barra */
+  display: flex;               /* elementi affiancati */
+  flex-wrap: wrap;             /* a capo se serve */
+  align-items: center;         /* centrati in altezza */
+  justify-content: space-between; /* distribuiti */
+  gap: 0.75rem 1.5rem;         /* spazio tra loro */
+  padding: 1.5rem 0;           /* spazio sopra e sotto */
+}
+
+.nome,                         /* il nome del sito... */
+.voci a {                      /* ...e i collegamenti a preferiti e account */
+  display: flex;               /* segno e testo affiancati */
+  align-items: center;         /* centrati */
+  gap: 0.65rem;                /* spazio tra i due */
+  min-height: 3rem;            /* facili da toccare */
+  color: var(--testo);         /* colore del testo */
+  font-weight: 650;            /* marcati */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.nome {                        /* il nome */
+  font-size: 1.25rem;          /* più grande */
+  font-weight: 750;            /* più marcato */
+}
+
+.voci a:hover,                 /* passando con il mouse... */
+.voci a[aria-current] {        /* ...o quando sei in quella pagina */
+  text-decoration: underline;  /* sottolineato */
+  text-decoration-thickness: 3px; /* linea spessa */
+  text-underline-offset: 6px;  /* staccata dal testo */
+}
+
+#ricerca {                     /* il campo di ricerca */
+  flex: 0 1 28rem;             /* larghezza flessibile */
+  min-width: 0;                /* può restringersi */
+  height: 3.25rem;             /* altezza comoda */
+  padding: 0 1.5rem;           /* spazio interno */
+  border: 0;                   /* senza bordo */
+  border-radius: 1.65rem;      /* a pillola */
+  background: var(--superficie); /* sfondo */
+}
+
+.voci {                        /* preferiti e account */
+  display: flex;               /* affiancati */
+  gap: 1.25rem;                /* spazio tra i due */
+}
+
+.fuori #ricerca,               /* finché non sei entrato... */
+.fuori .voci {                 /* ...niente ricerca né collegamenti */
+  display: none;               /* nascosti */
+}
+
+#ricerca::placeholder {        /* l'esempio in grigio */
+  color: var(--testo-tenue);   /* ben leggibile anche al buio */
+  opacity: 1;                  /* senza trasparenza */
+}
+
+/* ===== 6. LA PAGINA ===== */
+#pagina {                      /* il contenuto, uno alla volta */
+  min-height: calc(100vh - 10rem); /* tiene l'avvertenza in basso */
+}
+
+#pagina h1:focus {             /* titolo raggiunto in automatico */
+  outline: none;               /* senza contorno: non è un pulsante */
+}
+
+#pagina h2 {                   /* i titoletti */
+  margin: 2rem 0 0.9rem;       /* spazio */
+  font-size: 1.375rem;         /* grandezza */
+  font-weight: 750;            /* marcati */
+  line-height: 1.2;            /* righe ravvicinate */
+  letter-spacing: -0.01em;     /* lettere appena più vicine */
+}
+
+#pagina p {                    /* i paragrafi */
+  max-width: 68ch;             /* righe non troppo lunghe */
+  margin: 0;                   /* nessuno spazio esterno */
+}
+
+#pagina ul {                   /* gli elenchi puntati */
+  max-width: 68ch;             /* righe non troppo lunghe */
+  margin: 0;                   /* nessuno spazio esterno */
+  padding-left: 1.2rem;        /* rientro */
+}
+
+#pagina li + li {              /* ogni voce dopo la prima */
+  margin-top: 0.4rem;          /* un po' di respiro */
+}
+
+.avvertenza {                  /* la riga in fondo */
+  padding: 2rem 0;             /* spazio interno */
+  color: var(--testo-tenue);   /* tenue */
+  font-size: 0.9375rem;        /* più piccola */
+}
+
+.percorso {                    /* "Home / Classificazioni": dove ti trovi */
+  display: flex;               /* voci affiancate */
+  flex-wrap: wrap;             /* a capo se serve */
+  align-items: center;         /* centrate in altezza */
+  gap: 0 0.6rem;               /* spazio */
+  margin-bottom: 0.5rem;       /* spazio sotto */
+  color: var(--testo-tenue);   /* tenue */
+}
+
+.percorso a {                  /* i collegamenti del percorso */
+  padding: 0.5rem 0;           /* più facili da toccare */
+  color: var(--testo);         /* colore del testo */
+  font-weight: 600;            /* marcati */
+  text-underline-offset: 4px;  /* sottolineatura staccata */
+}
+
+.introduzione {                /* frasi come "3 schede" */
+  color: var(--testo-tenue);   /* tenue */
+}
+
+/* La testata colorata in cima a sezioni, distretti e schede. */
+.testata {                     /* il riquadro */
+  position: relative;          /* l'immagine si misura da qui */
+  isolation: isolate;          /* l'immagine si mescola solo con questo riquadro */
+  overflow: hidden;            /* taglia ciò che esce dagli angoli */
+  display: flex;               /* elementi in colonna... */
+  flex-direction: column;      /* ...uno sotto l'altro */
+  align-items: flex-start;     /* allineati a sinistra */
+  gap: 1rem;                   /* spazio tra loro */
+  padding: clamp(1.5rem, 3.5vw, 2.5rem); /* spazio interno */
+  border-radius: 1.75rem;      /* angoli molto arrotondati */
+  background-color: var(--tinta); /* il colore della sezione */
+  color: var(--su-tinta);      /* il testo */
+}
+
+.testata::before {             /* l'immagine della testata */
+  width: 42%;                  /* più stretta che nei riquadri */
+}
+
+.testata.tinta-elettroliti::before, /* i disegni: piccoli, lontani dal titolo */
+.testata.tinta-test-clinici::before {
+  width: min(22%, 13rem);      /* larghezza */
+}
+
+.testata h1 {                  /* il titolo */
+  max-width: min(17em, 74%);   /* non arriva sopra l'immagine */
+  margin: 0;                   /* nessuno spazio */
+  font-size: clamp(2rem, 4.6vw, 3.25rem); /* si adatta allo schermo */
+  font-weight: 800;            /* molto marcato */
+  line-height: 1.03;           /* righe ravvicinate */
+  letter-spacing: -0.02em;     /* lettere più vicine */
+  text-wrap: balance;          /* righe di lunghezza simile */
+}
+
+#pagina .testata p {           /* la frase sotto il titolo */
+  max-width: 36rem;            /* non arriva sopra l'immagine */
+  font-size: 1.1875rem;        /* più grande */
+  line-height: 1.45;           /* distanza tra le righe */
+}
+
+.tinta-preferiti,              /* preferiti e risultati */
+.tinta-ricerca {
+  padding: 0.5rem 0 0;         /* senza riquadro non serve spazio */
+}
+
+/* ===== 7. PAGINA INIZIALE ===== */
+.riquadri {                    /* i riquadri delle sezioni */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(12, minmax(0, 1fr)); /* dodici colonne uguali */
+  grid-auto-rows: minmax(6.4rem, auto); /* altezza minima delle righe */
+  gap: 1rem;                   /* spazio tra loro */
+}
+
+.riquadro {                    /* un riquadro */
+  position: relative;          /* l'immagine si misura da qui */
+  isolation: isolate;          /* l'immagine si mescola solo con questo riquadro */
+  overflow: hidden;            /* taglia ciò che esce dagli angoli */
+  display: flex;               /* nome e descrizione... */
+  flex-direction: column;      /* ...uno sotto l'altro... */
+  justify-content: space-between; /* ...in alto e in basso */
+  grid-column: span 3;         /* largo tre colonne su dodici */
+  grid-row: span 2;            /* alto due righe */
+  gap: 0.75rem;                /* spazio minimo tra i due */
+  padding: 1.6rem 1.75rem;     /* spazio interno */
+  border-radius: 1.75rem;      /* angoli molto arrotondati */
+  background-color: var(--tinta); /* il colore della sezione */
+  color: var(--su-tinta);      /* il testo */
+  line-height: 1.35;           /* distanza tra le righe */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.riquadro strong {             /* il nome della sezione */
+  font-size: 1.625rem;         /* grande */
+  font-weight: 800;            /* molto marcato */
+  line-height: 1.05;           /* righe ravvicinate */
+  letter-spacing: -0.02em;     /* lettere più vicine */
+}
+
+.riquadro span {               /* la descrizione */
+  max-width: 17rem;            /* va a capo prima dell'immagine */
+  font-weight: 500;            /* poco marcata */
+  text-shadow: 0 0 10px var(--tinta), 0 0 4px var(--tinta); /* alone: stacca il testo dall'osso */
+}
+
+.riquadro:hover strong {       /* passando con il mouse */
+  text-decoration: underline;  /* sottolinea il nome */
+  text-decoration-thickness: 3px; /* linea spessa */
+  text-underline-offset: 6px;  /* staccata dal testo */
+}
+
+.riquadro.tinta-anatomia::before { /* la radiografia del ginocchio */
+  width: 100%;                 /* occupa tutto il riquadro */
+}
+
+.riquadro.tinta-classificazioni::before {
+  width: 90%;                  /* il gomito */
+  opacity: 0.5;                /* più leggero */
+}
+
+.riquadro.tinta-elettroliti::before, /* i disegni stanno al centro del riquadro */
+.riquadro.tinta-test-clinici::before {
+  inset: 4.4rem 1.75rem 4.6rem; /* tra il nome e la descrizione */
+  width: auto;                 /* larghezza disponibile */
+  background-position: 0 50%;  /* a sinistra */
+}
+
+.grandi .riquadro {            /* i riquadri grandi: pronto soccorso, reparto e sala */
+  grid-column: span 4;         /* un terzo di riga ciascuno */
+  min-height: 17rem;           /* alti */
+  padding: 2rem;               /* più spazio interno */
+}
+
+.grandi .riquadro strong {     /* il nome */
+  font-size: clamp(2.125rem, 3.5vw, 2.875rem); /* il testo più grande della pagina */
+}
+
+.grandi .riquadro span {       /* la descrizione */
+  font-size: 1.1875rem;        /* più grande */
+}
+
+/* Gli strumenti: scuri, per distinguerli dalle schede da leggere. */
+.strumenti {                   /* il gruppo */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); /* quanti ce ne stanno */
+  gap: 0.75rem;                /* spazio */
+}
+
+.strumento-link {              /* uno strumento */
+  display: flex;               /* nome e spiegazione... */
+  flex-direction: column;      /* ...uno sotto l'altro */
+  gap: 0.5rem;                 /* spazio */
+  padding: 1.4rem 1.5rem;      /* spazio interno */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: var(--strumento); /* sfondo scuro */
+  color: #ffffff;              /* testo bianco */
+  line-height: 1.35;           /* distanza tra le righe */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.strumento-link strong {       /* il nome */
+  color: #ffc531;              /* giallo */
+  font-size: 1.3125rem;        /* grande */
+  font-weight: 750;            /* marcato */
+  line-height: 1.15;           /* righe ravvicinate */
+}
+
+.strumento-link:hover strong { /* passando con il mouse */
+  text-decoration: underline;  /* sottolinea il nome */
+  text-decoration-thickness: 2px; /* linea spessa */
+  text-underline-offset: 4px;  /* staccata dal testo */
+}
+
+.strumenti.allarme .strumento-link { /* lo strumento per chi sta male */
+  padding: 1.75rem 2rem;       /* più spazio */
+  background: #c4122f;         /* rosso */
+  font-size: 1.1875rem;        /* testo più grande */
+}
+
+.strumenti.allarme strong {    /* il suo nome */
+  color: #ffffff;              /* bianco */
+  font-size: clamp(1.6rem, 3.4vw, 2.25rem); /* molto grande */
+}
+
+.problemi {                    /* "Che cosa succede?" */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); /* quanti ce ne stanno */
+  gap: 0.75rem;                /* spazio */
+}
+
+.problema {                    /* un problema */
+  display: flex;               /* nome ed esempi... */
+  flex-direction: column;      /* ...uno sotto l'altro */
+  gap: 0.4rem;                 /* spazio */
+  padding: 1.4rem 1.5rem;      /* spazio interno */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: #0b5a75;         /* petrolio, come la pagina Reparto */
+  color: #ffffff;              /* testo bianco */
+  line-height: 1.35;           /* distanza tra le righe */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.problema strong {             /* il nome del problema */
+  font-size: 1.375rem;         /* grande */
+  font-weight: 750;            /* marcato */
+  line-height: 1.15;           /* righe ravvicinate */
+}
+
+.zone {                        /* "Dove fa male?" */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); /* quante ce ne stanno */
+  gap: 0.75rem;                /* spazio */
+}
+
+.zona {                        /* una parte del corpo */
+  position: relative;          /* l'immagine si misura da qui */
+  isolation: isolate;          /* l'immagine si mescola solo qui */
+  overflow: hidden;            /* taglia ciò che esce */
+  display: flex;               /* per allineare il nome */
+  align-items: center;         /* al centro in altezza */
+  min-height: 6.5rem;          /* facile da toccare */
+  padding: 1.25rem 1.5rem;     /* spazio interno */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: var(--strumento); /* sfondo scuro */
+  color: #ffffff;              /* testo bianco */
+  font-size: 1.375rem;         /* grande */
+  font-weight: 750;            /* marcato */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.problema:hover strong,        /* passando con il mouse */
+.zona:hover {
+  text-decoration: underline;  /* sottolinea */
+  text-decoration-thickness: 3px; /* linea spessa */
+  text-underline-offset: 5px;  /* staccata dal testo */
+}
+
+.distretti {                   /* i collegamenti ai distretti */
+  display: flex;               /* affiancati */
+  flex-wrap: wrap;             /* a capo se serve */
+  gap: 0.6rem;                 /* spazio */
+}
+
+.distretti a {                 /* un distretto */
+  padding: 0.7rem 1.35rem;     /* spazio interno */
+  border-radius: 1.6rem;       /* a pillola */
+  background: var(--superficie); /* sfondo */
+  color: var(--testo);         /* colore */
+  font-weight: 650;            /* marcato */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.distretti a:hover {           /* passando con il mouse */
+  background: var(--testo);    /* colori invertiti */
+  color: var(--fondo);
+}
+
+/* ===== 8. ELENCHI DI SCHEDE ===== */
+.elenco {                      /* un gruppo di schede */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); /* quante colonne ci stanno */
+  gap: 0.75rem;                /* spazio tra loro */
+}
+
+.testata + .blocco,            /* riquadro o elenco subito sotto la testata... */
+.testata + .elenco,
+.introduzione + .elenco {      /* ...o sotto il numero dei risultati */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+.rapido {                      /* elenco di soli titoli */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); /* più colonne */
+}
+
+.rapido .voce {                /* un titolo */
+  justify-content: center;     /* al centro in altezza */
+  padding: 1rem 1.25rem;       /* meno spazio */
+}
+
+.urgenti .voce {               /* le emergenze del pronto soccorso */
+  min-height: 4.75rem;         /* facili da toccare */
+  background: #c4122f;         /* rosso */
+  color: #ffffff;              /* testo bianco */
+}
+
+.voce {                        /* una scheda dell'elenco */
+  display: flex;               /* titolo, definizione, etichetta... */
+  flex-direction: column;      /* ...uno sotto l'altro */
+  align-items: flex-start;     /* allineati a sinistra */
+  padding: 1.25rem 1.5rem;     /* spazio interno */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  color: var(--testo);         /* colore */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.voce strong {                 /* il titolo */
+  font-size: 1.1875rem;        /* più grande */
+  font-weight: 750;            /* marcato */
+  line-height: 1.25;           /* distanza tra le righe */
+}
+
+.etichetta {                   /* il distretto o la sezione della scheda */
+  margin-top: auto;            /* spinta in fondo al riquadro */
+  padding: 0.2rem 0.75rem;     /* spazio interno */
+  border-radius: 1rem;         /* a pillola */
+  background: var(--tinta, var(--fondo)); /* il colore della sezione, o grigio chiaro */
+  color: var(--su-tinta, var(--testo)); /* il testo adatto */
+  font-size: 0.9375rem;        /* piccola */
+  font-weight: 650;            /* marcata */
+}
+
+.etichetta.tinta-regole {      /* il bianco non si vedrebbe */
+  --tinta: var(--fondo);       /* usa il grigio chiaro */
+}
+
+.etichetta::before {           /* nelle etichette... */
+  display: none;               /* ...niente radiografie */
+}
+
+.voce small {                  /* la definizione sotto il titolo */
+  margin: 0.4rem 0 0.9rem;     /* spazio sopra e sotto */
+  color: var(--testo-tenue);   /* tenue */
+  font-size: 1rem;             /* più piccola */
+  font-weight: 400;            /* normale */
+  line-height: 1.45;           /* distanza tra le righe */
+}
+
+.voce:hover strong {           /* passando con il mouse */
+  text-decoration: underline;  /* sottolinea il titolo */
+  text-decoration-thickness: 2px; /* linea spessa */
+  text-underline-offset: 4px;  /* staccata dal testo */
+}
+
+/* ===== 9. LA SCHEDA ===== */
+.scheda {                      /* tutta la scheda */
+  --linea-passi: #c4122f;      /* colore della linea dei passaggi */
+  display: grid;               /* un riquadro sotto l'altro */
+  grid-template-columns: minmax(0, 1fr); /* una colonna */
+  gap: 1rem;                   /* spazio tra i riquadri */
+}
+
+.scheda-indicazioni,           /* nelle schede chirurgiche la linea è viola: il rosso resta per i pericoli */
+.scheda-accessi,
+.scheda-chirurgia {
+  --linea-passi: #8f73d6;
+}
+
+.scheda-score,
+.scheda-calcolatori {          /* negli score e nei calcolatori la linea è blu */
+  --linea-passi: var(--accento);
+}
+
+.scheda-elettroliti {          /* negli elettroliti la linea è gialla */
+  --linea-passi: #ffc531;
+}
+
+.pulsante {                    /* i pulsanti: preferiti, azzera */
+  min-height: 3rem;            /* facile da toccare */
+  padding: 0.4rem 1.4rem;      /* spazio interno */
+  border: 0;                   /* senza bordo */
+  border-radius: 1.5rem;       /* a pillola */
+  background: var(--testo);    /* sfondo pieno */
+  color: var(--fondo);         /* testo in contrasto */
+  font-weight: 700;            /* marcato */
+  cursor: pointer;             /* manina */
+}
+
+a.pulsante {                   /* collegamenti con l'aspetto di un pulsante */
+  display: inline-flex;        /* per centrare il testo */
+  align-items: center;         /* al centro in altezza */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.pulsante.chiaro {             /* pulsanti meno importanti */
+  background: var(--fondo);    /* sfondo chiaro */
+  color: var(--testo);         /* testo scuro */
+}
+
+.pulsante.chiama {             /* pulsanti per telefonare */
+  background: #c4122f;         /* rosso */
+  color: #ffffff;              /* testo bianco */
+}
+
+.collegamenti,                 /* i collegamenti ad altre schede... */
+.chiamate,                     /* ...le persone da chiamare... */
+.comandi {                     /* ...e i comandi delle domande guidate */
+  display: flex;               /* affiancati */
+  flex-wrap: wrap;             /* a capo se serve */
+  align-items: center;         /* centrati */
+  gap: 0.6rem 0.75rem;         /* spazio */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+.collegamenti:empty,           /* se non contengono nulla */
+.chiamate:empty {
+  display: none;               /* non occupano spazio */
+}
+
+.testata .pulsante {           /* il pulsante dei preferiti nella testata */
+  margin-top: 0.25rem;         /* un po' di spazio */
+  border: 2px solid var(--su-tinta); /* bordo del colore del testo */
+  background: transparent;     /* senza sfondo */
+  color: var(--su-tinta);      /* testo */
+}
+
+.testata .pulsante:hover,      /* passando con il mouse... */
+.testata .pulsante[aria-pressed="true"] { /* ...o quando è già nei preferiti */
+  background: var(--su-tinta); /* sfondo pieno */
+  color: var(--tinta);         /* testo del colore della sezione */
+}
+
+.testata :focus-visible {      /* il contorno sopra il colore */
+  outline-color: var(--su-tinta); /* ben visibile */
+}
+
+#pagina .bozza {               /* avviso: scheda non ancora controllata */
+  max-width: none;             /* largo quanto la scheda */
+  padding: 0.9rem 1.5rem;      /* spazio interno */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--giallo);   /* sfondo giallo */
+  color: #17183b;              /* testo scuro */
+  font-weight: 650;            /* marcato */
+}
+
+#pagina .scheda-elettroliti .bozza { /* sotto la testata gialla il giallo si confonde */
+  background: #17183b;         /* sfondo scuro */
+  color: #ffc531;              /* testo giallo */
+}
+
+.blocco {                      /* un riquadro bianco */
+  padding: clamp(1.35rem, 3vw, 2.25rem); /* spazio interno */
+  border-radius: 1.75rem;      /* angoli molto arrotondati */
+  background: var(--superficie); /* sfondo */
+}
+
+#pagina .blocco > h2,          /* il titolo in cima a un riquadro */
+#pagina .da-verificare h2 {
+  margin-top: 0;               /* nessuno spazio sopra */
+}
+
+.coppia {                      /* interpretazione e limiti */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); /* affiancati se c'è spazio */
+  gap: 1rem;                   /* spazio */
+}
+
+.criteri {                     /* elenco "nome: descrizione" */
+  margin: 0;                   /* nessuno spazio esterno */
+}
+
+.criteri div {                 /* una riga */
+  display: grid;               /* griglia */
+  grid-template-columns: 11rem minmax(0, 1fr); /* nome a sinistra, testo a destra */
+  gap: 0.25rem 1.5rem;         /* spazio */
+  padding: 0.9rem 0;           /* spazio sopra e sotto */
+}
+
+.criteri div + div {           /* ogni riga dopo la prima */
+  border-top: 1px solid var(--linea); /* linea sopra */
+}
+
+.criteri dt {                  /* il nome: "Tipo I" */
+  font-weight: 750;            /* marcato */
+}
+
+.criteri dd {                  /* la descrizione */
+  max-width: 68ch;             /* righe non troppo lunghe */
+  margin: 0;                   /* toglie il rientro */
+}
+
+.da-verificare {               /* il riquadro giallo */
+  padding: clamp(1.35rem, 3vw, 2.25rem); /* spazio interno */
+  border-radius: 1.75rem;      /* angoli molto arrotondati */
+  background: var(--giallo-tenue); /* sfondo */
+  color: var(--su-giallo-tenue); /* testo */
+}
+
+.nota-scheda {                 /* fonti, data di verifica e avvertenza */
+  padding: 0 clamp(0rem, 3vw, 2.25rem); /* allineata al testo dei riquadri */
+  color: var(--testo-tenue);   /* tenue */
+  font-size: 0.9375rem;        /* più piccola */
+  overflow-wrap: anywhere;     /* manda a capo le parole troppo lunghe */
+}
+
+#pagina .nota-scheda h2 {      /* il titolo "Fonti" */
+  margin-top: 1rem;            /* spazio sopra */
+  color: var(--testo);         /* colore pieno */
+}
+
+#pagina .nota-scheda p {       /* data e avvertenza */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+/* ===== 10. TABELLE ===== */
+.tabella {                     /* contenitore */
+  overflow-x: auto;            /* se non ci sta, scorre di lato */
+}
+
+table {                        /* la tabella */
+  width: 100%;                 /* larga quanto il contenitore */
+  border-collapse: collapse;   /* una sola linea tra le celle */
+  font-variant-numeric: tabular-nums; /* cifre allineate */
+}
+
+th,                            /* intestazioni... */
+td {                           /* ...e celle */
+  padding: 0.75rem 1rem 0.75rem 0; /* spazio interno */
+  border-bottom: 1px solid var(--linea); /* linea sotto */
+  text-align: left;            /* a sinistra */
+  vertical-align: top;         /* in alto */
+}
+
+tr:last-child > * {            /* l'ultima riga */
+  border-bottom: 0;            /* senza linea */
+}
+
+.dosi {                        /* la tabella con le dosi calcolate */
+  margin-bottom: 1rem;         /* spazio sotto */
+  font-size: 1.125rem;         /* più grande: va letta senza errori */
+}
+
+.dosi td {                     /* le celle */
+  font-weight: 650;            /* marcate */
+}
+
+.strumento > div + .pulsante { /* il pulsante Azzera sotto un elenco */
+  margin-top: 1.25rem;         /* spazio sopra */
+}
+
+/* ===== 11. PASSAGGI LUNGO LA LINEA ===== */
+.flusso {                      /* l'elenco dei passaggi */
+  position: relative;          /* la linea si misura da qui */
+  margin: 0;                   /* nessuno spazio esterno */
+  padding: 0;                  /* nessuno spazio interno */
+  list-style: none;            /* senza numeri: c'è la linea */
+}
+
+.passo {                       /* un passaggio */
+  position: relative;          /* fermata e linea si misurano da qui */
+  padding: 0 0 2.1rem 4rem;    /* spazio a sinistra per la linea */
+}
+
+#pagina .passo + .passo {      /* toglie lo spazio degli elenchi normali */
+  margin-top: 0;               /* la linea deve essere continua */
+}
+
+.passo::before {               /* il tratto di linea del passaggio */
+  content: "";                 /* senza testo */
+  position: absolute;          /* posizione libera */
+  left: 0.8rem;                /* distanza da sinistra */
+  top: 0.4rem;                 /* parte dalla fermata */
+  bottom: -0.4rem;             /* arriva alla fermata dopo */
+  width: 0.75rem;              /* spessore */
+  background: var(--linea-passi); /* colore */
+}
+
+.passo:last-child {            /* l'ultimo passaggio */
+  padding-bottom: 0;           /* nessuno spazio sotto */
+}
+
+.passo:last-child::before {    /* dopo l'ultima fermata */
+  display: none;               /* la linea finisce */
+}
+
+.passo::after {                /* la fermata: un cerchio */
+  content: "";                 /* senza testo */
+  position: absolute;          /* posizione libera */
+  left: 0;                     /* a sinistra */
+  top: -0.25rem;               /* all'altezza del titolo */
+  width: 2.35rem;              /* larghezza */
+  height: 2.35rem;             /* altezza */
+  border: 0.55rem solid var(--linea-passi); /* bordo spesso */
+  border-radius: 50%;          /* rotonda */
+  background: var(--superficie); /* vuota al centro */
+}
+
+.passo.urgente::after {        /* la fermata dei passaggi urgenti */
+  border-color: #c4122f;       /* rossa */
+  background: #c4122f;         /* piena */
+}
+
+#pagina .passo h2 {            /* il titolo del passaggio */
+  margin: 0 0 0.6rem;          /* spazio */
+  font-size: 1.5rem;           /* grande */
+}
+
+#pagina .passo.urgente h2 {    /* il titolo dei passaggi urgenti */
+  color: var(--rosso);         /* rosso */
+}
+
+.passo ul {                    /* gli elenchi dentro i passaggi */
+  list-style: disc;            /* punti pieni */
+}
+
+.rami {                        /* le alternative "se... allora..." */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); /* affiancate se c'è spazio */
+  gap: 0.75rem;                /* spazio */
+}
+
+ul + .rami {                   /* alternative dopo un elenco */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+.ramo {                        /* una alternativa */
+  padding: 1.1rem 1.3rem;      /* spazio interno */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--fondo);    /* sfondo */
+}
+
+.ramo strong {                 /* la condizione */
+  display: block;              /* su una riga propria */
+  margin-bottom: 0.25rem;      /* spazio sotto */
+  font-weight: 750;            /* marcata */
+  line-height: 1.3;            /* righe ravvicinate */
+}
+
+.fatto {                       /* la casella "Fatto" */
+  display: inline-flex;        /* casella e testo affiancati */
+  align-items: center;         /* centrati */
+  gap: 0.6rem;                 /* spazio */
+  min-height: 2.75rem;         /* facile da toccare */
+  margin-top: 0.5rem;          /* spazio sopra */
+  font-weight: 650;            /* marcata */
+  cursor: pointer;             /* manina */
+}
+
+.fatto input {                 /* la casella */
+  width: 1.4rem;               /* larghezza */
+  height: 1.4rem;              /* altezza */
+  accent-color: #086b52;       /* verde quando è spuntata */
+}
+
+#pagina .spunte {              /* i controlli con una casella ciascuno */
+  padding: 0;                  /* nessun rientro */
+  list-style: none;            /* niente punti: ci sono le caselle */
+}
+
+.spunte label {                /* un controllo */
+  display: flex;               /* casella e testo affiancati */
+  align-items: flex-start;     /* allineati in alto */
+  gap: 0.75rem;                /* spazio */
+  padding: 0.5rem 0;           /* facile da toccare */
+  cursor: pointer;             /* manina */
+}
+
+.spunte input {                /* la casella */
+  flex: none;                  /* non si restringe */
+  width: 1.4rem;               /* larghezza */
+  height: 1.4rem;              /* altezza */
+  margin: 0.1rem 0 0;          /* in linea con la prima riga */
+  accent-color: #086b52;       /* verde quando è spuntata */
+}
+
+.spunte input:checked + span { /* un controllo già fatto */
+  color: var(--testo-tenue);   /* più leggero */
+}
+
+.passo.completato > ul,        /* un passaggio già fatto... */
+.passo.completato > .rami {
+  opacity: 0.5;                /* ...diventa più leggero */
+}
+
+.passo.completato::after {     /* la sua fermata */
+  border-color: #086b52;       /* verde */
+  background: #086b52;         /* piena */
+}
+
+.strumento summary {           /* il titolo che apre l'esame obiettivo */
+  min-height: 2.75rem;         /* facile da toccare */
+  padding: 0.35rem 0;          /* spazio interno */
+  font-size: 1.375rem;         /* come i titoletti */
+  font-weight: 750;            /* marcato */
+  cursor: pointer;             /* manina */
+}
+
+.testo-referto {               /* il testo da copiare */
+  display: grid;               /* etichetta sopra, testo sotto */
+  gap: 0.4rem;                 /* spazio */
+  margin-top: 1rem;            /* spazio sopra */
+  font-weight: 700;            /* etichetta marcata */
+}
+
+.testo-referto textarea {      /* il riquadro del testo */
+  width: 100%;                 /* tutta la larghezza */
+  padding: 0.9rem 1.1rem;      /* spazio interno */
+  border: 2px solid var(--testo-tenue); /* bordo ben visibile */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  color: inherit;              /* colore del testo */
+  font: inherit;               /* stesso carattere */
+  font-weight: 400;            /* testo normale */
+  resize: vertical;            /* si può allungare */
+}
+
+.manovra .criteri {            /* chi sta dove */
+  margin: 0.5rem 0 1.25rem;    /* spazio */
+}
+
+.manovra .introduzione {       /* quando usarla */
+  margin-bottom: 0.5rem;       /* spazio sotto */
+}
+
+.disegni {                     /* i disegni di una manovra */
+  display: grid;               /* uno accanto all'altro */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); /* quanti ce ne stanno */
+  gap: 1rem;                   /* spazio */
+  margin: 1rem 0 0.75rem;      /* spazio sopra e sotto */
+}
+
+.disegni.ampi {                /* accessi: disegni più grandi, perché hanno molte scritte */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+}
+
+.disegni figure {              /* un disegno */
+  max-width: 28rem;            /* non troppo grande */
+  margin: 0;                   /* nessun rientro */
+}
+
+.disegni img {                 /* l'immagine */
+  display: block;              /* nessuno spazio sotto */
+  width: 100%;                 /* tutta la larghezza */
+  height: auto;                /* mantiene le proporzioni */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+}
+
+.disegni figcaption {          /* la didascalia */
+  margin-top: 0.5rem;          /* spazio sopra */
+  font-weight: 600;            /* un po' marcata */
+}
+
+.colori {                      /* il significato dei colori */
+  margin: 0 0 1.25rem;         /* spazio sotto */
+  color: var(--testo-tenue);   /* testo secondario */
+  font-size: 0.9375rem;        /* più piccolo */
+}
+
+.colori span {                 /* un colore con il suo nome */
+  display: inline-block;       /* pallino e nome restano insieme */
+  margin-right: 0.9rem;        /* distanza dal successivo */
+}
+
+.colori span::before {         /* il pallino */
+  content: "";                 /* necessario per crearlo */
+  display: inline-block;       /* in riga con il testo */
+  width: 0.8rem;               /* larghezza */
+  height: 0.8rem;              /* altezza */
+  margin-right: 0.35rem;       /* distanza dal nome */
+  border-radius: 50%;          /* rotondo */
+  background: #5f6bf0;         /* tu: blu, come nei disegni */
+}
+
+.colori .taglio::before {
+  background: #4b2a8f;         /* accessi, incisione e strada: viola */
+  outline: 1px solid var(--testo-tenue); /* si vede anche sul tema scuro */
+}
+
+.colori .arteria::before {
+  background: #c4122f;         /* arteria: rosso */
+}
+
+.colori .vena::before {
+  background: #5f9bf0;         /* vena: azzurro */
+}
+
+.colori .nervo::before,
+.colori .aiuto::before {
+  background: #ffc531;         /* aiuto: giallo */
+}
+
+.colori .movimento::before {
+  background: #c4122f;         /* movimento: rosso */
+}
+
+#pagina .manovra .azioni {     /* i passi della manovra */
+  margin-top: 1.1rem;          /* staccati da disegni e testo */
+}
+
+/* Domande guidate: una alla volta. */
+#pagina .albero h2 {           /* la domanda */
+  margin: 0 0 1rem;            /* spazio */
+  font-size: clamp(1.5rem, 3.4vw, 2.125rem); /* molto grande */
+  line-height: 1.15;           /* righe ravvicinate */
+}
+
+.albero h2:focus,              /* domanda e risultato raggiunti in automatico */
+.albero .esito:focus {
+  outline: none;               /* senza contorno: non sono pulsanti */
+}
+
+#pagina .albero > ul {         /* le voci da controllare */
+  font-size: 1.1875rem;        /* ben leggibili */
+}
+
+.scelte {                      /* i pulsanti di risposta */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); /* affiancati se c'è spazio */
+  gap: 0.75rem;                /* spazio */
+  margin-top: 1.5rem;          /* spazio sopra */
+}
+
+.scelta {                      /* una risposta */
+  min-height: 4.25rem;         /* molto facile da toccare */
+  padding: 0.75rem 1.5rem;     /* spazio interno */
+  border: 0;                   /* senza bordo */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: var(--strumento); /* sfondo scuro */
+  color: #ffffff;              /* testo bianco */
+  font-size: 1.25rem;          /* grande */
+  font-weight: 750;            /* marcato */
+  cursor: pointer;             /* manina */
+}
+
+.scelta:hover {                /* passando con il mouse */
+  background: #2431c9;         /* blu */
+}
+
+#pagina .strada {              /* le risposte già date */
+  max-width: 68ch;             /* righe non troppo lunghe */
+  margin: 0 0 1.5rem;          /* spazio sotto */
+  padding: 0 0 1.25rem 1.4rem; /* spazio e rientro */
+  border-bottom: 1px solid var(--linea); /* linea che la separa dalla domanda */
+  color: var(--testo-tenue);   /* tenue */
+}
+
+.strada strong {               /* la risposta */
+  color: var(--testo);         /* più evidente */
+}
+
+.azioni {                      /* cosa fare, in ordine */
+  max-width: 68ch;             /* righe non troppo lunghe */
+  margin: 0 0 1rem;            /* spazio */
+  padding-left: 1.75rem;       /* rientro per i numeri */
+  font-size: 1.1875rem;        /* ben leggibile */
+}
+
+.albero .esito,                /* il risultato delle domande */
+.strumento .esito {
+  font-size: 1.1875rem;        /* ben leggibile */
+}
+
+/* ===== 12. FIGURE CON I NUMERI ===== */
+.figura {                      /* la figura intera */
+  margin: 0;                   /* nessuno spazio esterno */
+}
+
+.figura figcaption {           /* il titolo della figura */
+  margin-bottom: 1rem;         /* spazio sotto */
+  font-size: 1.375rem;         /* come i titoletti */
+  font-weight: 750;            /* marcato */
+}
+
+.figura-corpo {                /* immagine e legenda */
+  display: flex;               /* affiancate... */
+  flex-wrap: wrap;             /* ...o una sotto l'altra */
+  gap: 1.25rem 2.25rem;        /* spazio */
+}
+
+.quadro {                      /* contiene immagine e numeri */
+  position: relative;          /* i numeri si misurano da qui */
+  align-self: flex-start;      /* non si allunga oltre l'immagine */
+  overflow: hidden;            /* ritaglia gli angoli */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  line-height: 0;              /* nessuno spazio vuoto sotto */
+}
+
+.quadro img {                  /* la radiografia */
+  max-width: 100%;             /* mai più larga dello schermo */
+  max-height: 42rem;           /* mai più alta di così */
+}
+
+.punto {                       /* il numero accanto alla struttura */
+  position: absolute;          /* posizione decisa da schede.js */
+  padding-left: 0.5rem;        /* distanza tra puntino e numero */
+  transform: translateY(-50%); /* centra in altezza */
+  color: #ffc531;              /* giallo, visibile sulla radiografia */
+  font-size: 1rem;             /* grandezza */
+  font-weight: 750;            /* grassetto */
+  line-height: 1;              /* altezza della riga */
+  text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; /* contorno nero */
+}
+
+.punto::before {               /* il puntino, sul punto esatto */
+  content: "";                 /* elemento senza testo */
+  position: absolute;          /* posizione libera */
+  left: -3px;                  /* centrato in orizzontale */
+  top: calc(50% - 3px);        /* centrato in verticale */
+  width: 6px;                  /* larghezza */
+  height: 6px;                 /* altezza */
+  border-radius: 50%;          /* rotondo */
+  background: #ffc531;         /* giallo */
+  box-shadow: 0 0 0 1px #000;  /* bordo nero sottile */
+}
+
+.senza-numeri .punto {         /* quando togli la spunta */
+  display: none;               /* i numeri spariscono */
+}
+
+.legenda {                     /* la colonna con i nomi */
+  flex: 1 1 16rem;             /* occupa lo spazio che resta */
+}
+
+.legenda ol {                  /* l'elenco dei nomi */
+  margin: 0.6rem 0 1.25rem;    /* spazio */
+  padding-left: 1.8rem;        /* rientro per i numeri */
+}
+
+#pagina .legenda li + li {     /* nomi più ravvicinati */
+  margin-top: 0.2rem;          /* poco spazio */
+}
+
+.mostra-numeri {               /* la casella "Mostra i numeri" */
+  display: inline-flex;        /* casella e testo affiancati */
+  align-items: center;         /* centrati */
+  gap: 0.6rem;                 /* spazio */
+  min-height: 2.75rem;         /* facile da toccare */
+  font-weight: 650;            /* marcata */
+  cursor: pointer;             /* manina */
+}
+
+.mostra-numeri input {         /* la casella */
+  width: 1.3rem;               /* larghezza */
+  height: 1.3rem;              /* altezza */
+  accent-color: var(--accento); /* colore della spunta */
+}
+
+#pagina .credito {             /* autore e licenza */
+  margin-top: 0.75rem;         /* spazio sopra */
+  color: var(--testo-tenue);   /* tenue */
+  font-size: 0.9375rem;        /* più piccolo */
+}
+
+/* ===== 13. REGOLE E CALCOLATORI ===== */
+.gruppo-voci {                 /* titolo di un gruppo di domande in uno score */
+  margin: 1.6rem 0 0.2rem;     /* più spazio sopra che sotto */
+  font-size: 1.15rem;          /* poco più grande del testo */
+}
+
+.domanda {                     /* una domanda con Sì e No */
+  display: flex;               /* testo e risposte affiancati */
+  flex-wrap: wrap;             /* a capo se serve */
+  justify-content: space-between; /* ai due estremi */
+  align-items: center;         /* centrati */
+  gap: 0.6rem 1.5rem;          /* spazio */
+  padding: 0.9rem 0;           /* spazio sopra e sotto */
+  border-top: 1px solid var(--linea); /* linea in alto */
+}
+
+.domanda > span {              /* il testo della domanda */
+  flex: 1 1 18rem;             /* occupa lo spazio libero */
+}
+
+.risposte {                    /* i pulsanti di risposta */
+  display: flex;               /* affiancati */
+  flex-wrap: wrap;             /* a capo se serve */
+  gap: 0.5rem;                 /* spazio */
+}
+
+.risposte label {              /* un pulsante */
+  position: relative;          /* il cerchietto nascosto sta qui dentro */
+  min-width: 4.25rem;          /* larghezza minima */
+  padding: 0.65rem 1.1rem;     /* spazio interno */
+  border-radius: 1.5rem;       /* a pillola */
+  background: var(--fondo);    /* sfondo */
+  font-weight: 700;            /* marcato */
+  text-align: center;          /* testo al centro */
+  cursor: pointer;             /* manina */
+}
+
+.risposte input {              /* il cerchietto vero */
+  position: absolute;          /* dentro il pulsante */
+  inset: 0;                    /* lo copre tutto */
+  margin: 0;                   /* nessuno spazio */
+  opacity: 0;                  /* invisibile, ma funziona con la tastiera */
+  cursor: pointer;             /* manina */
+}
+
+.risposte label:has(input:checked) { /* risposta scelta */
+  background: var(--accento);  /* sfondo */
+  color: var(--su-accento);    /* testo */
+}
+
+.risposte label:has(input:focus-visible) { /* raggiunta con Tab */
+  outline: 3px solid var(--testo); /* contorno */
+  outline-offset: 2px;         /* spazio */
+}
+
+.esito {                       /* il risultato */
+  margin: 0.75rem 0 1.25rem;   /* spazio */
+  padding: 1.1rem 1.35rem;     /* spazio interno */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--fondo);    /* sfondo */
+  font-weight: 650;            /* marcato */
+}
+
+.esito[data-stato="si"] {      /* criterio presente */
+  background: var(--rosso-tenue); /* sfondo rosso chiaro */
+  color: var(--rosso);         /* testo rosso */
+}
+
+.esito[data-stato="no"] {      /* nessun criterio */
+  background: var(--accento-tenue); /* sfondo */
+  color: var(--accento);       /* testo */
+}
+
+.esito[data-stato="stop"] {    /* regola non applicabile o valore errato */
+  background: var(--giallo-tenue); /* sfondo */
+  color: var(--su-giallo-tenue); /* testo */
+}
+
+.campi {                       /* farmaco e dose */
+  display: flex;               /* affiancati */
+  flex-wrap: wrap;             /* a capo se serve */
+  gap: 1rem;                   /* spazio */
+  margin-bottom: 1.25rem;      /* spazio sotto */
+}
+
+.campi label {                 /* etichetta con il suo campo */
+  display: grid;               /* uno sotto l'altro */
+  align-content: end;          /* campi allineati anche se un'etichetta va a capo */
+  flex: 1 1 12rem;             /* larghezza flessibile */
+  gap: 0.4rem;                 /* spazio */
+  font-weight: 700;            /* marcato */
+}
+
+.campi label[hidden] {         /* campo che non serve */
+  display: none;               /* nascosto */
+}
+
+.campi input,                  /* campo della dose */
+.campi select {                /* menu del farmaco */
+  width: 100%;                 /* largo quanto lo spazio */
+  height: 3.25rem;             /* altezza comoda */
+  padding: 0 1.1rem;           /* spazio interno */
+  border: 2px solid var(--testo-tenue); /* bordo ben visibile */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  font-weight: 500;            /* testo normale */
+}
+
+/* ===== 14. ACCESSO E ACCOUNT ===== */
+.modulo-accesso {              /* email, password e pulsante */
+  display: grid;               /* uno sotto l'altro */
+  justify-items: start;        /* il pulsante non si allarga */
+  gap: 1.1rem;                 /* spazio */
+  max-width: 28rem;            /* non troppo largo */
+  margin-block: 1rem;          /* spazio sopra e sotto */
+}
+
+.blocco:has(.modulo-accesso) + .blocco, /* riquadri uno sotto l'altro... */
+.blocco + .blocco:has(.modulo-accesso) { /* ...nella pagina Account */
+  margin-top: 1rem;            /* un po' staccati */
+}
+
+.blocco > p + .pulsante {      /* il pulsante Esci sotto il testo */
+  margin-top: 1.1rem;          /* un po' staccati */
+}
+
+.testata.tinta-preferiti,      /* pagine senza riquadro colorato... */
+.testata.tinta-ricerca {
+  border-radius: 0;            /* ...niente angoli, che taglierebbero le lettere */
+}
+
+.modulo-accesso > * {          /* tutto ciò che contiene */
+  margin: 0;                   /* lo spazio lo decide la griglia */
+}
+
+.modulo-accesso label:not(.ricorda) { /* etichetta con il suo campo */
+  display: grid;               /* uno sotto l'altro */
+  gap: 0.4rem;                 /* spazio */
+  width: 100%;                 /* tutta la larghezza */
+  font-weight: 700;            /* marcato */
+}
+
+.modulo-accesso input:not([type="checkbox"]) { /* i campi */
+  width: 100%;                 /* tutta la larghezza */
+  min-height: 3.25rem;         /* altezza comoda */
+  padding: 0.6rem 1.1rem;      /* spazio interno */
+  border: 2px solid var(--testo-tenue); /* bordo ben visibile */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  font-weight: 500;            /* testo normale */
+}
+
+.ricorda {                     /* la casella "Resta collegato" */
+  display: flex;               /* casella e testo affiancati */
+  align-items: flex-start;     /* allineati in alto */
+  gap: 0.7rem;                 /* spazio */
+  cursor: pointer;             /* manina */
+}
+
+.ricorda input {               /* la casella */
+  flex: none;                  /* non si restringe */
+  width: 1.4rem;               /* larghezza */
+  height: 1.4rem;              /* altezza */
+  margin: 0.1rem 0 0;          /* allineata al testo */
+  accent-color: var(--accento); /* colore quando è scelta */
+}
+
+.modulo-accesso .pulsante:disabled { /* mentre lavora */
+  opacity: 0.55;               /* più chiaro */
+  cursor: wait;                /* cursore di attesa */
+}
+
+.messaggio {                   /* conferme ed errori */
+  font-weight: 650;            /* marcati */
+}
+
+.messaggio:empty {             /* se non c'è nulla da dire */
+  display: none;               /* non occupa spazio */
+}
+
+.messaggio.sbagliato {         /* un errore */
+  color: var(--rosso);         /* rosso */
+}
+
+/* ===== 15. SCHERMI PICCOLI =====
+   Queste regole valgono solo sotto la larghezza indicata. */
+@media (max-width: 1000px) {   /* tablet */
+  .riquadro {                  /* i riquadri dello studio */
+    grid-column: span 6;       /* a due a due */
+  }
+  .grandi .riquadro {          /* pronto soccorso, reparto e sala */
+    grid-column: 1 / -1;       /* uno per riga */
+    min-height: 10.5rem;       /* più bassi */
+  }
+}
+
+@media (max-width: 620px) {    /* telefoni */
+  .barra,                      /* la barra... */
+  #pagina,                     /* ...il contenuto... */
+  .avvertenza {                /* ...e la riga in fondo */
+    width: calc(100% - 2rem);  /* margini più stretti */
+  }
+  .barra {                     /* la barra */
+    padding: 0.75rem 0 1rem;   /* meno spazio */
+    gap: 0.25rem 1rem;         /* meno spazio */
+  }
+  .nome {                      /* il nome del sito */
+    font-size: 1.1rem;         /* un po' più piccolo */
+  }
+  .voci {                      /* preferiti e account */
+    gap: 0.9rem;               /* più vicini */
+    font-size: 0.95rem;        /* un po' più piccoli: stanno accanto al nome */
+  }
+  #ricerca {                   /* la ricerca */
+    order: 3;                  /* dopo nome e preferiti */
+    flex: 1 0 100%;            /* su una riga propria */
+  }
+  .riquadri {                  /* i riquadri */
+    grid-auto-rows: auto;      /* altezza secondo il contenuto */
+    gap: 0.75rem;              /* più vicini */
+  }
+  .riquadro {                  /* tutti i riquadri */
+    grid-column: 1 / -1;       /* uno per riga */
+    grid-row: auto;            /* altezza libera */
+    min-height: 5.75rem;       /* bassi */
+    padding: 1.25rem 1.4rem;   /* meno spazio interno */
+    border-radius: 1.4rem;     /* angoli un po' meno arrotondati */
+  }
+  .grandi .riquadro {          /* pronto soccorso, reparto e sala */
+    grid-column: 1 / -1;       /* uno per riga */
+    min-height: 9.5rem;        /* più alti degli altri */
+    padding: 1.4rem;           /* meno spazio interno */
+  }
+  .strumenti {                 /* gli strumenti */
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* a due a due */
+  }
+  .zone {                      /* le parti del corpo */
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); /* a due a due */
+  }
+  .zona {                      /* una parte del corpo */
+    min-height: 5.25rem;       /* un po' più bassa */
+    padding: 1rem 1.1rem;      /* meno spazio interno */
+    font-size: 1.1875rem;      /* più piccola */
+  }
+  .strumento-link {            /* uno strumento */
+    padding: 1.1rem;           /* meno spazio interno */
+    font-size: 1rem;           /* testo un po' più piccolo */
+  }
+  .strumento-link strong {     /* il nome */
+    font-size: 1.1875rem;      /* più piccolo */
+  }
+  .riquadro strong {           /* i nomi */
+    font-size: 1.4rem;         /* più piccoli */
+  }
+  .riquadro.tinta-elettroliti::before, /* i disegni */
+  .riquadro.tinta-test-clinici::before {
+    inset: 1rem 1.25rem 1rem auto; /* a destra */
+    width: 6.5rem;             /* piccoli */
+    background-position: 100% 0; /* in alto */
+    background-size: auto 2.4rem; /* altezza fissa */
+  }
+  .testata::before {           /* l'immagine nella testata */
+    width: 75%;                /* più larga... */
+    opacity: 0.3;              /* ...ma leggera, perché sta sotto il testo */
+  }
+  .testata.tinta-elettroliti::before, /* i disegni nella testata */
+  .testata.tinta-test-clinici::before {
+    display: none;             /* coprirebbero il testo */
+  }
+  .passo {                     /* i passaggi */
+    padding-left: 2.6rem;      /* meno spazio per la linea */
+  }
+  .passo::before {             /* la linea */
+    left: 0.6rem;              /* più a sinistra */
+    width: 0.5rem;             /* più sottile */
+  }
+  .passo::after {              /* la fermata */
+    width: 1.7rem;             /* più piccola */
+    height: 1.7rem;
+    top: 0;                    /* all'altezza del titolo */
+    border-width: 0.4rem;      /* bordo più sottile */
+  }
+  .criteri div {               /* nome e descrizione... */
+    grid-template-columns: minmax(0, 1fr); /* ...uno sotto l'altra */
+  }
+}
