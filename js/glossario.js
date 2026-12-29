@@ -267,6 +267,22 @@ const CONCETTI = [
 // Per ogni scheda, la ricerca pronta: codice della scheda e parole da cercare.
 // Tra virgolette le espressioni inglesi da cercare così come sono.
 const RICERCHE_SCHEDE = {
+  "tendinopatia-rotulea": "\"patellar tendinopathy\" riabilitazione",
+  "osgood-schlatter": "\"Osgood-Schlatter\"",
+  "osteonecrosi-ginocchio": "ginocchio \"insufficiency fracture\"",
+  "cisti-baker": "\"popliteal cyst\"",
+  "artrosi-anca": "artrosi anca trattamento conservativo",
+  "protesi-anca": "protesi anca stelo cementato",
+  "osteonecrosi-anca": "osteonecrosi anca trattamento",
+  "conflitto-femoroacetabolare": "\"femoroacetabular impingement\" artroscopia",
+  "displasia-anca-adulto": "\"periacetabular osteotomy\"",
+  "dolore-trocanterico": "\"greater trochanteric pain syndrome\"",
+  "frattura-stress-collo": "frattura da stress collo femore",
+  "osteoporosi-transitoria-anca": "\"transient osteoporosis\" anca",
+  "fadir": "\"femoroacetabular impingement\" diagnosi",
+  "faber": "\"sacroiliac\" \"provocation\"",
+  "trendelenburg": "\"Trendelenburg\" anca",
+  "arco": "osteonecrosi anca classificazione",
   "lca": "crociato anteriore ricostruzione",
   "lcp": "crociato posteriore trattamento",
   "collaterale-mediale": "ginocchio collaterale mediale trattamento",

@@ -5,7 +5,8 @@
 //   #reparto            la pagina di un'esigenza: pronto soccorso, reparto, sala operatoria o studio
 //   #quiz/...           un quiz (js/studio.js)
 //   #classificazioni    la pagina di una sezione
-//   #distretto-anca     la pagina di un distretto
+//   #distretto-anca     la pagina di un distretto, con le sue categorie
+//   #distretto-anca/malattie   una categoria di un distretto
 //   #preferiti          i preferiti
 //   #numeri             i numeri di telefono del reparto
 //   #pubmed             ricerca di articoli su PubMed (js/pubmed.js)
@@ -445,37 +446,56 @@ function paginaSezione(sez) {
   ];
 }
 
-// Se arrivi dalla sala operatoria o da Studio, un distretto mostra solo ciò che serve lì.
-const GRUPPI_SALA = [["Quando operare", ["indicazioni"]], ["Accessi", ["accessi"]], ["Classificazioni", ["classificazioni"]], ["Score funzionali", ["score"]]];
-const GRUPPI_STUDIO = [["Malattie", ["malattie"]], ["Test clinici", ["test-clinici"]], ["Classificazioni", ["classificazioni"]], ["Anatomia radiologica", ["anatomia"]],
-  ["Fratture e traumi", ["percorsi"]], ["Quando operare", ["indicazioni"]], ["Accessi", ["accessi"]], ["Score funzionali", ["score"]]];
-const gruppiScelti = () => (provenienza === null ? null : { "sala-operatoria": GRUPPI_SALA, studio: GRUPPI_STUDIO }[provenienza.file] || null); // null = mostra tutto
+// Le categorie di un distretto, nell'ordine in cui compaiono. Dipendono da dove arrivi.
+const CATEGORIE_STUDIO = ["malattie", "classificazioni", "test-clinici", "anatomia", "percorsi", "indicazioni", "accessi", "score"];
+const CATEGORIE_SALA = ["indicazioni", "accessi", "classificazioni", "score"];
+const CATEGORIE_TUTTE = ["percorsi", "riduzioni", "emergenze", "sintomi", "ortogeriatria", "regole", "malattie", "indicazioni", "accessi", "chirurgia", "classificazioni", "test-clinici", "anatomia", "score", "elettroliti", "calcolatori"];
+const SUBITO = ["percorsi", "riduzioni", "emergenze", "sintomi", "ortogeriatria"]; // dal pronto soccorso e dal reparto queste si vedono senza altri clic
 
-// Divide le schede di un distretto: prima cosa fare, poi le manovre, poi il resto.
-function creaGruppiDistretto(elenco) {
-  const parti = gruppiScelti() || [                                            // titolo del gruppo e sezioni che contiene
-    ["Che cosa fare", ["percorsi", "emergenze", "sintomi", "ortogeriatria", "chirurgia"]],
-    ["Manovre di riduzione", ["riduzioni"]],
-    ["Chirurgia", ["indicazioni", "accessi"]],
-    ["Malattie", ["malattie"]],
-    ["Strumenti e studio", SEZIONI.map((s) => s.file).filter((f) => !["percorsi", "emergenze", "sintomi", "ortogeriatria", "chirurgia", "riduzioni", "indicazioni", "accessi", "malattie"].includes(f))],
-  ];
-  return parti.flatMap(([titolo, file]) => {                  // per ogni gruppo
-    const gruppo = elenco.filter((s) => file.includes(s.sezione.file)); // le sue schede
-    return gruppo.length > 0 ? [crea("h2", titolo), creaElencoSchede(gruppo, etichettaSezione)] : []; // salta i gruppi vuoti
-  });
+// Le schede di un distretto, divise per categoria. Salta le categorie vuote.
+function categorieDistretto(nome) {
+  const da = provenienza === null ? "" : provenienza.file;     // da dove arrivi
+  const ordine = da === "studio" ? CATEGORIE_STUDIO : da === "sala-operatoria" ? CATEGORIE_SALA : CATEGORIE_TUTTE;
+  return ordine.map((file) => ({ sezione: SEZIONI.find((s) => s.file === file), elenco: schede.filter((s) => s.distretto === nome && s.sezione.file === file) }))
+    .filter((c) => c.elenco.length > 0);
 }
 
-// La pagina di un distretto: le schede con il colore della loro sezione.
+// Un pulsante per categoria, con il suo colore e il numero di schede.
+function creaPulsantiCategorie(nome, categorie) {
+  const griglia = crea("div", "", "riquadri categorie");
+  categorie.forEach(({ sezione, elenco }) => {
+    const pulsante = creaLink("", indirizzoDistretto(nome) + "/" + sezione.file, "riquadro tinta-" + sezione.file);
+    const fatte = elenco.filter((s) => s.capitoli && eStudiata(s)).length; // le malattie già studiate
+    pulsante.append(crea("strong", sezione.nome), crea("span", quante(elenco.length) + (fatte > 0 ? ", " + fatte + (fatte === 1 ? " studiata" : " studiate") : "")));
+    griglia.append(pulsante);
+  });
+  return griglia;
+}
+
+// La pagina di un distretto: le categorie tra cui scegliere.
 function paginaDistretto(nome) {
-  const elenco = schede.filter((s) => s.distretto === nome    // le schede del distretto
-    && (!gruppiScelti() || gruppiScelti().some(([, file]) => file.includes(s.sezione.file)))); // solo quelle dei gruppi scelti
-  const quiz = provenienza && provenienza.file === "studio" && elenco.some((s) => s.domande) // da Studio, il quiz del distretto
+  const categorie = categorieDistretto(nome);
+  const totale = categorie.reduce((somma, c) => somma + c.elenco.length, 0); // quante schede in tutto
+  const percorso = creaPercorso(provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []); // puoi tornare da dove vieni
+  const testata = creaTestata(nome, quante(totale), indirizzoDistretto(nome));
+  if (totale === 0) return [percorso, testata, crea("p", "Non ci sono ancora schede per questo distretto.", "introduzione")];
+
+  const urgenza = provenienza !== null && ["ps", "reparto"].includes(provenienza.file); // qui conta la velocità
+  const subito = urgenza ? categorie.filter((c) => SUBITO.includes(c.sezione.file)) : [];
+  const altre = categorie.filter((c) => !subito.includes(c));  // quelle dietro un pulsante
+  const quiz = provenienza && provenienza.file === "studio" && categorie.some((c) => c.elenco.some((s) => s.domande)) // da Studio, il quiz del distretto
     ? [creaLink("Quiz: " + nome, "quiz/" + indirizzoDistretto(nome), "pulsante verso-quiz")] : [];
-  const da = provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []; // se arrivi dal pronto soccorso, puoi tornarci
-  return [creaPercorso(da), creaTestata(nome, quante(elenco.length), indirizzoDistretto(nome)), ...quiz, ...(elenco.length > 0 // se ce ne sono
-    ? creaGruppiDistretto(elenco)                             // le divide in gruppi
-    : [crea("p", "Non ci sono ancora schede per questo distretto.", "introduzione")])]; // altrimenti lo dice
+  return [percorso, testata, ...quiz,
+    ...subito.flatMap((c) => [crea("h2", c.sezione.nome), creaElencoSchede(c.elenco, etichettaSezione)]),
+    ...(altre.length > 0 ? [crea("h2", subito.length > 0 ? "Altro" : "Scegli la categoria"), creaPulsantiCategorie(nome, altre)] : [])];
+}
+
+// La pagina di una categoria dentro un distretto, per esempio le malattie del ginocchio.
+function paginaCategoria(nome, sezione) {
+  const elenco = schede.filter((s) => s.distretto === nome && s.sezione === sezione);
+  const percorso = [...(provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []), creaLink(nome, indirizzoDistretto(nome))];
+  return [creaPercorso(percorso), creaTestata(nome + ": " + sezione.nome[0].toLowerCase() + sezione.nome.slice(1), quante(elenco.length), sezione.file),
+    ...(elenco.length > 0 ? [creaElencoSchede(elenco, () => "")] : [crea("p", "Non ci sono ancora schede per questa categoria.", "introduzione")])];
 }
 
 // La pagina dei preferiti.
@@ -494,10 +514,11 @@ function paginaScheda(scheda) {
     evento.currentTarget.textContent = ora ? "Nei preferiti" : "Aggiungi ai preferiti"; // aggiorna il testo
     evento.currentTarget.setAttribute("aria-pressed", String(ora)); // e lo stato
   });
-  const da = provenienza || scheda.sezione;                   // sei arrivato da pronto soccorso, reparto o sala?
-  return [creaPercorso([                                      // Home / provenienza o sezione / distretto
-    creaLink(da.nome, da.file),                               // torna lì
-    creaLink(scheda.distretto, indirizzoDistretto(scheda.distretto)), // vai al distretto
+  const distretto = indirizzoDistretto(scheda.distretto);     // l'indirizzo del suo distretto
+  return [creaPercorso([                                      // Home / provenienza / distretto / categoria
+    ...(provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []), // pronto soccorso, reparto, sala o studio
+    creaLink(scheda.distretto, distretto),                    // vai al distretto
+    creaLink(scheda.sezione.nome, distretto + "/" + scheda.sezione.file), // e alla sua categoria
   ]), contenuto, ...(RICERCHE_SCHEDE[scheda.id] ? [creaLink("Cerca articoli su PubMed", indirizzoPubmed(RICERCHE_SCHEDE[scheda.id]), "pulsante verso-pubmed")] : [])]; // la scheda e, se c'è, la ricerca pronta
 }
 
@@ -542,6 +563,9 @@ function mostraPagina() {
   const esigenza = ESIGENZE.find((e) => e.file === indirizzo); // è un'esigenza?
   const sezione = SEZIONI.find((s) => s.file === indirizzo);  // è una sezione?
   const distretto = DISTRETTI.find((d) => indirizzoDistretto(d) === indirizzo); // è un distretto?
+  const [parteDistretto, parteCategoria] = indirizzo.split("/"); // "distretto-ginocchio/malattie"
+  const distrettoScelto = DISTRETTI.find((d) => indirizzoDistretto(d) === parteDistretto);
+  const categoria = distrettoScelto && SEZIONI.find((s) => s.file === parteCategoria); // è una categoria di un distretto?
   const scheda = schede.find((s) => s.id === indirizzo);      // è una scheda?
 
   if (esigenza) provenienza = esigenza;                       // ricorda da dove aprirai le prossime schede
@@ -552,6 +576,7 @@ function mostraPagina() {
   else if (esigenza) contenuto = paginaEsigenza(esigenza);    // esigenza
   else if (sezione) contenuto = paginaSezione(sezione);       // sezione
   else if (distretto) contenuto = paginaDistretto(distretto); // distretto
+  else if (categoria) contenuto = paginaCategoria(distrettoScelto, categoria); // categoria di un distretto
   else if (indirizzo === "numeri") contenuto = paginaNumeri(); // numeri di telefono
   else if (indirizzo === "preferiti") contenuto = paginaPreferiti(); // preferiti
   else if (indirizzo === "account") contenuto = paginaAccount(membro, uscita, caricaSchede); // account

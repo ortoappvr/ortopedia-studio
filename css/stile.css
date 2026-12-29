@@ -471,6 +471,12 @@ select {                       /* ...e menu a tendina */
   background-position: 0 50%;  /* a sinistra */
 }
 
+.categorie .riquadro {         /* le categorie di un distretto */
+  grid-column: span 4;         /* tre per riga */
+  grid-row: auto;              /* altezza libera */
+  min-height: 7.5rem;          /* basse e facili da toccare */
+}
+
 .grandi .riquadro {            /* i riquadri grandi: pronto soccorso, reparto e sala */
   grid-column: span 6;         /* mezza riga ciascuno: due sopra e due sotto */
   min-height: 13rem;           /* alti */

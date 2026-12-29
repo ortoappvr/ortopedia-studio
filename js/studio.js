@@ -90,12 +90,14 @@ function creaProgramma() {
     riga.append(crea("strong", d), crea("span", fatte + " di " + malattie.length + (fatte === 1 ? " studiata" : " studiate")), barra);
     elenco.append(riga);
   });
+  if (elenco.children.length === 0) return crea("p", "Le schede delle malattie non sono ancora state caricate nel sito.", "introduzione");
   return elenco;
 }
 
 // I collegamenti ai quiz.
 function creaSceltaQuiz() {
   const domande = tutteLeDomande();
+  if (domande.length === 0) return crea("p", "Il quiz si apre quando ci sono le schede delle malattie.", "introduzione");
   const griglia = crea("div", "", "strumenti");
   const aggiungi = (nome, spiegazione, indirizzo) => {
     const riquadro = creaLink("", indirizzo, "strumento-link");
