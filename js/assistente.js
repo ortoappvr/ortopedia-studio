@@ -1,7 +1,8 @@
-// ASSISTENTE.JS: prepara una domanda per la tua IA (per esempio Gemini) e controlla la risposta.
+// ASSISTENTE.JS: prepara la domanda per la tua IA (per esempio Gemini) e mostra la risposta, controllata.
 // Il sito non parla con nessuna IA: copia il testo, lo incolli tu con il tuo account, e riporti qui la risposta.
 
 const INDIRIZZO_GEMINI = "https://gemini.google.com/app";      // la pagina di Gemini
+const INIZIO_DOMANDA = "Aiutami a studiare la letteratura ortopedica."; // la prima frase del testo copiato
 const MASSIMO_ARTICOLI = 20;                                   // quanti riassunti mandare al massimo
 
 
@@ -17,7 +18,7 @@ const testoRiassunto = (a) => a.riassunto.map((p) => (p.titolo ? p.titolo + ": "
 function componiDomanda(domanda, articoli) {
   const elenco = articoli.map((a) => ["PMID " + a.pmid, "Titolo: " + a.titolo, "Rivista e anno: " + a.rivista + ", " + a.anno,
     "Tipo: " + (a.tipo || "non indicato"), ...(a.dubbio ? ["ATTENZIONE: la rivista ha espresso dubbi su questo articolo"] : []), "Riassunto:", testoRiassunto(a)].join("\n"));
-  return `Aiutami a studiare la letteratura ortopedica. Rispondi in italiano alla domanda usando SOLO i riassunti che trovi in fondo.
+  return `${INIZIO_DOMANDA} Rispondi in italiano alla domanda usando SOLO i riassunti che trovi in fondo.
 
 Regole:
 1. Rispondi subito alla domanda, in modo chiaro, come a un collega. Al massimo 250 parole in tutto.
@@ -111,35 +112,82 @@ function controllaFrase(frase, articoli) {
 }
 
 
-// ===== 3. IL RIQUADRO NELLA PAGINA =====
+// ===== 3. MOSTRARE LA RISPOSTA =====
+
+// Una domanda con un codice fiscale, un'email o un telefono contiene dati di una persona.
+const datiPersonali = (testo) => /\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b/i.test(testo) || /\S+@\S+\.\S+/.test(testo) || /\b\d{9,}\b/.test(testo);
+
+// Sistema i segni particolari che l'IA usa al posto di spazi, trattini e parentesi normali.
+const pulisciRisposta = (testo) => testo
+  .replace(/(\d)[\u00a0\u2009\u202f](?=\d{3}(?!\d))/g, "$1.")  // "31 242" diventa "31.242"
+  .replace(/[\u00a0\u2007-\u200a\u202f]/g, " ").replace(/[\u2010\u2011]/g, "-").replace(/【/g, "[").replace(/】/g, "]");
+
+// Scrive una frase, trasformando ogni PMID in un collegamento.
+function scriviFrase(elemento, frase) {
+  frase.replace(/^[ \t]*[-•–*][ \t]+/, "").split(/(\b\d{7,8}\b)/).forEach((pezzo) => {
+    elemento.append(/^\d{7,8}$/.test(pezzo) && trovaPmid(frase).includes(pezzo) ? creaLinkEsterno(pezzo, "https://pubmed.ncbi.nlm.nih.gov/" + pezzo + "/") : pezzo);
+  });
+}
+
+// Mostra la risposta. Le frasi con una fonte inventata non compaiono; quelle dubbie sono segnate.
+function mostraRisposta(spazio, testo, articoli) {
+  const frasi = dividiFrasi(pulisciRisposta(testo)).map((f) => controllaFrase(f, articoli));
+  const buone = frasi.filter((f) => f.stato !== "sbagliata");
+  const nessuna = frasi.some((f) => /non rispondono alla domanda/i.test(f.frase)); // l'IA dice che gli articoli non bastano
+  const limiti = buone.findIndex((f) => /^limiti:?$/i.test(f.frase)); // dove comincia la parte sui limiti
+  buone.forEach((f, i) => {                                    // qui la fonte può mancare
+    if (f.stato === "senza-fonte" && (nessuna || (limiti >= 0 && i > limiti && !/\d/.test(f.frase)))) f.motivo = "";
+  });
+  const corpo = crea("div", "", "risposta-ia");
+  buone.forEach((f) => {
+    if (/^(risposta breve|le prove|limiti):?$/i.test(f.frase)) { corpo.append(crea("h3", f.frase.replace(":", ""))); return; }
+    const riga = crea("p", "", f.motivo ? "dubbia" : "");
+    scriviFrase(riga, f.frase);
+    if (f.motivo) riga.append(crea("span", f.motivo, "motivo"));
+    corpo.append(riga);
+  });
+  const note = [];
+  if (frasi.length > buone.length) note.push("Ho tolto " + (frasi.length - buone.length === 1 ? "1 frase" : frasi.length - buone.length + " frasi") + " con una fonte che non era tra gli articoli.");
+  note.push("Scritta da un'IA. Il sito controlla PMID e numeri, non il significato: apri la fonte prima di fidarti.");
+  corpo.append(crea("p", note.join(" "), "introduzione"));
+  spazio.replaceChildren(corpo);
+}
+
+
+// ===== 4. IL RIQUADRO NELLA PAGINA =====
 
 // Crea il riquadro. "articoli" è l'elenco di quelli mostrati: cresce quando ne carichi altri.
 // "scelti" contiene i PMID con la casella spuntata.
 // "cercato" è la domanda che hai scritto nella ricerca.
 function creaAssistente(articoli, scelti, cercato) {
-  const riquadro = crea("details", "", "blocco assistente");
-  riquadro.append(crea("summary", "Fai una domanda alla tua IA su questi articoli"));
+  const riquadro = crea("section", "", "blocco assistente");
 
-  // Prima parte: la domanda.
   const domanda = crea("textarea");
   domanda.rows = 2;
   domanda.maxLength = 500;
   domanda.value = cercato;                                     // è già pronta: si può cambiare
   domanda.placeholder = "Per esempio: operare presto riduce la mortalità?";
-  const avviso = creaMessaggio();
-  let mandati = null;                                          // gli articoli copiati l'ultima volta
-  const prepara = async (pulsante) => {                        // copia il testo negli appunti
+  const scegli = () => {                                       // gli articoli con la casella spuntata
     if (domanda.value.trim() === "") throw new Error("Scrivi prima la domanda.");
+    if (datiPersonali(domanda.value)) throw new Error("Nella domanda sembra esserci un dato personale: toglilo.");
     const usati = articoli.filter((a) => scelti.has(a.pmid) && utilizzabile(a));
     if (usati.length === 0) throw new Error("Scegli almeno un articolo con il riassunto.");
     if (usati.length > MASSIMO_ARTICOLI) throw new Error("Hai scelto " + usati.length + " articoli: togli qualche casella, il massimo è " + MASSIMO_ARTICOLI + ".");
+    return usati;
+  };
+
+  // Primo passo: copiare la domanda e aprire Gemini.
+  const avviso = creaMessaggio();
+  let mandati = null;                                          // gli articoli copiati l'ultima volta
+  const prepara = async () => {                                // copia il testo negli appunti
+    const usati = scegli();
     try {
       await navigator.clipboard.writeText(componiDomanda(domanda.value.trim(), usati));
     } catch (errore) {
       throw new Error("Il browser non permette di copiare. Prova con Chrome o Edge aggiornati.");
     }
     mandati = usati;                                           // la risposta si controlla solo con questi
-    avviso.replaceChildren("Copiati " + (usati.length === 1 ? "1 articolo" : usati.length + " articoli") + ". Incolla nella tua IA con Ctrl + V, poi riporta qui la risposta. ",
+    avviso.replaceChildren("Copiati " + (usati.length === 1 ? "1 articolo" : usati.length + " articoli") + ". In Gemini premi Ctrl + V e Invio. Quando ha risposto, premi il pulsante Copia sotto la risposta e torna qui. ",
       creaLinkEsterno("Apri Gemini", INDIRIZZO_GEMINI));       // se la scheda non si apre da sola
   };
   const comandi = crea("div", "", "comandi");
@@ -148,54 +196,39 @@ function creaAssistente(articoli, scelti, cercato) {
     creaAzione("Copia soltanto", "chiaro", avviso, prepara),
   );
 
-  // Seconda parte: il controllo della risposta.
+  // Secondo passo: riportare la risposta.
   const risposta = crea("textarea");
-  risposta.rows = 6;
-  risposta.placeholder = "Incolla qui la risposta";
-  const esito = crea("div", "", "esito-controllo");
-  const avvisoControllo = creaMessaggio();
-  const controlla = creaAzione("Controlla la risposta", "", avvisoControllo, async () => {
-    if (risposta.value.trim() === "") throw new Error("Incolla prima la risposta.");
-    mostraControllo(esito, risposta.value, mandati || articoli.filter(utilizzabile)); // se hai ricaricato la pagina, usa quelli mostrati
+  risposta.rows = 3;
+  risposta.placeholder = "Oppure incolla qui con Ctrl + V";
+  const esito = crea("div", "", "esito-risposta");
+  const avvisoRisposta = creaMessaggio();
+  const mostra = (testo) => {                                  // controlla la risposta e la mostra
+    if (testo.trim() === "") throw new Error("Non c'è niente da incollare: in Gemini premi Copia sotto la risposta.");
+    if (testo.trim().startsWith(INIZIO_DOMANDA)) throw new Error("Hai incollato la domanda, non la risposta: in Gemini premi Copia sotto la risposta.");
+    mostraRisposta(esito, testo, mandati || articoli.filter(utilizzabile)); // se hai ricaricato la pagina, usa gli articoli mostrati
+    risposta.value = "";
+  };
+  const incolla = creaAzione("Incolla la risposta", "", avvisoRisposta, async () => {
+    let testo = risposta.value;                                // se l'hai scritta nel campo, usa quella
+    if (testo.trim() === "") {
+      try { testo = await navigator.clipboard.readText(); }    // altrimenti la prende dagli appunti: il browser chiede il permesso
+      catch (errore) { throw new Error("Il browser non mi fa leggere gli appunti: incolla nel campo qui sotto con Ctrl + V."); }
+    }
+    mostra(testo);
+  });
+  risposta.addEventListener("paste", (evento) => {             // incollata nel campo: la mostra subito
+    evento.preventDefault();
+    avvisoRisposta.classList.remove("sbagliato");
+    avvisoRisposta.textContent = "";
+    try { mostra(evento.clipboardData.getData("text/plain")); }
+    catch (errore) { avvisoRisposta.classList.add("sbagliato"); avvisoRisposta.textContent = errore.message; }
   });
 
   riquadro.append(
-    crea("p", "Usa gli articoli con la casella spuntata. Serve per studiare, non per decidere su un paziente: non scrivere dati di pazienti.", "introduzione"),
-    crea("h3", "1. Prepara la domanda"), creaEtichetta("La tua domanda", domanda), comandi, avviso,
-    crea("h3", "2. Controlla la risposta"), creaEtichetta("La risposta della tua IA", risposta), controlla, avvisoControllo, esito,
+    crea("h2", "Che cosa dicono questi articoli?"), creaEtichetta("La tua domanda", domanda),
+    crea("h3", "1. Chiedi a Gemini"), comandi, avviso,
+    crea("h3", "2. Riporta qui la risposta"), incolla, avvisoRisposta, creaEtichetta("La risposta", risposta), esito,
+    crea("p", "L'IA legge gli articoli con la casella spuntata. Serve per studiare, non per decidere su un paziente: non scrivere dati di pazienti.", "introduzione"),
   );
   return riquadro;
-}
-
-// Mostra la risposta frase per frase, con il risultato del controllo.
-// "articoli" sono quelli mandati all'IA.
-function mostraControllo(spazio, testo, articoli) {
-  const frasi = dividiFrasi(testo).map((f) => controllaFrase(f, articoli));
-  const quante = (stato) => frasi.filter((f) => f.stato === stato).length;
-  const riassunto = [                                          // il conto, dal più grave
-    [quante("sbagliata"), "da scartare: PMID inventato o fuori elenco"], [quante("numeri"), "con numeri da controllare"],
-    [quante("senza-fonte"), "senza fonte"], [quante("giusta"), "con PMID e numeri corrispondenti"],
-  ].filter(([n]) => n > 0).map(([n, nome]) => n + (n === 1 ? " frase " : " frasi ") + nome);
-
-  const elenco = crea("div", "", "frasi");
-  frasi.forEach((f) => {
-    const riga = crea("div", "", "frase " + f.stato);
-    riga.append(crea("p", f.frase));
-    if (f.motivo) riga.append(crea("p", f.motivo, "motivo"));
-    const fonti = f.pmid.filter((n) => articoli.some((a) => a.pmid === n)); // le fonti vere
-    if (fonti.length > 0) {
-      const verifica = crea("p", "Verifica: ", "motivo");
-      fonti.forEach((n, i) => {
-        if (i > 0) verifica.append(", ");
-        verifica.append(creaLinkEsterno("PMID " + n, "https://pubmed.ncbi.nlm.nih.gov/" + n + "/"));
-      });
-      riga.append(verifica);
-    }
-    elenco.append(riga);
-  });
-  spazio.replaceChildren(
-    crea("p", riassunto.length > 0 ? riassunto.join("; ") + "." : "Non c'è nessuna frase da controllare.", "messaggio"),
-    crea("p", "Il controllo guarda PMID e numeri, non il significato: una frase verde può comunque riassumere male lo studio. Apri la fonte prima di fidarti.", "introduzione"),
-    elenco,
-  );
 }

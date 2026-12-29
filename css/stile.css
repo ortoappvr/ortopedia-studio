@@ -1594,15 +1594,6 @@ ul + .rami {                   /* alternative dopo un elenco */
 /* ===== 16. DOMANDA ALL'IA ===== */
 .assistente {                  /* il riquadro */
   width: 100%;                 /* tutta la larghezza */
-  padding-block: 1.1rem;       /* più basso quando è chiuso */
-}
-
-.assistente > summary {        /* il titolo che lo apre */
-  min-height: 2.25rem;         /* facile da toccare */
-  color: var(--accento);       /* come un collegamento */
-  font-size: 1.125rem;         /* un po' più grande */
-  font-weight: 750;            /* marcato */
-  cursor: pointer;             /* manina */
 }
 
 .assistente h3 {               /* "1. Prepara la domanda" */
@@ -1629,42 +1620,9 @@ ul + .rami {                   /* alternative dopo un elenco */
   resize: vertical;            /* si può allungare */
 }
 
+.assistente > .pulsante,       /* "Incolla la risposta" */
 .assistente .comandi {         /* i pulsanti */
   margin-bottom: 0.75rem;      /* spazio prima del messaggio */
-}
-
-.esito-controllo:not(:empty) { /* il risultato del controllo */
-  margin-top: 1rem;            /* spazio sopra */
-}
-
-.frasi {                       /* le frasi controllate */
-  display: grid;               /* una sotto l'altra */
-  gap: 0.6rem;                 /* spazio */
-  margin-top: 1rem;            /* spazio sopra */
-}
-
-.frase {                       /* una frase */
-  padding: 0.6rem 1rem;        /* spazio interno */
-  border-left: 6px solid var(--linea); /* il colore dice il risultato */
-  background: var(--fondo);    /* sfondo leggero */
-  overflow-wrap: anywhere;     /* parole lunghe a capo */
-}
-
-.frase.giusta {                /* PMID e numeri corrispondono */
-  border-color: #0a8f6c;       /* verde */
-}
-
-.frase.numeri,                 /* un numero da controllare... */
-.frase.senza-fonte {           /* ...o nessuna fonte */
-  border-color: var(--giallo); /* giallo */
-}
-
-.frase.sbagliata {             /* PMID fuori elenco */
-  border-color: #c4122f;       /* rosso */
-}
-
-.frase.sbagliata > p:first-child { /* la frase da scartare */
-  text-decoration: line-through; /* barrata */
 }
 
 .motivo {                      /* la spiegazione sotto la frase */
@@ -1675,6 +1633,43 @@ ul + .rami {                   /* alternative dopo un elenco */
 
 .articolo .ricorda {           /* la casella "Usa per la domanda" */
   align-items: center;         /* centrata */
+}
+
+.assistente > h2 {             /* "Che cosa dicono questi articoli?" */
+  margin-bottom: 0.75rem;      /* spazio sotto */
+}
+
+.assistente > .introduzione {  /* l'avviso sotto il pulsante */
+  margin-top: 0.75rem;         /* spazio sopra */
+  font-size: 0.9375rem;        /* più piccolo */
+}
+
+.risposta-ia {                 /* la risposta controllata */
+  display: grid;               /* una frase sotto l'altra */
+  gap: 0.6rem;                 /* spazio */
+  margin-block: 1rem 0.75rem;  /* spazio sopra e sotto */
+  padding: 1.1rem 1.25rem;     /* spazio interno */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--fondo);    /* sfondo leggero */
+  overflow-wrap: anywhere;     /* parole lunghe a capo */
+}
+
+.risposta-ia h3 {              /* "Risposta breve", "Le prove", "Limiti" */
+  margin: 0.4rem 0 0;          /* poco spazio sopra */
+}
+
+.risposta-ia .dubbia {         /* una frase da controllare */
+  padding-left: 0.9rem;        /* spazio dal segno */
+  border-left: 6px solid var(--giallo); /* segno giallo */
+}
+
+.risposta-ia .motivo {         /* il motivo del dubbio */
+  display: block;              /* a capo */
+}
+
+.risposta-ia .introduzione {   /* la nota finale */
+  margin: 0.4rem 0 0;          /* spazio */
+  font-size: 0.9375rem;        /* più piccola */
 }
 
 /* ===== 17. SCHERMI PICCOLI =====
