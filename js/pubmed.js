@@ -7,10 +7,11 @@ const PER_PAGINA = 10;                                         // quanti articol
 
 // I tipi di studio che si possono scegliere, con il filtro di PubMed.
 const TIPI_STUDIO = {
-  tutti: { nome: "Tutti", filtro: "" },
+  solidi: { nome: "Prove più solide (linee guida, revisioni, randomizzati)", filtro: '("practice guideline"[pt] OR guideline[pt] OR systematic[sb] OR "meta-analysis"[pt] OR "randomized controlled trial"[pt])' },
   "linee-guida": { nome: "Linee guida", filtro: '("practice guideline"[pt] OR guideline[pt])' },
   revisioni: { nome: "Revisioni sistematiche e metanalisi", filtro: '(systematic[sb] OR "meta-analysis"[pt])' },
   randomizzati: { nome: "Studi randomizzati", filtro: '"randomized controlled trial"[pt]' },
+  tutti: { nome: "Tutti, anche casi clinici e studi deboli", filtro: "" },
 };
 const PERIODI = { "0": "Sempre", "5": "Ultimi 5 anni", "10": "Ultimi 10 anni" }; // quanto indietro andare
 
@@ -148,7 +149,7 @@ function componiCitazione(a) {
 // ===== 3. LA PAGINA =====
 
 // Compone l'indirizzo di una ricerca, per esempio "pubmed/revisioni/5/frattura polso".
-const indirizzoPubmed = (testo, tipo = "tutti", anni = "0") => ["pubmed", tipo, anni, encodeURIComponent(testo)].join("/");
+const indirizzoPubmed = (testo, tipo = "solidi", anni = "0") => ["pubmed", tipo, anni, encodeURIComponent(testo)].join("/");
 
 // Crea un collegamento a un altro sito, che si apre in una nuova scheda.
 function creaLinkEsterno(testo, indirizzo, classe) {
@@ -174,7 +175,7 @@ function creaMenu(scelte, attuale) {
 // La pagina di ricerca. "indirizzo" contiene tipo di studio, periodo e parole.
 function paginaPubmed(indirizzo) {
   const parti = indirizzo.split("/");                          // "pubmed", tipo, anni, parole
-  const tipo = Object.hasOwn(TIPI_STUDIO, parti[1]) ? parti[1] : "tutti";
+  const tipo = Object.hasOwn(TIPI_STUDIO, parti[1]) ? parti[1] : "solidi"; // all'inizio, le prove più solide
   const anni = Object.hasOwn(PERIODI, parti[2]) ? parti[2] : "0";
   const cercato = parti.slice(3).join("/").trim();             // le parole cercate
 
@@ -243,8 +244,9 @@ async function mostraRisultati(spazio, cercato, tipo, anni) {
       elenco.append(...articoli.map(creaArticolo));            // li aggiunge
       mostrati += esito.codici.length;
       const quanti = soloPmid ? articoli.length : esito.totale;
-      stato.textContent = quanti === 0 ? "Nessun articolo trovato. Prova con meno parole, o togli i filtri."
+      stato.textContent = quanti === 0 ? "Nessun articolo trovato. Prova con meno parole."
         : quanti === 1 ? "1 articolo" : quanti.toLocaleString("it-IT") + " articoli, dal più pertinente. Ne vedi " + mostrati + ".";
+      if (quanti === 0 && !soloPmid && tipo !== "tutti") spiegazione.append(creaLink("Cerca tra tutti gli articoli", indirizzoPubmed(cercato, "tutti", "0"), "pulsante")); // via i filtri
       if (esito.sconosciute.length > 0 && mostrati <= PER_PAGINA) spiegazione.append(crea("p", "PubMed non conosce: " + esito.sconosciute.join(", ") + "."));
       altri.hidden = esito.codici.length === 0 || mostrati >= quanti || mostrati >= 100; // al massimo cento: poi conviene restringere
     } catch (errore) {
