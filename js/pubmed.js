@@ -187,6 +187,7 @@ async function cercaPmid(ricerca) {
 }
 
 // Mette in ordine gli articoli trovati: prima quelli che hanno nel titolo più concetti della domanda.
+// Perde qualche posto chi nel titolo ha un altro problema o un'altra cura che non hai chiesto (per esempio gli anticoagulanti).
 // A parità vale l'ordine di PubMed, e una linea guida guadagna qualche posto.
 async function ordinaPerTitolo(codici, gruppi) {
   if (codici.length < 2 || gruppi.length < 2) return codici;   // non c'è niente da ordinare
@@ -194,10 +195,15 @@ async function ordinaPerTitolo(codici, gruppi) {
   try {
     schede = JSON.parse(await chiediPubmed("esummary.fcgi", { id: codici.join(","), retmode: "json", version: "2.0" })).result;
   } catch (errore) { return codici; }                          // senza titoli resta l'ordine di PubMed
+  const altri = CONCETTI.filter((c) => c.tipo === "P" || c.tipo === "I").map((c) => creaConcetto(c.nome, c.tipo, c.mesh, c.testo)); // problemi e cure del glossario
+  const fuoriTema = (titolo) => altri.some((c) => {
+    const trovato = c.prova.exec(titolo);                      // le parole di quel concetto nel titolo
+    return trovato && !gruppi.some((g) => g.prova.test(trovato[0]) || g.nome === c.nome); // non è tra quelli chiesti
+  });
   const punti = new Map(codici.map((codice, posto) => {
     const { title = "", pubtype = [] } = (schede && schede[codice]) || {};
     const concetti = gruppi.filter((g) => g.prova.test(title)).length; // quanti concetti ci sono nel titolo
-    return [codice, concetti + (pubtype.some((t) => /guideline/i.test(t)) ? 0.5 : 0) - posto / 40]; // 40 posti più giù valgono un concetto
+    return [codice, concetti + (pubtype.some((t) => /guideline/i.test(t)) ? 0.5 : 0) - (fuoriTema(title) ? 1 : 0) - posto / 40]; // 40 posti più giù valgono un concetto
   }));
   return [...codici].sort((a, b) => punti.get(b) - punti.get(a));
 }
