@@ -88,6 +88,10 @@
   --tinta: #2431c9;
 }
 
+.tinta-pubmed {                /* PubMed: azzurro profondo */
+  --tinta: #1f5f8b;
+}
+
 .tinta-elettroliti {           /* giallo, con testo scuro */
   --tinta: #ffc531;
   --su-tinta: #17183b;
@@ -1486,7 +1490,108 @@ ul + .rami {                   /* alternative dopo un elenco */
   color: var(--rosso);         /* rosso */
 }
 
-/* ===== 15. SCHERMI PICCOLI =====
+/* ===== 15. PUBMED ===== */
+.riquadro.tinta-pubmed {       /* il riquadro nella pagina iniziale */
+  grid-column: 1 / -1;         /* largo quanto la pagina */
+  grid-row: auto;              /* basso */
+}
+
+.modulo-pubmed > label,        /* il campo di ricerca con la sua etichetta */
+.modulo-pubmed {
+  display: grid;               /* uno sotto l'altro */
+  gap: 0.4rem;                 /* spazio */
+  font-weight: 700;            /* marcato */
+}
+
+.modulo-pubmed {               /* tutto il modulo */
+  justify-items: stretch;      /* campi larghi quanto lo spazio */
+  gap: 1rem;                   /* più spazio */
+  margin-bottom: 1rem;         /* spazio prima dell'avvertenza */
+}
+
+.modulo-pubmed > label input { /* il campo */
+  width: 100%;                 /* tutta la larghezza */
+  height: 3.25rem;             /* altezza comoda */
+  padding: 0 1.1rem;           /* spazio interno */
+  border: 2px solid var(--testo-tenue); /* bordo ben visibile */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  font-weight: 500;            /* testo normale */
+}
+
+.modulo-pubmed .campi {        /* i due menu */
+  margin-bottom: 0;            /* lo spazio lo dà la griglia */
+}
+
+.modulo-pubmed .pulsante {     /* il pulsante Cerca */
+  justify-self: start;         /* non si allarga */
+}
+
+.risultati:not(:empty) {       /* i risultati */
+  display: grid;               /* uno sotto l'altro */
+  justify-items: start;        /* il pulsante non si allarga */
+  gap: 0.75rem;                /* spazio */
+  margin: 1.5rem 0;            /* spazio sopra e sotto */
+}
+
+.traduzione:empty {            /* se non c'è nulla da dire */
+  display: none;               /* non occupa spazio */
+}
+
+.articoli {                    /* l'elenco degli articoli */
+  display: grid;               /* uno sotto l'altro */
+  gap: 0.75rem;                /* spazio */
+  width: 100%;                 /* tutta la larghezza */
+}
+
+.articolo {                    /* un articolo */
+  display: grid;               /* uno sotto l'altro */
+  justify-items: start;        /* l'etichetta non si allarga */
+  gap: 0.6rem;                 /* spazio */
+  padding: 1.35rem 1.5rem;     /* spazio interno */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  overflow-wrap: anywhere;     /* parole lunghe a capo */
+}
+
+#pagina .articolo h2 {         /* il titolo */
+  margin: 0;                   /* lo spazio lo dà la griglia */
+  font-size: 1.125rem;         /* più piccolo degli altri titoli */
+  line-height: 1.35;           /* righe più distanziate */
+}
+
+.dati-articolo {               /* autori, rivista, anno, PMID */
+  color: var(--testo-tenue);   /* tenue */
+}
+
+.articolo summary {            /* "Leggi il riassunto" */
+  min-height: 2.25rem;         /* facile da toccare */
+  color: var(--accento);       /* come un collegamento */
+  font-weight: 650;            /* marcato */
+  cursor: pointer;             /* manina */
+}
+
+.articolo details p {          /* i paragrafi del riassunto */
+  margin-bottom: 0.6rem;       /* spazio sotto */
+}
+
+.articolo .comandi {           /* i pulsanti */
+  margin-top: 0;               /* senza spazio sopra */
+}
+
+.avviso-articolo {             /* articolo ritirato o in dubbio */
+  padding: 0.4rem 1rem;        /* spazio interno */
+  border-radius: 1rem;         /* angoli arrotondati */
+  background: #c4122f;         /* rosso */
+  color: #ffffff;              /* testo bianco */
+  font-weight: 750;            /* marcato */
+}
+
+.verso-pubmed {                /* da una scheda o dalla ricerca agli articoli */
+  margin-top: 1.25rem;         /* spazio sopra */
+}
+
+/* ===== 16. SCHERMI PICCOLI =====
    Queste regole valgono solo sotto la larghezza indicata. */
 @media (max-width: 1000px) {   /* tablet */
   .riquadro {                  /* i riquadri dello studio */

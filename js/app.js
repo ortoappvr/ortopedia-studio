@@ -7,6 +7,7 @@
 //   #distretto-anca     la pagina di un distretto
 //   #preferiti          i preferiti
 //   #numeri             i numeri di telefono del reparto
+//   #pubmed             ricerca di articoli su PubMed (js/pubmed.js)
 //   #account            il tuo accesso, la password e il caricamento delle schede
 //   #colleghi           inviti ed elenco dei colleghi (solo amministratori)
 //   #invito-...         la pagina per iscriversi, aperta da un link di invito
@@ -365,6 +366,9 @@ function paginaIniziale() {
   const studio = crea("div", "", "riquadri");                 // i riquadri per studiare
   studio.append(...PER_STUDIARE.map((file) => creaRiquadro(SEZIONI.find((s) => s.file === file)))); // uno per sezione
 
+  const articoli = crea("div", "", "riquadri");               // il riquadro di PubMed
+  articoli.append(creaRiquadro({ file: "pubmed", nome: "Cerca su PubMed", descrizione: "Linee guida, revisioni e studi. Puoi scrivere in italiano." }));
+
   const distretti = crea("div", "", "distretti");             // collegamenti ai distretti
   DISTRETTI.filter((d) => schede.some((s) => s.distretto === d)) // solo quelli che hanno schede
     .forEach((d) => distretti.append(creaLink(d, indirizzoDistretto(d)))); // un collegamento per ognuno
@@ -375,6 +379,7 @@ function paginaIniziale() {
     titolo, esigenze,                                         // dove sei: pronto soccorso, reparto o sala
     crea("h2", "Strumenti"), creaStrumenti(trovaSchede(IN_EVIDENZA)), // calcoli e regole, a un clic
     crea("h2", "Studio"), studio,                             // le sezioni da studiare
+    crea("h2", "Articoli scientifici"), articoli,             // la ricerca su PubMed
     crea("h2", "Per distretto"), distretti,                   // i distretti
   ];
 }
@@ -470,7 +475,7 @@ function paginaScheda(scheda) {
   return [creaPercorso([                                      // Home / provenienza o sezione / distretto
     creaLink(da.nome, da.file),                               // torna lì
     creaLink(scheda.distretto, indirizzoDistretto(scheda.distretto)), // vai al distretto
-  ]), contenuto];                                             // e la scheda
+  ]), contenuto, ...(RICERCHE_SCHEDE[scheda.id] ? [creaLink("Cerca articoli su PubMed", indirizzoPubmed(RICERCHE_SCHEDE[scheda.id]), "pulsante verso-pubmed")] : [])]; // la scheda e, se c'è, la ricerca pronta
 }
 
 // La pagina con i risultati della ricerca.
@@ -478,7 +483,8 @@ function paginaRicerca(testo) {
   const trovate = cerca(testo);                               // le schede trovate
   const conteggio = crea("p", trovate.length > 0 ? quante(trovate.length) : "Nessuna scheda trovata. Prova con meno parole.", "introduzione"); // quante sono
   conteggio.setAttribute("role", "status");                   // i lettori di schermo lo leggono
-  return [creaTestata("Risultati per «" + testo + "»", "", "ricerca"), conteggio, creaElencoSchede(trovate, etichettaSezione)]; // titolo, numero, elenco
+  return [creaTestata("Risultati per «" + testo + "»", "", "ricerca"), conteggio, creaElencoSchede(trovate, etichettaSezione), // titolo, numero, elenco
+    creaLink("Cerca «" + testo + "» su PubMed", indirizzoPubmed(testo), "pulsante verso-pubmed")]; // e gli articoli
 }
 
 
@@ -508,7 +514,8 @@ async function uscita() {
 function mostraPagina() {
   if (!membro) return;                                        // se non sei entrato, resta il modulo di accesso
   const testo = campoRicerca.value.trim();                    // cosa c'è scritto nella ricerca
-  const indirizzo = decodeURIComponent(location.hash.slice(1)); // l'indirizzo senza cancelletto
+  let indirizzo = location.hash.slice(1);                     // l'indirizzo senza cancelletto
+  try { indirizzo = decodeURIComponent(indirizzo); } catch (errore) { indirizzo = ""; } // con gli accenti al loro posto
   const esigenza = ESIGENZE.find((e) => e.file === indirizzo); // è un'esigenza?
   const sezione = SEZIONI.find((s) => s.file === indirizzo);  // è una sezione?
   const distretto = DISTRETTI.find((d) => indirizzoDistretto(d) === indirizzo); // è un distretto?
@@ -526,6 +533,7 @@ function mostraPagina() {
   else if (indirizzo === "preferiti") contenuto = paginaPreferiti(); // preferiti
   else if (indirizzo === "account") contenuto = paginaAccount(membro, uscita, caricaSchede); // account
   else if (indirizzo === "colleghi" && membro.ruolo === "amministratore") contenuto = paginaColleghi(); // colleghi
+  else if (indirizzo === "pubmed" || indirizzo.startsWith("pubmed/")) contenuto = paginaPubmed(indirizzo); // articoli
   else if (scheda) contenuto = paginaScheda(scheda);          // scheda
   else contenuto = paginaIniziale();                          // in tutti gli altri casi, la pagina iniziale
   pagina.replaceChildren(...contenuto);                       // sostituisce il contenuto
