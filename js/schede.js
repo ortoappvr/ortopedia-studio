@@ -154,6 +154,8 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
     pagina.append(crea("p", "Bozza: non ancora controllata da un medico. Non usarla per decidere.", "bozza")); // lo dice subito
   }
 
+  if (scheda.ricorda) pagina.append(creaRicorda(scheda.ricorda)); // da ricordare (studio.js)
+  if (scheda.capitoli) pagina.append(creaCapitoli(scheda.capitoli)); // i capitoli di una malattia
   if (scheda.regole) scheda.regole.forEach((r) => pagina.append(creaRegola(r))); // regole con domande
   if (scheda.equivalenze) pagina.append(creaConvertitore(scheda.equivalenze)); // convertitore di dosi
   if (scheda.insulina) pagina.append(creaCalcoloInsulina(scheda.insulina)); // schema di insulina
@@ -191,6 +193,7 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
     coppia.append(creaBlocco(crea("h2", "Limiti"), creaElenco(scheda.limiti))); // titolo ed elenco
   }
   if (coppia.children.length > 0) pagina.append(coppia); // solo se contiene qualcosa
+  if (scheda.domande) pagina.append(creaFineStudio(scheda)); // quiz, "studiata" e schede collegate
 
   if (scheda.daVerificare.length > 0) {              // ciò che non è certo
     const riquadro = crea("section", "", "da-verificare"); // il riquadro giallo

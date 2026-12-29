@@ -2,7 +2,8 @@
 //
 // Il sito ha un solo file HTML, ma tante pagine. L'indirizzo dice quale mostrare:
 //   (niente)            la pagina iniziale
-//   #reparto            la pagina di un'esigenza: pronto soccorso, reparto o sala operatoria
+//   #reparto            la pagina di un'esigenza: pronto soccorso, reparto, sala operatoria o studio
+//   #quiz/...           un quiz (js/studio.js)
 //   #classificazioni    la pagina di una sezione
 //   #distretto-anca     la pagina di un distretto
 //   #preferiti          i preferiti
@@ -27,6 +28,7 @@ const SEZIONI = [
   { nome: "Quando operare", file: "indicazioni", descrizione: "Indicazioni chirurgiche per tipo di frattura, con l'accesso da usare." },
   { nome: "Accessi chirurgici", file: "accessi", descrizione: "Posizione, incisione, piano e strutture da proteggere." },
   { nome: "Regole in chirurgia", file: "chirurgia", descrizione: "Prima, durante e dopo l'intervento." },
+  { nome: "Malattie", file: "malattie", descrizione: "Dalla causa al trattamento, con le domande per ripassare." },
   { nome: "Score funzionali", file: "score", descrizione: "Quanto funziona l'articolazione, prima e dopo." },
   { nome: "Classificazioni", file: "classificazioni", descrizione: "Criteri, interpretazione e limiti." },
   { nome: "Anatomia radiologica", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
@@ -41,7 +43,8 @@ const SEZIONI = [
 //   strumenti  riquadri scuri            rapido  solo i titoli
 //   urgenti    solo i titoli, in rosso   problemi  riquadri con parole semplici
 //   zone       le parti del corpo ("schede" contiene i distretti)
-//   sezioni    collegamenti alle sezioni
+//   sezioni    collegamenti alle sezioni        riquadri  le sezioni, con colore e descrizione
+//   programma  quanto hai studiato              quiz      i quiz tra cui scegliere
 const ESIGENZE = [
   {
     nome: "Pronto soccorso", file: "ps", descrizione: "Valutazione, radiografia, riduzione e gesso. Scegli dove fa male.",
@@ -77,6 +80,16 @@ const ESIGENZE = [
       { titolo: "Qualcosa va storto", tipo: "urgenti", schede: ["shock-emorragico", "lesione-vascolare", "sindrome-compartimentale", "deficit-neurologico", "embolia-polmonare-tvp", "embolia-grassosa"] },
     ],
   },
+  {
+    nome: "Studio", file: "studio", descrizione: "Malattie, classificazioni e test, distretto per distretto. Poi il quiz.",
+    gruppi: [
+      { titolo: "Il tuo programma", tipo: "programma" },
+      { titolo: "Mettiti alla prova", tipo: "quiz" },
+      { titolo: "Scegli il distretto", tipo: "zone", schede: ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede"] },
+      { titolo: "Per argomento", tipo: "riquadri", schede: ["malattie", "classificazioni", "test-clinici", "anatomia"] },
+      { titolo: "Elenchi completi", tipo: "sezioni", schede: ["indicazioni", "accessi", "score", "elettroliti"] },
+    ],
+  },
 ];
 
 // Come chiamare i distretti nella domanda "Dove fa male?", quando il nome semplice è diverso.
@@ -101,9 +114,8 @@ const PERSONE = [
   { nome: "Radiologia", cerca: ["radiolog"] },
 ];
 
-// Gli strumenti in evidenza nella pagina iniziale, e le sezioni per studiare.
+// Gli strumenti in evidenza nella pagina iniziale.
 const IN_EVIDENZA = ["news2", "esami-sangue", "insulina", "antibiotico-pediatrico", "tetano"];
-const PER_STUDIARE = ["anatomia", "classificazioni", "test-clinici", "elettroliti"];
 
 // I distretti, dall'alto in basso come sul corpo. "Generale" vale per più distretti.
 const DISTRETTI = ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede", "Generale"];
@@ -190,6 +202,8 @@ function testoRicerca(s) {
     s.nomeBreve || "",                                                    // nome corto
     ...s.paroleChiave,                                                    // sinonimi
     ...s.criteri.map((c) => c.nome + " " + c.testo),                      // criteri
+    ...(s.ricorda || []),                                                 // da ricordare
+    ...(s.capitoli || []).flatMap((c) => c.punti),                        // capitoli delle malattie
     ...(s.immagini || []).flatMap((m) => m.punti.map((p) => p.nome)),     // strutture nelle figure
     ...(s.equivalenze ? s.equivalenze.farmaci.map((f) => f.nome) : []),   // farmaci del convertitore
   ].join(" "));
@@ -244,7 +258,7 @@ function creaElencoSchede(elenco, etichettaDi) {
   const riquadro = crea("div", "", "elenco");                 // contenitore
   elenco.forEach((s) => {                                     // per ogni scheda
     const voce = creaLink("", s.id, "voce");                  // il collegamento
-    voce.append(crea("strong", s.titolo), crea("small", s.definizione), etichettaDi(s)); // titolo, definizione, etichetta
+    voce.append(crea("strong", (eStudiata(s) ? "✓ " : "") + s.titolo), crea("small", s.definizione), etichettaDi(s)); // titolo (con la spunta, se l'hai studiata), definizione, etichetta
     riquadro.append(voce);                                    // lo aggiunge
   });
   return riquadro;                                            // lo restituisce
@@ -317,6 +331,13 @@ function creaZone(distretti) {
 // Crea un gruppo di una pagina "esigenza", secondo il suo tipo.
 function creaGruppo(gruppo) {
   if (gruppo.tipo === "zone") return creaZone(gruppo.schede); // parti del corpo
+  if (gruppo.tipo === "programma") return creaProgramma();    // quanto hai studiato (studio.js)
+  if (gruppo.tipo === "quiz") return creaSceltaQuiz();        // i quiz (studio.js)
+  if (gruppo.tipo === "riquadri") {                           // le sezioni, con il loro colore
+    const riquadri = crea("div", "", "riquadri");
+    riquadri.append(...gruppo.schede.map((file) => creaRiquadro(SEZIONI.find((s) => s.file === file))));
+    return riquadri;
+  }
   if (gruppo.tipo === "sezioni") {                            // collegamenti alle sezioni
     const altro = crea("div", "", "distretti");               // contenitore
     altro.append(...gruppo.schede.map((file) => creaLink(SEZIONI.find((s) => s.file === file).nome, file))); // uno per sezione
@@ -360,11 +381,8 @@ function paginaIniziale() {
     return vuoto;
   }
 
-  const esigenze = crea("div", "", "riquadri grandi");        // i riquadri grandi: pronto soccorso, reparto e sala
+  const esigenze = crea("div", "", "riquadri grandi");        // i riquadri grandi: pronto soccorso, reparto, sala e studio
   esigenze.append(...ESIGENZE.map(creaRiquadro));             // uno per esigenza
-
-  const studio = crea("div", "", "riquadri");                 // i riquadri per studiare
-  studio.append(...PER_STUDIARE.map((file) => creaRiquadro(SEZIONI.find((s) => s.file === file)))); // uno per sezione
 
   const articoli = crea("div", "", "riquadri");               // il riquadro di PubMed
   articoli.append(creaRiquadro({ file: "pubmed", nome: "Cerca su PubMed", descrizione: "Linee guida, revisioni e studi. Puoi scrivere in italiano." }));
@@ -376,9 +394,8 @@ function paginaIniziale() {
   const titolo = crea("h1", "Ortopedia Studio", "solo-lettori"); // titolo per i lettori di schermo
   titolo.tabIndex = -1;                                       // permette di spostarci la lettura
   return [                                                    // compone la pagina
-    titolo, esigenze,                                         // dove sei: pronto soccorso, reparto o sala
+    titolo, esigenze,                                         // dove sei: pronto soccorso, reparto, sala o studio
     crea("h2", "Strumenti"), creaStrumenti(trovaSchede(IN_EVIDENZA)), // calcoli e regole, a un clic
-    crea("h2", "Studio"), studio,                             // le sezioni da studiare
     crea("h2", "Articoli scientifici"), articoli,             // la ricerca su PubMed
     crea("h2", "Per distretto"), distretti,                   // i distretti
   ];
@@ -387,6 +404,7 @@ function paginaIniziale() {
 // La pagina di un'esigenza: un titolo e un gruppo dopo l'altro.
 function paginaEsigenza(esigenza) {
   const gruppi = esigenza.gruppi.flatMap((g) => [crea("h2", g.titolo), creaGruppo(g)]); // titolo e contenuto di ogni gruppo
+  if (esigenza.file === "studio") return [creaPercorso([]), creaTestata(esigenza.nome, esigenza.descrizione, esigenza.file), ...gruppi]; // per studiare i telefoni non servono
   const numeri = crea("div", "", "distretti");                // il collegamento ai numeri
   numeri.append(creaLink("Aggiungi o cambia i numeri", "numeri")); // apre la pagina
   return [creaPercorso([]), creaTestata(esigenza.nome, esigenza.descrizione, esigenza.file), ...gruppi, crea("h2", "Numeri di telefono"), numeri]; // compone la pagina
@@ -427,17 +445,20 @@ function paginaSezione(sez) {
   ];
 }
 
-// Se arrivi dalla sala operatoria, un distretto mostra solo ciò che serve per operare.
+// Se arrivi dalla sala operatoria o da Studio, un distretto mostra solo ciò che serve lì.
 const GRUPPI_SALA = [["Quando operare", ["indicazioni"]], ["Accessi", ["accessi"]], ["Classificazioni", ["classificazioni"]], ["Score funzionali", ["score"]]];
-const daSala = () => provenienza !== null && provenienza.file === "sala-operatoria";
+const GRUPPI_STUDIO = [["Malattie", ["malattie"]], ["Test clinici", ["test-clinici"]], ["Classificazioni", ["classificazioni"]], ["Anatomia radiologica", ["anatomia"]],
+  ["Fratture e traumi", ["percorsi"]], ["Quando operare", ["indicazioni"]], ["Accessi", ["accessi"]], ["Score funzionali", ["score"]]];
+const gruppiScelti = () => (provenienza === null ? null : { "sala-operatoria": GRUPPI_SALA, studio: GRUPPI_STUDIO }[provenienza.file] || null); // null = mostra tutto
 
 // Divide le schede di un distretto: prima cosa fare, poi le manovre, poi il resto.
 function creaGruppiDistretto(elenco) {
-  const parti = daSala() ? GRUPPI_SALA : [                                            // titolo del gruppo e sezioni che contiene
+  const parti = gruppiScelti() || [                                            // titolo del gruppo e sezioni che contiene
     ["Che cosa fare", ["percorsi", "emergenze", "sintomi", "ortogeriatria", "chirurgia"]],
     ["Manovre di riduzione", ["riduzioni"]],
     ["Chirurgia", ["indicazioni", "accessi"]],
-    ["Strumenti e studio", SEZIONI.map((s) => s.file).filter((f) => !["percorsi", "emergenze", "sintomi", "ortogeriatria", "chirurgia", "riduzioni", "indicazioni", "accessi"].includes(f))],
+    ["Malattie", ["malattie"]],
+    ["Strumenti e studio", SEZIONI.map((s) => s.file).filter((f) => !["percorsi", "emergenze", "sintomi", "ortogeriatria", "chirurgia", "riduzioni", "indicazioni", "accessi", "malattie"].includes(f))],
   ];
   return parti.flatMap(([titolo, file]) => {                  // per ogni gruppo
     const gruppo = elenco.filter((s) => file.includes(s.sezione.file)); // le sue schede
@@ -448,9 +469,11 @@ function creaGruppiDistretto(elenco) {
 // La pagina di un distretto: le schede con il colore della loro sezione.
 function paginaDistretto(nome) {
   const elenco = schede.filter((s) => s.distretto === nome    // le schede del distretto
-    && (!daSala() || GRUPPI_SALA.some(([, file]) => file.includes(s.sezione.file)))); // dalla sala, solo quelle chirurgiche
+    && (!gruppiScelti() || gruppiScelti().some(([, file]) => file.includes(s.sezione.file)))); // solo quelle dei gruppi scelti
+  const quiz = provenienza && provenienza.file === "studio" && elenco.some((s) => s.domande) // da Studio, il quiz del distretto
+    ? [creaLink("Quiz: " + nome, "quiz/" + indirizzoDistretto(nome), "pulsante verso-quiz")] : [];
   const da = provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []; // se arrivi dal pronto soccorso, puoi tornarci
-  return [creaPercorso(da), creaTestata(nome, quante(elenco.length), indirizzoDistretto(nome)), ...(elenco.length > 0 // se ce ne sono
+  return [creaPercorso(da), creaTestata(nome, quante(elenco.length), indirizzoDistretto(nome)), ...quiz, ...(elenco.length > 0 // se ce ne sono
     ? creaGruppiDistretto(elenco)                             // le divide in gruppi
     : [crea("p", "Non ci sono ancora schede per questo distretto.", "introduzione")])]; // altrimenti lo dice
 }
@@ -534,6 +557,7 @@ function mostraPagina() {
   else if (indirizzo === "account") contenuto = paginaAccount(membro, uscita, caricaSchede); // account
   else if (indirizzo === "colleghi" && membro.ruolo === "amministratore") contenuto = paginaColleghi(); // colleghi
   else if (indirizzo === "pubmed" || indirizzo.startsWith("pubmed/")) contenuto = paginaPubmed(indirizzo); // articoli
+  else if (indirizzo === "quiz" || indirizzo.startsWith("quiz/")) contenuto = paginaQuiz(indirizzo); // quiz
   else if (scheda) contenuto = paginaScheda(scheda);          // scheda
   else contenuto = paginaIniziale();                          // in tutti gli altri casi, la pagina iniziale
   pagina.replaceChildren(...contenuto);                       // sostituisce il contenuto

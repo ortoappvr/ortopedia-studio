@@ -88,6 +88,11 @@
   --tinta: #2431c9;
 }
 
+.tinta-malattie,               /* malattie e studio: verde scuro */
+.tinta-studio {
+  --tinta: #1c5c2e;
+}
+
 .tinta-pubmed {                /* PubMed: azzurro profondo */
   --tinta: #1f5f8b;
 }
@@ -150,6 +155,8 @@
   background-position: 50% 70%;
 }
 
+.tinta-malattie::before,
+.tinta-studio::before,
 .tinta-anatomia::before {
   content: "";
   background-image: url("../immagini/sfondo-ginocchio-laterale.jpg");
@@ -465,8 +472,8 @@ select {                       /* ...e menu a tendina */
 }
 
 .grandi .riquadro {            /* i riquadri grandi: pronto soccorso, reparto e sala */
-  grid-column: span 4;         /* un terzo di riga ciascuno */
-  min-height: 17rem;           /* alti */
+  grid-column: span 6;         /* mezza riga ciascuno: due sopra e due sotto */
+  min-height: 13rem;           /* alti */
   padding: 2rem;               /* più spazio interno */
 }
 
@@ -1672,7 +1679,132 @@ ul + .rami {                   /* alternative dopo un elenco */
   font-size: 0.9375rem;        /* più piccola */
 }
 
-/* ===== 17. SCHERMI PICCOLI =====
+/* ===== 17. STUDIO E QUIZ ===== */
+.ricorda-bene {                /* "Da ricordare" */
+  border-left: 8px solid var(--giallo); /* un segno che salta all'occhio */
+  font-size: 1.125rem;         /* più grande */
+}
+
+.capitoli {                    /* i capitoli di una malattia */
+  columns: 26rem 2;            /* due colonne, se c'è posto */
+  column-gap: 3rem;            /* spazio tra le colonne */
+}
+
+.capitolo {                    /* un capitolo */
+  margin-bottom: 1.75rem;      /* spazio sotto */
+  break-inside: avoid;         /* non si spezza tra due colonne */
+}
+
+#pagina .capitolo h2 {       /* il titolo del capitolo */
+  margin-top: 0;               /* le due colonne partono alla stessa altezza */
+}
+
+.domanda-quiz .introduzione {  /* "Domanda 2 di 4" */
+  margin-bottom: 0.6rem;       /* spazio prima della domanda */
+}
+
+.comandi {                     /* pulsanti affiancati */
+  display: flex;               /* in riga */
+  flex-wrap: wrap;             /* a capo se serve */
+  gap: 0.6rem;                 /* spazio */
+}
+
+#pagina .comandi + h2 {      /* "Collegate" */
+  margin-top: 1.75rem;         /* spazio sopra */
+}
+
+.blocco .voce {                /* un elenco dentro un riquadro bianco */
+  background: var(--fondo);    /* si stacca dallo sfondo */
+}
+
+.verso-quiz {                  /* il quiz nella pagina di un distretto */
+  display: inline-block;       /* largo quanto il testo */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+.programma {                   /* quanto hai studiato */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); /* quante ce ne stanno */
+  gap: 0.75rem;                /* spazio */
+}
+
+.tappa {                       /* un distretto del programma */
+  display: grid;               /* nome, numero e barra */
+  gap: 0.35rem;                /* spazio */
+  padding: 1.1rem 1.35rem;     /* spazio interno */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  color: var(--testo);         /* testo */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.tappa:hover strong {          /* passando con il mouse */
+  text-decoration: underline;  /* sottolinea */
+}
+
+.tappa progress {              /* la barra */
+  width: 100%;                 /* tutta la larghezza */
+  height: 0.6rem;              /* sottile */
+  accent-color: #0a8f6c;       /* verde */
+}
+
+.quiz {                        /* lo spazio del quiz */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+.risposte {                    /* le quattro risposte */
+  display: grid;               /* una sotto l'altra */
+  gap: 0.6rem;                 /* spazio */
+  margin-top: 1.1rem;          /* spazio sopra */
+}
+
+.risposta {                    /* una risposta */
+  padding: 0.95rem 1.2rem;     /* facile da toccare */
+  border: 2px solid var(--testo-tenue); /* bordo */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: transparent;     /* senza sfondo */
+  color: var(--testo);         /* testo */
+  font: inherit;               /* stesso carattere */
+  font-weight: 600;            /* marcato */
+  text-align: left;            /* a sinistra */
+  cursor: pointer;             /* manina */
+}
+
+.risposta:hover:enabled {      /* passando con il mouse */
+  border-color: var(--testo);  /* bordo più scuro */
+}
+
+.risposta:disabled {           /* dopo la scelta */
+  cursor: default;             /* non si clicca più */
+}
+
+.risposta.giusta {             /* quella giusta */
+  border-color: #0a8f6c;       /* verde */
+  box-shadow: inset 8px 0 #0a8f6c; /* e un segno a sinistra */
+}
+
+.risposta.giusta::after {      /* non solo il colore: anche il segno */
+  content: " ✓";
+}
+
+.risposta.sbagliata {          /* quella sbagliata */
+  border-color: #c4122f;       /* rosso */
+  box-shadow: inset 8px 0 #c4122f;
+}
+
+.risposta.sbagliata::after {
+  content: " ✗";
+}
+
+.esito-quiz:not(:empty) {      /* la spiegazione */
+  margin-top: 1.1rem;          /* spazio sopra */
+}
+
+.esito-quiz p {                /* il testo */
+  margin: 0.3rem 0 1rem;       /* spazio */
+}
+
+/* ===== 18. SCHERMI PICCOLI =====
    Queste regole valgono solo sotto la larghezza indicata. */
 @media (max-width: 1000px) {   /* tablet */
   .riquadro {                  /* i riquadri dello studio */
