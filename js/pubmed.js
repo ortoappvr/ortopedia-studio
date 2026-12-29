@@ -222,7 +222,11 @@ async function mostraRisultati(spazio, cercato, tipo, anni) {
   altri.type = "button";
   altri.hidden = true;
   const spiegazione = crea("div", "", "traduzione");
-  spazio.replaceChildren(stato, spiegazione, elenco, altri);
+  const visti = [];                                            // gli articoli mostrati
+  const scelti = new Set();                                    // i PMID da mandare all'IA
+  const assistente = creaAssistente(visti, scelti);            // il riquadro per la domanda (assistente.js)
+  assistente.hidden = true;                                    // compare quando ci sono articoli
+  spazio.replaceChildren(stato, spiegazione, assistente, elenco, altri);
 
   const soloPmid = /^(pmid:?\s*)?(\d{1,8})$/i.exec(cercato);   // hai scritto un PMID?
   const { inglese, ignote } = soloPmid ? { inglese: soloPmid[2], ignote: [] } : traduciRicerca(cercato);
@@ -241,7 +245,12 @@ async function mostraRisultati(spazio, cercato, tipo, anni) {
     try {
       const esito = soloPmid ? { totale: 1, codici: [soloPmid[2]], sconosciute: [] } : await cercaPmid(componiRicerca(inglese, tipo, anni), mostrati);
       const articoli = esito.codici.length > 0 ? await leggiArticoli(esito.codici) : [];
-      elenco.append(...articoli.map(creaArticolo));            // li aggiunge
+      articoli.forEach((a) => {                                // li aggiunge
+        visti.push(a);
+        if (utilizzabile(a) && visti.length <= PER_PAGINA) scelti.add(a.pmid); // all'inizio sono scelti i primi dieci
+        elenco.append(creaArticolo(a, scelti));
+      });
+      assistente.hidden = !visti.some(utilizzabile);
       mostrati += esito.codici.length;
       const quanti = soloPmid ? articoli.length : esito.totale;
       stato.textContent = quanti === 0 ? "Nessun articolo trovato. Prova con meno parole."
@@ -265,7 +274,7 @@ async function mostraRisultati(spazio, cercato, tipo, anni) {
 }
 
 // Crea il riquadro di un articolo.
-function creaArticolo(a) {
+function creaArticolo(a, scelti) {
   const riquadro = crea("article", "", "articolo");
   const titolo = crea("h2");
   titolo.append(creaLinkEsterno(a.titolo, "https://pubmed.ncbi.nlm.nih.gov/" + a.pmid + "/")); // porta alla pagina di PubMed
@@ -295,6 +304,15 @@ function creaArticolo(a) {
   if (/^PMC\d+$/.test(a.pmc)) comandi.append(creaLinkEsterno("Testo completo gratuito", "https://pmc.ncbi.nlm.nih.gov/articles/" + a.pmc + "/", "pulsante"));
   else if (/^10\.\S+$/.test(a.doi)) comandi.append(creaLinkEsterno("Vai alla rivista", "https://doi.org/" + encodeURI(a.doi).replace(/[?#]/g, encodeURIComponent), "pulsante chiaro"));
   comandi.append(creaAzione("Copia la citazione", "chiaro", avviso, (p) => copia(componiCitazione(a), p)));
+  if (utilizzabile(a)) {                                       // la casella per mandarlo all'IA
+    const casella = crea("input");
+    casella.type = "checkbox";
+    casella.checked = scelti.has(a.pmid);
+    casella.addEventListener("change", () => { if (casella.checked) scelti.add(a.pmid); else scelti.delete(a.pmid); });
+    const etichetta = crea("label", "", "ricorda");
+    etichetta.append(casella, crea("span", "Usa per la domanda all'IA"));
+    comandi.append(etichetta);
+  }
   riquadro.append(comandi, avviso);
   return riquadro;
 }

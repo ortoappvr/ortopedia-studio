@@ -1591,7 +1591,93 @@ ul + .rami {                   /* alternative dopo un elenco */
   margin-top: 1.25rem;         /* spazio sopra */
 }
 
-/* ===== 16. SCHERMI PICCOLI =====
+/* ===== 16. DOMANDA ALL'IA ===== */
+.assistente {                  /* il riquadro */
+  width: 100%;                 /* tutta la larghezza */
+  padding-block: 1.1rem;       /* più basso quando è chiuso */
+}
+
+.assistente > summary {        /* il titolo che lo apre */
+  min-height: 2.25rem;         /* facile da toccare */
+  color: var(--accento);       /* come un collegamento */
+  font-size: 1.125rem;         /* un po' più grande */
+  font-weight: 750;            /* marcato */
+  cursor: pointer;             /* manina */
+}
+
+.assistente h3 {               /* "1. Prepara la domanda" */
+  margin: 1.5rem 0 0.6rem;     /* spazio */
+  font-size: 1.125rem;         /* dimensione */
+}
+
+.assistente > label {          /* un campo con la sua etichetta */
+  display: grid;               /* uno sotto l'altro */
+  gap: 0.4rem;                 /* spazio */
+  margin-bottom: 1rem;         /* spazio sotto */
+  font-weight: 700;            /* marcato */
+}
+
+.assistente textarea {         /* domanda e risposta */
+  width: 100%;                 /* tutta la larghezza */
+  padding: 0.8rem 1.1rem;      /* spazio interno */
+  border: 2px solid var(--testo-tenue); /* bordo ben visibile */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--superficie); /* sfondo */
+  color: var(--testo);         /* testo */
+  font: inherit;               /* stesso carattere */
+  font-weight: 500;            /* testo normale */
+  resize: vertical;            /* si può allungare */
+}
+
+.assistente .comandi {         /* i pulsanti */
+  margin-bottom: 0.75rem;      /* spazio prima del messaggio */
+}
+
+.esito-controllo:not(:empty) { /* il risultato del controllo */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+.frasi {                       /* le frasi controllate */
+  display: grid;               /* una sotto l'altra */
+  gap: 0.6rem;                 /* spazio */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+.frase {                       /* una frase */
+  padding: 0.6rem 1rem;        /* spazio interno */
+  border-left: 6px solid var(--linea); /* il colore dice il risultato */
+  background: var(--fondo);    /* sfondo leggero */
+  overflow-wrap: anywhere;     /* parole lunghe a capo */
+}
+
+.frase.giusta {                /* PMID e numeri corrispondono */
+  border-color: #0a8f6c;       /* verde */
+}
+
+.frase.numeri,                 /* un numero da controllare... */
+.frase.senza-fonte {           /* ...o nessuna fonte */
+  border-color: var(--giallo); /* giallo */
+}
+
+.frase.sbagliata {             /* PMID fuori elenco */
+  border-color: #c4122f;       /* rosso */
+}
+
+.frase.sbagliata > p:first-child { /* la frase da scartare */
+  text-decoration: line-through; /* barrata */
+}
+
+.motivo {                      /* la spiegazione sotto la frase */
+  margin-top: 0.25rem;         /* spazio */
+  font-size: 0.9375rem;        /* più piccola */
+  font-weight: 650;            /* marcata */
+}
+
+.articolo .ricorda {           /* la casella "Usa per la domanda" */
+  align-items: center;         /* centrata */
+}
+
+/* ===== 17. SCHERMI PICCOLI =====
    Queste regole valgono solo sotto la larghezza indicata. */
 @media (max-width: 1000px) {   /* tablet */
   .riquadro {                  /* i riquadri dello studio */
