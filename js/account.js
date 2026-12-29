@@ -54,7 +54,9 @@ function paginaAccesso(avviso, dopo) {
 
   const blocco = crea("section", "", "blocco");                // il riquadro bianco
   if (avviso) blocco.append(crea("p", avviso, "messaggio sbagliato")); // l'avviso, se c'è
-  blocco.append(modulo, crea("p", "Non hai un account, o hai dimenticato la password? Chiedi all'amministratore del sito.", "introduzione"));
+  blocco.append(modulo,
+    crea("p", "È la prima volta? Questa pagina è per chi è già iscritto: per iscriverti apri il link di invito che hai ricevuto.", "introduzione"),
+    crea("p", "Hai dimenticato la password? Chiedine una nuova all'amministratore del sito.", "introduzione"));
   return [creaTestata("Ortopedia Studio", "Accesso riservato ai colleghi autorizzati.", "anatomia"), blocco];
 }
 

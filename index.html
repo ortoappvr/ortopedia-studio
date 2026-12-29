@@ -19,15 +19,16 @@
   <link rel="icon" href="immagini/segno.svg" type="image/svg+xml">
   <!-- Carica subito il carattere del sito, così il testo non cambia aspetto dopo -->
   <link rel="preload" href="carattere/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- "?v=..." è la versione: cambiandola, il browser scarica i file nuovi invece di usare quelli vecchi in memoria -->
   <!-- Collega il file che definisce l'aspetto grafico -->
-  <link rel="stylesheet" href="css/stile.css">
+  <link rel="stylesheet" href="css/stile.css?v=291226b">
   <!-- Collega i file di comportamento, in ordine; "defer" = eseguili a pagina pronta -->
-  <script src="js/configurazione.js" defer></script>
-  <script src="js/accesso.js" defer></script>
-  <script src="js/schede.js" defer></script>
-  <script src="js/strumenti.js" defer></script>
-  <script src="js/account.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/configurazione.js?v=291226b" defer></script>
+  <script src="js/accesso.js?v=291226b" defer></script>
+  <script src="js/schede.js?v=291226b" defer></script>
+  <script src="js/strumenti.js?v=291226b" defer></script>
+  <script src="js/account.js?v=291226b" defer></script>
+  <script src="js/app.js?v=291226b" defer></script>
 </head>
 
 <!-- "body": tutto ciò che si vede nella pagina -->
