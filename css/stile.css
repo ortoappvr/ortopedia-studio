@@ -93,6 +93,14 @@
   --tinta: #1c5c2e;
 }
 
+.tinta-distretto-bambini-e-ragazzi { /* argomento "bambini": azzurro mare */
+  --tinta: #0a6b78;
+}
+
+.tinta-distretto-protesi {     /* argomento "protesi": ardesia */
+  --tinta: #46536b;
+}
+
 .tinta-pubmed {                /* PubMed: azzurro profondo */
   --tinta: #1f5f8b;
 }
@@ -1830,6 +1838,15 @@ ul + .rami {                   /* alternative dopo un elenco */
 }
 
 @media (max-width: 620px) {    /* telefoni */
+  .riquadri.categorie .riquadro { /* categorie: due per riga, così il nome ci sta */
+    grid-column: span 6;
+  }
+
+  .categorie .riquadro strong {
+    font-size: 1.1rem;         /* un po' più piccolo */
+    overflow-wrap: anywhere;   /* se proprio non ci sta, va a capo */
+  }
+
   .barra,                      /* la barra... */
   #pagina,                     /* ...il contenuto... */
   .avvertenza {                /* ...e la riga in fondo */

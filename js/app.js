@@ -52,6 +52,7 @@ const ESIGENZE = [
     gruppi: [
       { titolo: "Prima di tutto: c'è un'emergenza?", tipo: "urgenti", schede: ["shock-emorragico", "lesione-vascolare", "sindrome-compartimentale", "frattura-esposta", "infezione-articolare", "deficit-neurologico"] },
       { titolo: "Dove fa male?", tipo: "zone", schede: ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede"] },
+      { titolo: "È un bambino?", tipo: "rapido", schede: ["anca-dolorosa-bambino", "epifisiolisi", "maltrattamento", "frattura-bambino", "sovracondiloidea-bambino", "avambraccio-bambino", "pronazione-dolorosa"] },
       { titolo: "Manovre di riduzione", tipo: "rapido", schede: ["prima-di-ridurre", "riduzione-spalla", "riduzione-omero", "riduzione-gomito", "riduzione-pronazione", "riduzione-avambraccio-bambino", "riduzione-polso", "riduzione-metacarpo", "riduzione-dita", "riduzione-anca", "riduzione-femore", "riduzione-rotula", "riduzione-ginocchio", "riduzione-gamba", "riduzione-caviglia", "gessi"] },
       { titolo: "Strumenti", tipo: "strumenti", schede: ["esame-superiore", "esame-inferiore", "esame-colonna", "canadian-cspine", "tlics", "ottawa-ginocchio", "ottawa-caviglia", "tetano", "antibiotico-pediatrico", "frattura-bambino"] },
       { titolo: "Prima di mandarlo a casa", tipo: "rapido", schede: ["dimissione-gesso"] },
@@ -87,6 +88,7 @@ const ESIGENZE = [
       { titolo: "Il tuo programma", tipo: "programma" },
       { titolo: "Mettiti alla prova", tipo: "quiz" },
       { titolo: "Scegli il distretto", tipo: "zone", schede: ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede"] },
+      { titolo: "Argomenti a parte", tipo: "temi" },
       { titolo: "Per argomento", tipo: "riquadri", schede: ["malattie", "classificazioni", "test-clinici", "anatomia"] },
       { titolo: "Elenchi completi", tipo: "sezioni", schede: ["indicazioni", "accessi", "score", "elettroliti"] },
     ],
@@ -120,6 +122,19 @@ const IN_EVIDENZA = ["news2", "esami-sangue", "insulina", "antibiotico-pediatric
 
 // I distretti, dall'alto in basso come sul corpo. "Generale" vale per più distretti.
 const DISTRETTI = ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede", "Generale"];
+
+// Argomenti che attraversano più distretti. Una scheda ne fa parte se ha la "parola" tra le sue parole chiave, o se è nell'elenco "altre".
+const TEMI = [
+  { nome: "Bambini e ragazzi", descrizione: "Dalla displasia dell'anca alla scoliosi, più le fratture tipiche.", parola: "pediatria", altre: ["osgood-schlatter", "osteocondrite-ginocchio", "frattura-bambino", "sovracondiloidea-bambino", "avambraccio-bambino", "pronazione-dolorosa", "riduzione-avambraccio-bambino", "riduzione-pronazione", "antibiotico-pediatrico"] },
+  { nome: "Protesi", descrizione: "Come sono fatte e che cosa può andare storto.", parola: "protesi", altre: ["protesi-anca", "protesi-ginocchio", "cemento-sala", "harris"] },
+];
+const LUOGHI = [...DISTRETTI, ...TEMI.map((t) => t.nome)];     // tutto ciò che ha una sua pagina con le categorie
+
+// Dice se una scheda sta in un distretto o in un argomento.
+function appartiene(scheda, nome) {
+  const tema = TEMI.find((t) => t.nome === nome);             // è un argomento?
+  return tema ? scheda.paroleChiave.includes(tema.parola) || tema.altre.includes(scheda.id) : scheda.distretto === nome;
+}
 
 // "let" crea un nome il cui valore può cambiare.
 let schede = [];                       // tutte le schede lette dal database
@@ -334,6 +349,11 @@ function creaGruppo(gruppo) {
   if (gruppo.tipo === "zone") return creaZone(gruppo.schede); // parti del corpo
   if (gruppo.tipo === "programma") return creaProgramma();    // quanto hai studiato (studio.js)
   if (gruppo.tipo === "quiz") return creaSceltaQuiz();        // i quiz (studio.js)
+  if (gruppo.tipo === "temi") {                               // bambini, protesi
+    const temi = crea("div", "", "riquadri");
+    temi.append(...TEMI.map((t) => creaRiquadro({ ...t, file: indirizzoDistretto(t.nome) })));
+    return temi;
+  }
   if (gruppo.tipo === "riquadri") {                           // le sezioni, con il loro colore
     const riquadri = crea("div", "", "riquadri");
     riquadri.append(...gruppo.schede.map((file) => creaRiquadro(SEZIONI.find((s) => s.file === file))));
@@ -456,7 +476,7 @@ const SUBITO = ["percorsi", "riduzioni", "emergenze", "sintomi", "ortogeriatria"
 function categorieDistretto(nome) {
   const da = provenienza === null ? "" : provenienza.file;     // da dove arrivi
   const ordine = da === "studio" ? CATEGORIE_STUDIO : da === "sala-operatoria" ? CATEGORIE_SALA : CATEGORIE_TUTTE;
-  return ordine.map((file) => ({ sezione: SEZIONI.find((s) => s.file === file), elenco: schede.filter((s) => s.distretto === nome && s.sezione.file === file) }))
+  return ordine.map((file) => ({ sezione: SEZIONI.find((s) => s.file === file), elenco: schede.filter((s) => appartiene(s, nome) && s.sezione.file === file) }))
     .filter((c) => c.elenco.length > 0);
 }
 
@@ -492,7 +512,7 @@ function paginaDistretto(nome) {
 
 // La pagina di una categoria dentro un distretto, per esempio le malattie del ginocchio.
 function paginaCategoria(nome, sezione) {
-  const elenco = schede.filter((s) => s.distretto === nome && s.sezione === sezione);
+  const elenco = schede.filter((s) => appartiene(s, nome) && s.sezione === sezione);
   const percorso = [...(provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []), creaLink(nome, indirizzoDistretto(nome))];
   return [creaPercorso(percorso), creaTestata(nome + ": " + sezione.nome[0].toLowerCase() + sezione.nome.slice(1), quante(elenco.length), sezione.file),
     ...(elenco.length > 0 ? [creaElencoSchede(elenco, () => "")] : [crea("p", "Non ci sono ancora schede per questa categoria.", "introduzione")])];
@@ -562,9 +582,9 @@ function mostraPagina() {
   try { indirizzo = decodeURIComponent(indirizzo); } catch (errore) { indirizzo = ""; } // con gli accenti al loro posto
   const esigenza = ESIGENZE.find((e) => e.file === indirizzo); // è un'esigenza?
   const sezione = SEZIONI.find((s) => s.file === indirizzo);  // è una sezione?
-  const distretto = DISTRETTI.find((d) => indirizzoDistretto(d) === indirizzo); // è un distretto?
+  const distretto = LUOGHI.find((d) => indirizzoDistretto(d) === indirizzo); // è un distretto o un argomento?
   const [parteDistretto, parteCategoria] = indirizzo.split("/"); // "distretto-ginocchio/malattie"
-  const distrettoScelto = DISTRETTI.find((d) => indirizzoDistretto(d) === parteDistretto);
+  const distrettoScelto = LUOGHI.find((d) => indirizzoDistretto(d) === parteDistretto);
   const categoria = distrettoScelto && SEZIONI.find((s) => s.file === parteCategoria); // è una categoria di un distretto?
   const scheda = schede.find((s) => s.id === indirizzo);      // è una scheda?
 

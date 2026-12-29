@@ -105,8 +105,8 @@ function creaSceltaQuiz() {
     griglia.append(riquadro);
   };
   aggiungi("Tutto", quanteDomande(domande.length) + ": ne escono 10 a caso", "quiz/tutto");
-  DISTRETTI.forEach((d) => {
-    const quante = domande.filter((x) => x.scheda.distretto === d).length;
+  LUOGHI.forEach((d) => {                                     // distretti e argomenti
+    const quante = domande.filter((x) => appartiene(x.scheda, d)).length;
     if (quante > 0) aggiungi(d, quanteDomande(quante), "quiz/" + indirizzoDistretto(d));
   });
   const sbagliate = domande.filter((x) => leggiElenco(SBAGLIATE).includes(x.codice)).length;
@@ -134,11 +134,11 @@ function paginaQuiz(indirizzo) {
   const parti = indirizzo.split("/").slice(1);                 // quello che c'è dopo "quiz/"
   const tutte = tutteLeDomande();
   const scheda = parti[0] === "scheda" ? schede.find((s) => s.id === parti[1]) : null;
-  const distretto = DISTRETTI.find((d) => indirizzoDistretto(d) === parti[0]);
+  const distretto = LUOGHI.find((d) => indirizzoDistretto(d) === parti[0]);
   let titolo = "Quiz";
   let domande = [];
   if (scheda) { titolo = scheda.titolo; domande = tutte.filter((d) => d.scheda === scheda); } // una scheda sola
-  else if (distretto) { titolo = "Quiz: " + distretto; domande = tutte.filter((d) => d.scheda.distretto === distretto); }
+  else if (distretto) { titolo = "Quiz: " + distretto; domande = tutte.filter((d) => appartiene(d.scheda, distretto)); }
   else if (parti[0] === "sbagliate") { titolo = "Da ripassare"; domande = tutte.filter((d) => leggiElenco(SBAGLIATE).includes(d.codice)); }
   else if (parti[0] === "tutto") domande = tutte;
   const torna = scheda ? [creaLink("Studio", "studio"), creaLink(scheda.titolo, scheda.id)] : [creaLink("Studio", "studio")];
