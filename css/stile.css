@@ -1462,6 +1462,13 @@ ul + .rami {                   /* alternative dopo un elenco */
   }
 }
 
+@media (max-width: 920px) {    /* finestre strette */
+  #ricerca {                   /* la ricerca */
+    order: 3;                  /* dopo nome, preferiti e account */
+    flex: 1 0 100%;            /* su una riga propria */
+  }
+}
+
 @media (max-width: 620px) {    /* telefoni */
   .barra,                      /* la barra... */
   #pagina,                     /* ...il contenuto... */
@@ -1478,10 +1485,6 @@ ul + .rami {                   /* alternative dopo un elenco */
   .voci {                      /* preferiti e account */
     gap: 0.9rem;               /* più vicini */
     font-size: 0.95rem;        /* un po' più piccoli: stanno accanto al nome */
-  }
-  #ricerca {                   /* la ricerca */
-    order: 3;                  /* dopo nome e preferiti */
-    flex: 1 0 100%;            /* su una riga propria */
   }
   .riquadri {                  /* i riquadri */
     grid-auto-rows: auto;      /* altezza secondo il contenuto */
