@@ -8,6 +8,8 @@
 //   #preferiti          i preferiti
 //   #numeri             i numeri di telefono del reparto
 //   #account            il tuo accesso, la password e il caricamento delle schede
+//   #colleghi           inviti ed elenco dei colleghi (solo amministratori)
+//   #invito-...         la pagina per iscriversi, aperta da un link di invito
 //   #garden             una scheda
 
 // ===== 1. DATI DI PARTENZA =====
@@ -488,8 +490,11 @@ function mostraAccesso(avviso) {
   schede = [];                                                // toglie le schede dalla memoria
   campoRicerca.value = "";                                    // svuota la ricerca
   document.body.classList.add("fuori");                       // il CSS nasconde ricerca, preferiti e account
-  pagina.replaceChildren(...paginaAccesso(avviso, apri));     // la disegna account.js
-  document.title = "Accesso - Ortopedia Studio";              // titolo della linguetta
+  const invito = location.hash.match(/^#invito-([0-9a-f]{32})$/); // sei arrivato con un link di invito?
+  pagina.replaceChildren(...(invito && !avviso                // le disegna account.js
+    ? paginaIscrizione(invito[1], apri)                       // sì: la pagina per iscriversi
+    : paginaAccesso(avviso, apri)));                          // no: quella per entrare
+  document.title = (invito ? "Iscrizione" : "Accesso") + " - Ortopedia Studio"; // titolo della linguetta
 }
 
 // Esce dal sito.
@@ -520,6 +525,7 @@ function mostraPagina() {
   else if (indirizzo === "numeri") contenuto = paginaNumeri(); // numeri di telefono
   else if (indirizzo === "preferiti") contenuto = paginaPreferiti(); // preferiti
   else if (indirizzo === "account") contenuto = paginaAccount(membro, uscita, caricaSchede); // account
+  else if (indirizzo === "colleghi" && membro.ruolo === "amministratore") contenuto = paginaColleghi(); // colleghi
   else if (scheda) contenuto = paginaScheda(scheda);          // scheda
   else contenuto = paginaIniziale();                          // in tutti gli altri casi, la pagina iniziale
   pagina.replaceChildren(...contenuto);                       // sostituisce il contenuto
@@ -586,7 +592,7 @@ async function avvia() {
       apertaConClic = false;                                  // pronto per la prossima volta
       campoRicerca.value = "";                                // svuota la ricerca
       indirizzoAttuale = location.hash;                       // la nuova pagina
-      if (!membro) return;                                    // se non sei entrato, resta il modulo
+      if (!membro) return mostraAccesso("");                  // se non sei entrato: accesso o iscrizione
       mostraPagina();                                         // la mostra
       pagina.querySelector("h1").focus({ preventScroll: true }); // i lettori di schermo partono dal titolo
       window.scrollTo(0, altezza);                            // va all'altezza giusta

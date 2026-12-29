@@ -1,5 +1,5 @@
 -- ORTOPEDIA STUDIO: controllo dei ruoli e delle regole
--- Legge soltanto, non modifica nulla. Da ora sostituisce 02-controllo.sql.
+-- Legge soltanto, non modifica nulla. Sostituisce 02-controllo.sql; dopo 05-inviti.sql non serve più.
 -- Ogni riga deve dire "OK".
 
 select controllo, case when giusto then 'OK' else 'DA RIVEDERE' end as risultato  -- traduce vero e falso

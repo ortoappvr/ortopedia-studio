@@ -12,7 +12,8 @@ const NOME_SESSIONE = "ortopedia-sessione";    // il nome con cui la conserviamo
 function leggiSessione() {
   try {                                                        // prova a leggere
     const testo = sessionStorage.getItem(NOME_SESSIONE) || localStorage.getItem(NOME_SESSIONE); // una delle due
-    return testo ? JSON.parse(testo) : null;                   // null = nessuna sessione
+    const sessione = testo ? JSON.parse(testo) : null;         // null = nessuna sessione
+    return sessione && sessione.id ? sessione : null;          // senza il codice della persona non vale
   } catch (errore) {                                           // memoria non disponibile o rovinata
     return null;                                               // come se non ci fosse
   }
@@ -24,6 +25,7 @@ function salvaSessione(risposta, ricorda) {
     gettone: risposta.access_token,                            // dimostra chi sei
     rinnovo: risposta.refresh_token,                           // serve per averne uno nuovo
     scade: Date.now() + risposta.expires_in * 1000,            // quando scade, in millesimi di secondo
+    id: risposta.user.id,                                      // il codice della persona
     email: risposta.user.email,                                // l'email dell'account
     ricorda,                                                   // la tua scelta
   };
@@ -85,7 +87,7 @@ async function chiedi(percorso, { metodo = "GET", corpo, gettone, preferenza } =
   try { dati = testo ? JSON.parse(testo) : null; } catch (errore) { dati = null; } // se non è JSON, la ignora
   if (!risposta.ok) {                                          // qualcosa non va
     const codice = dati && (dati.error_code || dati.code);     // il codice dell'errore
-    const problema = new Error(spiegaErrore(risposta.status, codice)); // la spiegazione
+    const problema = new Error((dati && dati.errore) || spiegaErrore(risposta.status, codice)); // la spiegazione
     problema.stato = risposta.status;                          // il numero dell'errore
     throw problema;
   }
@@ -151,7 +153,8 @@ async function chiediDati(percorso, opzioni = {}) {
 
 // Legge nome e ruolo di chi è entrato. null = l'account non è tra i membri.
 async function leggiMembro() {
-  const righe = await chiediDati("membri?select=nome,ruolo");  // il database mostra solo la tua riga
+  const { id } = leggiSessione();                              // il tuo codice
+  const righe = await chiediDati("membri?select=nome,ruolo&id=eq." + id); // solo la tua riga
   return righe[0] || null;
 }
 
@@ -166,3 +169,33 @@ const leggiCodici = (sezioni) => chiediDati("schede?select=id,titolo&sezione=in.
 
 // Elimina alcune schede e restituisce quelle eliminate davvero.
 const eliminaSchede = (codici) => chiediDati("schede?select=id&id=in.(" + codici.map(encodeURIComponent).join(",") + ")", { metodo: "DELETE", preferenza: "return=representation" });
+
+
+// ===== 5. COLLEGHI E INVITI =====
+
+// Chiama la funzione "colleghi" sul server (il suo codice è in funzioni/colleghi.ts).
+const chiamaFunzione = (dati, gettone) => chiedi("/functions/v1/colleghi", { metodo: "POST", corpo: dati, gettone });
+
+// Crea il proprio account con un invito.
+const iscriviti = (codice, nome, email, password) => chiamaFunzione({ azione: "iscriviti", codice, nome, email, password });
+
+// Le azioni sui colleghi, riservate agli amministratori: il server controlla chi sei.
+async function agisciSuCollega(azione, id) {
+  const sessione = await sessioneValida();                     // chi sei
+  if (!sessione) throw new Error("La sessione è scaduta. Ricarica la pagina ed entra di nuovo.");
+  return chiamaFunzione({ azione, id }, sessione.gettone);
+}
+
+// Crea un invito e restituisce il suo codice segreto. Nel database finisce solo l'impronta.
+async function creaInvito(posti, giorni) {
+  const caso = crypto.getRandomValues(new Uint8Array(16));     // 16 byte casuali: impossibile da indovinare
+  const codice = [...caso].map((b) => b.toString(16).padStart(2, "0")).join(""); // scritti come testo
+  const byte = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(codice)); // l'impronta
+  const impronta = [...new Uint8Array(byte)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await chiediDati("inviti", { metodo: "POST", corpo: { impronta, posti, scade_il: new Date(Date.now() + giorni * 86400000).toISOString() }, preferenza: "return=minimal" });
+  return codice;
+}
+
+const leggiInviti = () => chiediDati("inviti?select=id,posti,usati,scade_il&order=creato_il.desc"); // tutti gli inviti
+const annullaInvito = (id) => chiediDati("inviti?id=eq." + id, { metodo: "DELETE", preferenza: "return=minimal" }); // ne elimina uno
+const leggiColleghi = () => chiediDati("membri?select=id,nome,ruolo&order=nome"); // tutti i membri

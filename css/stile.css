@@ -1438,6 +1438,42 @@ ul + .rami {                   /* alternative dopo un elenco */
   cursor: wait;                /* cursore di attesa */
 }
 
+.righe {                       /* inviti e colleghi, uno sotto l'altro */
+  display: grid;               /* in colonna */
+  gap: 0.75rem;                /* spazio */
+}
+
+.righe:not(:empty) {           /* se c'è qualcosa */
+  margin-top: 1.25rem;         /* spazio sopra */
+}
+
+.riga {                        /* un invito o un collega */
+  display: flex;               /* testo e pulsanti affiancati */
+  flex-wrap: wrap;             /* a capo se serve */
+  align-items: center;         /* centrati */
+  justify-content: space-between; /* pulsanti a destra */
+  gap: 0.5rem 1rem;            /* spazio */
+  padding-top: 0.75rem;        /* spazio sopra */
+  border-top: 1px solid var(--linea); /* linea sottile */
+  font-weight: 600;            /* un po' marcato */
+}
+
+.riga .comandi {               /* i pulsanti di un collega */
+  margin-top: 0;               /* senza spazio sopra */
+}
+
+.riga .messaggio {             /* password nuova o errore */
+  flex-basis: 100%;            /* su una riga propria */
+}
+
+.invito {                      /* il messaggio da mandare */
+  padding: 1rem 1.25rem;       /* spazio interno */
+  border-radius: 1.15rem;      /* angoli arrotondati */
+  background: var(--fondo);    /* sfondo leggero */
+  white-space: pre-line;       /* rispetta gli a capo */
+  overflow-wrap: anywhere;     /* il link lungo va a capo */
+}
+
 .messaggio {                   /* conferme ed errori */
   font-weight: 650;            /* marcati */
 }
