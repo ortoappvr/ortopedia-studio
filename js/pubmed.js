@@ -24,50 +24,113 @@ const NOMI_TIPI = [
 ];
 
 
-// ===== 1. DALL'ITALIANO ALL'INGLESE =====
+// ===== 1. DALLA DOMANDA AI CONCETTI =====
+// La domanda non si traduce parola per parola: si cercano i concetti che contiene (glossario.js),
+// e ogni concetto diventa un gruppo di termini e sinonimi. I gruppi si combinano con AND.
 
-// Le paroline da saltare.
-const DA_SALTARE = new Set("il lo la i gli le l un uno una di del dello della dei degli delle dell d a al allo alla ai agli alle all da dal dallo dalla dai dalle dall in nel nello nella nei negli nelle nell con col su sul sullo sulla sui sulle sull per tra fra e ed o che come dopo prima".split(" "));
+// Le parole che non aiutano a cercare, in italiano e in inglese.
+const DA_SALTARE = new Set(("il lo la i gli le l un uno una di del dello della dei degli delle dell d a al allo alla ai agli alle all da dal dallo dalla dai dalle dall in nel nello nella nei negli nelle nell con col su sul sullo sulla sui sulle sull per tra fra e ed o od che chi come dopo prima se non si ci ne e' piu meno anche ancora solo sempre mai "
+  + "quando quale quali quanto quanta quanti perche dove cosa meglio migliore migliori peggio migliora migliorare riduce ridotta ridurre ridotto diminuisce aumenta aumentare aumentato serve servono fare fa fatto si deve devo bisogna conviene puo possono usare uso usa utile utili utilita efficace efficacia sicuro sicura sicurezza necessario necessaria indicato indicata indicazione indicazioni "
+  + "senza tenere mettere togliere scegliere no entro ora ore giorno giorni settimana settimane mese mesi anno anni presto subito tardi tempo tempi attesa aspettare oltre almeno paziente pazienti persona persone caso casi studio studi effetto effetti confronto contro rispetto versus vs differenza ruolo gestione "
+  + "of the an and or for to with without after before versus on by from is are does do what which when how best patients patient effect outcomes between").split(" "));
 
 // Riduce una parola alla radice: "fratture" e "frattura" diventano uguali.
 function radice(parola) {
   const p = semplifica(parola);                                // minuscolo e senza accenti (vedi app.js)
-  return p.length > 3 ? p.replace(/(che|chi|ghe|ghi)$/, (f) => f[0]).replace(/[aeio]+$/, "") : p; // toglie le vocali finali
+  return p.length > 3 ? p.replace(/(che|chi|ghe|ghi)$/, (f) => f[0]).replace(/s$/, "").replace(/[aeio]+$/, "") : p; // toglie la "s" inglese e le vocali finali
 }
+const radici = (testo) => testo.split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(radice).join(" "); // di un'espressione intera
 
-// Il glossario con le radici al posto delle parole: si prepara una volta sola, alla prima ricerca.
-let RADICI = null;
+// Il dizionario "espressione: concetto". Si prepara una volta sola, alla prima ricerca.
+let DIZIONARIO = null;
 function preparaGlossario() {
-  if (!RADICI) RADICI = new Map(Object.entries(GLOSSARIO).map(([italiano, inglese]) => [italiano.split(" ").map(radice).join(" "), inglese]));
+  if (DIZIONARIO) return;
+  DIZIONARIO = new Map();
+  const aggiungi = (parole, voce) => parole.forEach((p) => { const r = radici(p.replaceAll("*", "")); if (r && !DIZIONARIO.has(r)) DIZIONARIO.set(r, voce); });
+  const sedi = SEDI.map((sede) => ({ genere: "sede", sede }));
+  const problemi = Object.entries(PROBLEMI).map(([chiave, problema]) => ({ genere: "problema", chiave, problema }));
+  const altri = CONCETTI.map((concetto) => ({ genere: "concetto", concetto }));
+  sedi.forEach((v) => aggiungi(v.sede.parole, v));             // prima l'italiano...
+  problemi.forEach((v) => aggiungi(v.problema.parole, v));
+  altri.forEach((v) => aggiungi(v.concetto.parole, v));
+  problemi.forEach((v) => aggiungi(v.problema.testo, v));      // ...poi l'inglese
+  sedi.forEach((v) => aggiungi([...v.sede.sede.testo, ...v.sede.frattura.testo.map((t) => t.replace(/ fracture\*?$/, ""))], v));
+  altri.forEach((v) => aggiungi(v.concetto.testo, v));
 }
 
-// Traduce una ricerca. Restituisce il testo inglese e le parole che non conosce.
-function traduciRicerca(testo) {
-  if (/["[\]()]|\b(AND|OR|NOT)\b/.test(testo)) return { inglese: testo, ignote: [] }; // è già scritta nel linguaggio di PubMed
-  preparaGlossario();                                          // la prima volta
-  const parole = testo.replace(/['’]/g, " ").split(/[^\p{L}\p{N}-]+/u).filter(Boolean); // divide in parole
-  const italiane = parole.filter((p) => !DA_SALTARE.has(semplifica(p))); // toglie le paroline
-  const radici = italiane.map(radice);
-  const pezzi = [];                                            // le parti tradotte
-  const ignote = [];                                           // le parole sconosciute
-  let trovate = 0;                                             // quante parti ha tradotto
-  for (let i = 0; i < radici.length;) {
-    let lunghezza = Math.min(5, radici.length - i);            // prova prima le espressioni più lunghe
-    while (lunghezza > 0 && !RADICI.has(radici.slice(i, i + lunghezza).join(" "))) lunghezza -= 1;
-    if (lunghezza > 0) {                                       // espressione conosciuta
-      const inglese = RADICI.get(radici.slice(i, i + lunghezza).join(" "));
-      pezzi.push(inglese);
-      if (inglese !== italiane.slice(i, i + lunghezza).join(" ").toLowerCase()) trovate += 1; // "trauma" è uguale nelle due lingue: non conta
-      i += lunghezza;
-    } else {                                                   // sconosciuta: la lascia com'è
-      pezzi.push(italiane[i]);
-      ignote.push(italiane[i]);
-      i += 1;
-    }
-  }
-  if (trovate === 0) return { inglese: testo.trim(), ignote: [] }; // nessuna parola italiana: era già in inglese
-  return { inglese: pezzi.filter(Boolean).join(" "), ignote };
+// Crea un gruppo: "ricerca" è scritta nel linguaggio di PubMed, ("Hip Fractures"[mh] OR "hip fracture*"[tiab]);
+// "prova" riconosce gli stessi termini in un titolo, e serve a mettere in ordine i risultati.
+function creaConcetto(nome, tipo, mesh, testo) {
+  const termini = [...new Set([...mesh.map((m) => '"' + m + '"[mh]'), ...testo.map((t) => (/^[a-z]+\*?$/i.test(t) ? t : '"' + t + '"') + "[tiab]")])];
+  const forme = testo.map((t) => t.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/[ -]/g, "[ -]").replaceAll("*", "\\w*")); // l'asterisco diventa "ogni finale"
+  return { nome, tipo, ricerca: "(" + termini.join(" OR ") + ")", prova: new RegExp("\\b(?:" + forme.join("|") + ")(?!\\w)", "i") };
 }
+
+// Legge la domanda. Restituisce i gruppi da cercare, oppure "libera" se va mandata a PubMed così com'è.
+function interpreta(domanda) {
+  if (/\[|\]|\b(AND|OR|NOT)\b/.test(domanda)) return { gruppi: [], libera: domanda }; // è già scritta nel linguaggio di PubMed
+  preparaGlossario();
+  const esatte = [...domanda.matchAll(/"([^"]+)"/g)].map((m) => m[1]); // le espressioni tra virgolette
+  const testo = domanda.replace(/"[^"]*"/g, " ")
+    .replace(/\b(accesso|via)\s+(\p{L}+)\s+(o|e|contro|vs|versus)\s+(anteriore|posteriore|laterale)\b/giu, "$1 $2 $1 $4"); // "accesso anteriore o posteriore" sono due accessi
+  const tutte = testo.split(/[^\p{L}\p{N}-]+/u).flatMap((p) => (/\d/.test(p) ? [p] : p.split("-"))).filter(Boolean);
+
+  // Trova le espressioni conosciute, partendo dalle più lunghe.
+  const trovate = [];
+  const ignote = [];
+  const sciolte = [];                                          // le parole fuori dalle espressioni conosciute
+  const nonVuote = (p) => !["di", "del", "dello", "della", "dei", "degli", "delle", "dell", "da", "dal", "dalla", "d", "l", "il", "lo", "la", "i", "gli", "le", "al", "alla", "all", "of", "the", "in", "a"].includes(semplifica(p)); // le sole paroline che possono stare dentro un'espressione
+  const parole = tutte.filter(nonVuote);
+  for (let i = 0; i < parole.length;) {
+    let n = Math.min(5, parole.length - i);
+    const chiave = () => parole.slice(i, i + n).map(radice).join(" ");
+    while (n > 0 && !(DIZIONARIO.has(chiave()) && !(n === 1 && DA_SALTARE.has(semplifica(parole[i]))))) n -= 1;
+    if (n > 0) { trovate.push(DIZIONARIO.get(chiave())); i += n; continue; }
+    const p = semplifica(parole[i]);
+    sciolte.push(p);
+    if (!DA_SALTARE.has(p) && !/^\d+$/.test(p) && p.length > 1) ignote.push(parole[i]); // nome proprio o parola che non conosco
+    i += 1;
+  }
+
+  const sedi = [...new Set(trovate.filter((v) => v.genere === "sede").map((v) => v.sede))];
+  const problemi = [...new Map(trovate.filter((v) => v.genere === "problema").map((v) => [v.chiave, v])).values()];
+  let concetti = [...new Set(trovate.filter((v) => v.genere === "concetto").map((v) => v.concetto))];
+
+  // "Riduzione della mortalità" non è la riduzione di una frattura.
+  const dove = trovate.findIndex((v) => v.genere === "concetto" && v.concetto.nome === "riduzione chiusa");
+  if (dove >= 0 && trovate[dove + 1] && trovate[dove + 1].genere === "concetto" && trovate[dove + 1].concetto.tipo === "O") concetti = concetti.filter((c) => c.nome !== "riduzione chiusa");
+
+  // "Operare entro 48 ore", "operare presto", "aspettare a operare": la domanda è sul tempo.
+  const chirurgia = concetti.find((c) => c.nome === "intervento chirurgico");
+  const parlaDiTempo = /\b\d+\s*(ore|ora|h|giorni|giorno|hours?|days?)\b|\b(entro|presto|subito|precoce|precocemente|tardi|tardivo|ritard\w*|aspett\w*|attesa|temp[oi]|tempistica|early|delay\w*|timing)\b/i.test(sciolte.join(" "));
+  if (chirurgia && parlaDiTempo) concetti = [...concetti.filter((c) => c !== chirurgia && c.nome !== "tempo all'intervento"), CONCETTI.find((c) => c.nome === "tempo all'intervento")];
+
+  // Combina ogni problema con la sua sede: "frattura" e "polso" diventano "frattura del polso".
+  const gruppi = [];
+  const usate = new Set();                                     // le sedi già combinate
+  problemi.forEach(({ chiave, problema }) => {
+    const adatte = sedi.filter((s) => s[chiave]);              // le sedi con i termini per quel problema
+    adatte.forEach((s) => usate.add(s));
+    const termini = adatte.length > 0 ? adatte.map((s) => s[chiave]) : [problema];
+    gruppi.push(creaConcetto(adatte.length > 0 ? chiave + " (" + adatte.map((s) => s.nome).join(" o ") + ")" : problema.nome, "P", termini.flatMap((t) => t.mesh), termini.flatMap((t) => t.testo)));
+  });
+  const libere = sedi.filter((s) => !usate.has(s));            // le sedi rimaste sole
+  if (libere.length > 0 && usate.size === 0) gruppi.push(creaConcetto(libere.map((s) => s.nome).join(" o "), "S", libere.flatMap((s) => s.sede.mesh), libere.flatMap((s) => s.sede.testo)));
+  concetti.forEach((c) => gruppi.push(creaConcetto(c.nome, c.tipo, c.mesh, c.testo)));
+  if (gruppi.length === 0 && esatte.length === 0) return { gruppi: [], libera: domanda.replace(/[?!]/g, " ").trim() }; // niente di conosciuto
+  esatte.forEach((e) => gruppi.push(creaConcetto("«" + e + "»", "N", [], [e])));
+  ignote.forEach((p) => {                                      // si cercano così come sono
+    const pulita = p.replace(/[^\p{L}\p{N}-]/gu, "");
+    gruppi.push(creaConcetto(p, /\d|^\p{Lu}/u.test(p) && p !== parole[0] || /^[A-Z\d]+$/.test(p) ? "N" : "X", [], [pulita])); // con maiuscole o numeri è probabilmente un nome proprio
+  });
+  return { gruppi, libera: "" };
+}
+
+const DA_ORDINARE = 100;                                       // quanti articoli chiedere a PubMed, prima di metterli in ordine
+// Se si trova troppo poco, si rinuncia a qualcosa in quest'ordine: X parole sconosciute, M dettagli,
+// "studi" il filtro sul tipo di studio, N nomi propri, O risultato, I intervento, S sede. Il problema (P) resta sempre.
+const ORDINE_RINUNCE = ["X", "M", "studi", "N", "O", "I", "S"];
+const POCHI = 5;                                               // sotto questo numero si allarga la ricerca
 
 
 // ===== 2. PARLARE CON PUBMED =====
@@ -90,19 +153,53 @@ async function chiediPubmed(programma, parametri) {
   return risposta.text();
 }
 
-// Aggiunge i filtri scelti alle parole cercate.
-function componiRicerca(inglese, tipo, anni) {
-  return ["(" + inglese + ")", TIPI_STUDIO[tipo].filtro, anni === "0" ? "" : '"last ' + anni + ' years"[dp]'].filter(Boolean).join(" AND ")
+// Unisce i gruppi e aggiunge i filtri scelti.
+function componiRicerca(base, tipo, anni) {
+  return [base, TIPI_STUDIO[tipo].filtro, anni === "0" ? "" : '"last ' + anni + ' years"[dp]'].filter(Boolean).join(" AND ")
     + ' NOT "retracted publication"[pt]';                      // lascia fuori gli articoli ritirati
 }
 
+// Cerca con tutti i gruppi e, se trova troppo poco, rinuncia a una cosa per volta.
+// Restituisce la ricerca usata, i gruppi rimasti, quelli tolti, il tipo di studio e il primo risultato.
+async function cercaAllargando({ gruppi, libera }, tipoScelto, anni) {
+  let rimasti = gruppi;
+  let tipo = tipoScelto;
+  const tolti = [];
+  for (;;) {
+    const ricerca = componiRicerca(libera ? "(" + libera + ")" : rimasti.map((g) => g.ricerca).join(" AND "), tipo, anni);
+    const esito = await cercaPmid(ricerca);
+    const rinuncia = ORDINE_RINUNCE.find((r) => (r === "studi" ? tipo === "solidi" : rimasti.length > 1 && rimasti.some((g) => g.tipo === r)));
+    if (esito.totale >= POCHI || !rinuncia) return { ricerca, rimasti, tolti, tipo, esito };
+    if (rinuncia === "studi") { tipo = "tutti"; continue; }    // cerca tra tutti gli studi
+    const via = rimasti.findLast((g) => g.tipo === rinuncia);  // l'ultimo di quel tipo
+    tolti.push(via);
+    rimasti = rimasti.filter((g) => g !== via);
+  }
+}
+
 // Cerca e restituisce quanti articoli ci sono e i codici (PMID) di quelli da mostrare.
-async function cercaPmid(ricerca, partenza) {
-  const testo = await chiediPubmed("esearch.fcgi", { term: ricerca, retmode: "json", retmax: PER_PAGINA, retstart: partenza, sort: "relevance" });
+async function cercaPmid(ricerca) {
+  const testo = await chiediPubmed("esearch.fcgi", { term: ricerca, retmode: "json", retmax: DA_ORDINARE, sort: "relevance" });
   let esito;
   try { esito = JSON.parse(testo).esearchresult; } catch (errore) { esito = null; } // la risposta di PubMed
   if (!esito || esito.ERROR || !Array.isArray(esito.idlist)) throw new Error("PubMed non ha capito la ricerca. Prova con parole più semplici.");
-  return { totale: Number(esito.count), codici: esito.idlist, sconosciute: (esito.errorlist && esito.errorlist.phrasesnotfound) || [] };
+  return { totale: Number(esito.count), codici: esito.idlist };
+}
+
+// Mette in ordine gli articoli trovati: prima quelli che hanno nel titolo più concetti della domanda.
+// A parità vale l'ordine di PubMed, e una linea guida guadagna qualche posto.
+async function ordinaPerTitolo(codici, gruppi) {
+  if (codici.length < 2 || gruppi.length < 2) return codici;   // non c'è niente da ordinare
+  let schede;
+  try {
+    schede = JSON.parse(await chiediPubmed("esummary.fcgi", { id: codici.join(","), retmode: "json", version: "2.0" })).result;
+  } catch (errore) { return codici; }                          // senza titoli resta l'ordine di PubMed
+  const punti = new Map(codici.map((codice, posto) => {
+    const { title = "", pubtype = [] } = (schede && schede[codice]) || {};
+    const concetti = gruppi.filter((g) => g.prova.test(title)).length; // quanti concetti ci sono nel titolo
+    return [codice, concetti + (pubtype.some((t) => /guideline/i.test(t)) ? 0.5 : 0) - posto / 40]; // 40 posti più giù valgono un concetto
+  }));
+  return [...codici].sort((a, b) => punti.get(b) - punti.get(a));
 }
 
 // Legge gli articoli a partire dai codici.
@@ -184,6 +281,7 @@ function paginaPubmed(indirizzo) {
   campo.value = cercato;
   campo.required = true;
   campo.maxLength = 300;
+  campo.placeholder = "Per esempio: operare entro 48 ore riduce la mortalità nella frattura di femore?";
   campo.autocomplete = "off";
   const menuTipo = creaMenu(Object.entries(TIPI_STUDIO).map(([v, t]) => [v, t.nome]), tipo);
   const menuAnni = creaMenu(Object.entries(PERIODI), anni);
@@ -192,7 +290,7 @@ function paginaPubmed(indirizzo) {
   const pulsante = crea("button", "Cerca", "pulsante");
 
   const modulo = crea("form", "", "modulo-pubmed");
-  modulo.append(creaEtichetta("Che cosa cerchi? In italiano o in inglese", campo), campi, pulsante);
+  modulo.append(creaEtichetta("Che cosa vuoi sapere? Scrivi una domanda o un argomento", campo), campi, pulsante);
   modulo.addEventListener("submit", (evento) => {              // quando premi Cerca
     evento.preventDefault();
     const nuovo = "#" + indirizzoPubmed(campo.value.trim(), menuTipo.value, menuAnni.value);
@@ -213,8 +311,18 @@ function paginaPubmed(indirizzo) {
   return [creaPercorso([]), creaTestata("Cerca su PubMed", "Articoli scientifici, con riassunto e PMID.", "pubmed"), blocco, risultati, nota];
 }
 
+// Dice che cosa ha cercato, che cosa ha dovuto togliere e come vedere la ricerca su PubMed.
+function spiegaRicerca(spazio, { ricerca, rimasti, tolti, tipo }, tipoScelto) {
+  const frase = crea("p", rimasti.length > 0 ? "Ho cercato: " + rimasti.map((g) => g.nome).join(" + ") + ". " : "Ho mandato a PubMed le tue parole così come sono. ");
+  frase.append(creaLinkEsterno("Apri la ricerca su PubMed", "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(ricerca)));
+  spazio.append(frase);
+  if (tipo !== tipoScelto) spazio.append(crea("p", "Di linee guida, revisioni e studi randomizzati ce n'erano troppo pochi, quindi ho cercato tra tutti gli studi."));
+  if (tolti.length > 0) spazio.append(crea("p", "Con tutte le parole trovavo troppo poco, quindi ho tolto: " + tolti.map((g) => g.nome).join(", ") + "."));
+}
+
 // Esegue la ricerca e mostra gli articoli.
 async function mostraRisultati(spazio, cercato, tipo, anni) {
+  const soloPmid = /^(pmid:?\s*)?(\d{1,8})$/i.exec(cercato);   // hai scritto un PMID?
   const stato = crea("p", "Cerco su PubMed…", "messaggio");    // a che punto siamo
   stato.setAttribute("role", "status");
   const elenco = crea("div", "", "articoli");
@@ -224,40 +332,41 @@ async function mostraRisultati(spazio, cercato, tipo, anni) {
   const spiegazione = crea("div", "", "traduzione");
   const visti = [];                                            // gli articoli mostrati
   const scelti = new Set();                                    // i PMID da mandare all'IA
-  const assistente = creaAssistente(visti, scelti);            // il riquadro per la domanda (assistente.js)
+  const assistente = creaAssistente(visti, scelti, soloPmid ? "" : cercato); // il riquadro per la domanda (assistente.js)
   assistente.hidden = true;                                    // compare quando ci sono articoli
   spazio.replaceChildren(stato, spiegazione, assistente, elenco, altri);
 
-  const soloPmid = /^(pmid:?\s*)?(\d{1,8})$/i.exec(cercato);   // hai scritto un PMID?
-  const { inglese, ignote } = soloPmid ? { inglese: soloPmid[2], ignote: [] } : traduciRicerca(cercato);
-  if (inglese !== cercato && !soloPmid) {                      // è stata tradotta: lo dice, e si può correggere
-    const frase = crea("p", "In inglese ho cercato: «" + inglese + "». ");
-    frase.append(creaLink("Correggi la ricerca", indirizzoPubmed(inglese, tipo, anni)));
-    spiegazione.append(frase);
-    if (ignote.length > 0) spiegazione.append(crea("p", "Non so tradurre: " + ignote.join(", ") + ". Se puoi, scrivilo in inglese."));
-  }
-
+  let codici = null;                                           // i PMID trovati, in ordine
+  let totale = 0;                                              // quanti ne ha trovati PubMed
   let mostrati = 0;                                            // quanti articoli ci sono già
   const carica = async () => {                                 // ne carica altri dieci
     altri.disabled = true;
     stato.classList.remove("sbagliato");
     stato.textContent = "Cerco su PubMed…";
     try {
-      const esito = soloPmid ? { totale: 1, codici: [soloPmid[2]], sconosciute: [] } : await cercaPmid(componiRicerca(inglese, tipo, anni), mostrati);
-      const articoli = esito.codici.length > 0 ? await leggiArticoli(esito.codici) : [];
+      if (soloPmid) codici = [soloPmid[2]];
+      if (!codici) {                                           // la prima volta: cerca e mette in ordine
+        const domanda = interpreta(cercato);
+        const trovata = await cercaAllargando(domanda, tipo, anni);
+        totale = trovata.esito.totale;
+        const ordinati = await ordinaPerTitolo(trovata.esito.codici, domanda.gruppi);
+        spiegaRicerca(spiegazione, trovata, tipo);             // dice che cosa ha cercato
+        codici = ordinati;
+      }
+      const nuovi = codici.slice(mostrati, mostrati + PER_PAGINA); // i prossimi dieci
+      const articoli = nuovi.length > 0 ? await leggiArticoli(nuovi) : [];
       articoli.forEach((a) => {                                // li aggiunge
         visti.push(a);
         if (utilizzabile(a) && visti.length <= PER_PAGINA) scelti.add(a.pmid); // all'inizio sono scelti i primi dieci
         elenco.append(creaArticolo(a, scelti));
       });
       assistente.hidden = !visti.some(utilizzabile);
-      mostrati += esito.codici.length;
-      const quanti = soloPmid ? articoli.length : esito.totale;
+      mostrati += nuovi.length;
+      const quanti = soloPmid ? articoli.length : totale;
       stato.textContent = quanti === 0 ? "Nessun articolo trovato. Prova con meno parole."
         : quanti === 1 ? "1 articolo" : quanti.toLocaleString("it-IT") + " articoli, dal più pertinente. Ne vedi " + mostrati + ".";
       if (quanti === 0 && !soloPmid && tipo !== "tutti") spiegazione.append(creaLink("Cerca tra tutti gli articoli", indirizzoPubmed(cercato, "tutti", "0"), "pulsante")); // via i filtri
-      if (esito.sconosciute.length > 0 && mostrati <= PER_PAGINA) spiegazione.append(crea("p", "PubMed non conosce: " + esito.sconosciute.join(", ") + "."));
-      altri.hidden = esito.codici.length === 0 || mostrati >= quanti || mostrati >= 100; // al massimo cento: poi conviene restringere
+      altri.hidden = mostrati >= codici.length;                // oltre i primi cento conviene cambiare domanda
     } catch (errore) {
       stato.classList.add("sbagliato");
       stato.textContent = errore.message;
