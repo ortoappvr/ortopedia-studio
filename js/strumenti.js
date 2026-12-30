@@ -498,16 +498,22 @@ function creaPunteggio(dati) {
     let escluso;                                     // risposta alla domanda iniziale, se c'è
     const risultato = crea("div");                   // spazio per il risultato
     risultato.setAttribute("aria-live", "polite");   // letto quando cambia
+    let testoCopia = "";                             // il testo da copiare
+    const copia = creaCopia(() => testoCopia);       // il pulsante per copiare (calcoli.js)
     const mostra = (...elementi) => risultato.replaceChildren(...elementi); // sostituisce il risultato
 
     // Ricalcola a ogni risposta.
     function calcola() {
+      copia.hidden = true;                           // niente da copiare finché non c'è il totale
       if (escluso === "Sì") return mostra(creaEsito(dati.esclusione.seSi, "stop")); // punteggio non adatto
       const errore = errori.find((e) => e);          // il primo numero sbagliato
       if (errore) return mostra(creaEsito(errore, "")); // lo dice, senza calcolare
       const mancano = scelte.filter((s) => s === null).length + (dati.esclusione && !escluso ? 1 : 0); // risposte che mancano
       if (mancano > 0) return mostra(creaEsito(mancano === 1 ? "Manca 1 risposta." : "Mancano " + mancano + " risposte.", "")); // lo dice
       const { totale, esito } = calcolaPunteggio(dati, scelte); // il calcolo
+      const dettagli = dati.voci.map((v, i) => v.nome.replace(/\?$/, "") + ": " + (scelte[i].testo || scriviNumero(scelte[i].punti))); // ogni risposta su una riga
+      testoCopia = [dati.nome + " " + scriviNumero(totale) + ": " + esito.titolo, ...dettagli].join("\n"); // totale e risposte
+      copia.hidden = false;                          // ora si può copiare
       return mostra(...creaRisultato({ ...esito, titolo: dati.nome + " " + scriviNumero(totale) + ": " + esito.titolo })); // totale e cosa fare
     }
 
@@ -541,7 +547,9 @@ function creaPunteggio(dati) {
     const azzera = crea("button", "Azzera", "pulsante"); // per un altro paziente
     azzera.type = "button";                          // un pulsante semplice
     azzera.addEventListener("click", () => { disegna(); riquadro.querySelector("input").focus(); }); // ricomincia
-    riquadro.replaceChildren(crea("h2", dati.titolo), ...domande, risultato, azzera); // compone il riquadro
+    const comandi = crea("div", "", "comandi");      // i pulsanti
+    comandi.append(azzera, copia);                   // insieme
+    riquadro.replaceChildren(crea("h2", dati.titolo), ...domande, risultato, comandi); // compone il riquadro
     calcola();                                       // messaggio iniziale
   }
   disegna();                                         // primo disegno

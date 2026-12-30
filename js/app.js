@@ -54,7 +54,8 @@ const ESIGENZE = [
       { titolo: "Dove fa male?", tipo: "zone", schede: ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede"] },
       { titolo: "È un bambino?", tipo: "rapido", schede: ["anca-dolorosa-bambino", "epifisiolisi", "maltrattamento", "frattura-bambino", "sovracondiloidea-bambino", "avambraccio-bambino", "pronazione-dolorosa"] },
       { titolo: "Manovre di riduzione", tipo: "rapido", schede: ["prima-di-ridurre", "riduzione-spalla", "riduzione-omero", "riduzione-gomito", "riduzione-pronazione", "riduzione-avambraccio-bambino", "riduzione-polso", "riduzione-metacarpo", "riduzione-dita", "riduzione-anca", "riduzione-femore", "riduzione-rotula", "riduzione-ginocchio", "riduzione-gamba", "riduzione-caviglia", "gessi"] },
-      { titolo: "Strumenti", tipo: "strumenti", schede: ["esame-superiore", "esame-inferiore", "esame-colonna", "canadian-cspine", "tlics", "ottawa-ginocchio", "ottawa-caviglia", "tetano", "antibiotico-pediatrico", "frattura-bambino"] },
+      { titolo: "Strumenti", tipo: "strumenti", schede: ["esame-superiore", "esame-inferiore", "esame-colonna", "canadian-cspine", "tlics", "ottawa-ginocchio", "ottawa-caviglia", "tetano", "frattura-bambino"] },
+      { titolo: "Calcolatori", tipo: "strumenti", schede: ["fratture-accettabili", "misure-rx", "anestetico-locale", "tripcast", "kocher", "antibiotico-pediatrico", "paracetamolo-vena"] },
       { titolo: "Prima di mandarlo a casa", tipo: "rapido", schede: ["dimissione-gesso"] },
       { titolo: "Per approfondire", tipo: "sezioni", schede: ["classificazioni", "anatomia", "test-clinici"] },
     ],
@@ -64,9 +65,10 @@ const ESIGENZE = [
     gruppi: [
       { titolo: "Il paziente sta male? Parti da qui", tipo: "allarme", schede: ["news2"] },
       { titolo: "Che cosa succede?", tipo: "problemi", schede: ["dolore-arto", "respiro", "febbre", "confusione", "pressione-bassa", "non-muove", "caduta-reparto", "glicemia", "esami-sangue"] },
-      { titolo: "Anziano con frattura di femore", tipo: "strumenti", schede: ["anziano-femore", "intervento-femore", "anticoagulanti-femore", "4at", "dolore-anziano", "nhfs", "clearance-creatinina"] },
+      { titolo: "Anziano con frattura di femore", tipo: "strumenti", schede: ["anziano-femore", "intervento-femore", "quando-operare", "anticoagulanti-femore", "4at", "dolore-anziano", "nhfs", "clearance-creatinina"] },
       { titolo: "Prevenire le complicanze", tipo: "rapido", schede: ["delirium", "tev-femore", "lesioni-pressione", "farmaci-anziano", "osteoporosi-femore"] },
-      { titolo: "Strumenti", tipo: "strumenti", schede: ["insulina", "wells-ep", "wells-tvp", "equivalenza-steroidi", "antibiotico-pediatrico"] },
+      { titolo: "Calcolatori", tipo: "strumenti", schede: ["insulina", "liquidi", "oppioidi", "paracetamolo-vena", "perdite-sangue", "calendario-controlli", "wells-ep", "wells-tvp", "equivalenza-steroidi", "antibiotico-pediatrico"] },
+      { titolo: "Tumori e infezioni", tipo: "strumenti", schede: ["sins", "mirels", "icm-2018"] },
       { titolo: "So già che cos'è", tipo: "rapido", schede: ["sindrome-compartimentale", "shock-emorragico", "lesione-vascolare", "embolia-polmonare-tvp", "embolia-grassosa", "febbre-postoperatoria", "infezione-articolare", "deficit-neurologico"] },
       { titolo: "Elettroliti", tipo: "rapido", schede: ["iponatriemia", "ipernatriemia", "ipokaliemia", "iperkaliemia", "ipocalcemia", "ipercalcemia", "ipomagnesiemia", "ipofosfatemia"] },
     ],
@@ -78,6 +80,7 @@ const ESIGENZE = [
       { titolo: "In urgenza", tipo: "strumenti", schede: ["fasciotomia-gamba", "fasciotomia-avambraccio", "fissatore-esterno"] },
       { titolo: "Elenchi completi", tipo: "sezioni", schede: ["indicazioni", "accessi", "classificazioni"] },
       { titolo: "Regole per ogni intervento", tipo: "rapido", schede: ["checklist-sala", "marcatura-sito", "profilassi-adulto", "antibiotico-pediatrico", "pelle-campo", "tranexamico", "laccio", "cemento-sala", "conta-garze", "dopo-intervento"] },
+      { titolo: "Calcolatori", tipo: "strumenti", schede: ["perdite-sangue", "quando-operare", "anestetico-locale", "misure-rx", "mirels", "icm-2018"] },
       { titolo: "Com'è il risultato?", tipo: "strumenti", schede: ["constant", "harris", "lysholm", "dash"] },
       { titolo: "Qualcosa va storto", tipo: "urgenti", schede: ["shock-emorragico", "lesione-vascolare", "sindrome-compartimentale", "deficit-neurologico", "embolia-polmonare-tvp", "embolia-grassosa"] },
     ],
@@ -90,7 +93,7 @@ const ESIGENZE = [
       { titolo: "Scegli il distretto", tipo: "zone", schede: ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede"] },
       { titolo: "Argomenti a parte", tipo: "temi" },
       { titolo: "Per argomento", tipo: "riquadri", schede: ["malattie", "classificazioni", "test-clinici", "anatomia"] },
-      { titolo: "Elenchi completi", tipo: "sezioni", schede: ["indicazioni", "accessi", "score", "elettroliti"] },
+      { titolo: "Elenchi completi", tipo: "sezioni", schede: ["indicazioni", "accessi", "score", "calcolatori", "elettroliti"] },
     ],
   },
 ];
@@ -118,15 +121,26 @@ const PERSONE = [
 ];
 
 // Gli strumenti in evidenza nella pagina iniziale.
-const IN_EVIDENZA = ["news2", "esami-sangue", "insulina", "antibiotico-pediatrico", "tetano"];
+const IN_EVIDENZA = ["news2", "fratture-accettabili", "misure-rx", "quando-operare", "tripcast", "esami-sangue", "insulina", "antibiotico-pediatrico", "tetano"];
+
+// La pagina "Calcolatori": tutti gli strumenti, divisi per momento di lavoro. Alcuni stanno in altre sezioni.
+const GRUPPI_CALCOLATORI = [
+  { titolo: "Fratture e radiografie", schede: ["fratture-accettabili", "misure-rx", "ottawa-caviglia", "ottawa-ginocchio", "canadian-cspine", "tlics"] },
+  { titolo: "In pronto soccorso", schede: ["tripcast", "anestetico-locale", "tetano", "kocher"] },
+  { titolo: "Farmaci e dosi", schede: ["antibiotico-pediatrico", "paracetamolo-vena", "oppioidi", "insulina", "equivalenza-steroidi", "clearance-creatinina"] },
+  { titolo: "Prima e dopo la sala", schede: ["quando-operare", "perdite-sangue", "liquidi", "laccio", "calendario-controlli", "nhfs"] },
+  { titolo: "Il paziente sta male", schede: ["news2", "esami-sangue", "4at", "wells-ep", "wells-tvp"] },
+  { titolo: "Tumori, infezioni e colonna", schede: ["mirels", "sins", "icm-2018", "mjoa"] },
+  { titolo: "Quanto funziona l'articolazione", schede: ["constant", "harris", "lysholm", "dash"] },
+];
 
 // I distretti, dall'alto in basso come sul corpo. "Generale" vale per più distretti.
 const DISTRETTI = ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede", "Generale"];
 
 // Argomenti che attraversano più distretti. Una scheda ne fa parte se ha la "parola" tra le sue parole chiave, o se è nell'elenco "altre".
 const TEMI = [
-  { nome: "Bambini e ragazzi", descrizione: "Dalla displasia dell'anca alla scoliosi, più le fratture tipiche.", parola: "pediatria", altre: ["osgood-schlatter", "osteocondrite-ginocchio", "frattura-bambino", "sovracondiloidea-bambino", "avambraccio-bambino", "pronazione-dolorosa", "riduzione-avambraccio-bambino", "riduzione-pronazione", "antibiotico-pediatrico"] },
-  { nome: "Protesi", descrizione: "Come sono fatte e che cosa può andare storto.", parola: "protesi", altre: ["protesi-anca", "protesi-ginocchio", "cemento-sala", "harris"] },
+  { nome: "Bambini e ragazzi", descrizione: "Dalla displasia dell'anca alla scoliosi, più le fratture tipiche.", parola: "pediatria", altre: ["osgood-schlatter", "osteocondrite-ginocchio", "frattura-bambino", "sovracondiloidea-bambino", "avambraccio-bambino", "pronazione-dolorosa", "riduzione-avambraccio-bambino", "riduzione-pronazione", "antibiotico-pediatrico", "kocher"] },
+  { nome: "Protesi", descrizione: "Come sono fatte e che cosa può andare storto.", parola: "protesi", altre: ["protesi-anca", "protesi-ginocchio", "cemento-sala", "harris", "icm-2018"] },
 ];
 const LUOGHI = [...DISTRETTI, ...TEMI.map((t) => t.nome)];     // tutto ciò che ha una sua pagina con le categorie
 
@@ -417,6 +431,7 @@ function paginaIniziale() {
   return [                                                    // compone la pagina
     titolo, esigenze,                                         // dove sei: pronto soccorso, reparto, sala o studio
     crea("h2", "Strumenti"), creaStrumenti(trovaSchede(IN_EVIDENZA)), // calcoli e regole, a un clic
+    creaLink("Tutti i calcolatori", "calcolatori", "pulsante"), // la pagina con tutti gli altri
     crea("h2", "Articoli scientifici"), articoli,             // la ricerca su PubMed
     crea("h2", "Per distretto"), distretti,                   // i distretti
   ];
@@ -456,6 +471,15 @@ function paginaNumeri() {
 
 // La pagina di una sezione: le schede in ordine di distretto.
 function paginaSezione(sez) {
+  if (sez.file === "calcolatori") {                           // i calcolatori sono divisi per uso, non per distretto
+    const messi = GRUPPI_CALCOLATORI.flatMap((g) => g.schede); // quelli già in un gruppo
+    const altri = schede.filter((s) => s.sezione === sez && !messi.includes(s.id)); // eventuali altri, per non perderli
+    return [
+      creaPercorso([]), creaTestata(sez.nome, "Divisi per momento di lavoro. Non scrivere mai dati che identificano il paziente.", sez.file),
+      ...GRUPPI_CALCOLATORI.flatMap((g) => [crea("h2", g.titolo), creaStrumenti(trovaSchede(g.schede))]), // un gruppo dopo l'altro
+      ...(altri.length > 0 ? [crea("h2", "Altri"), creaStrumenti(altri)] : []), // solo se ce ne sono
+    ];
+  }
   const posto = (s) => DISTRETTI.indexOf(s.distretto);        // la posizione del distretto nell'elenco
   const elenco = schede.filter((s) => s.sezione === sez)      // le schede della sezione...
     .sort((a, b) => posto(a) - posto(b));                     // ...dall'alto in basso come sul corpo

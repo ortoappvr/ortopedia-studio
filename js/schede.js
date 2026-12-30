@@ -169,12 +169,15 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
     pagina.append(creaBlocco(crea("h2", "Modulo da compilare"), link)); // titolo e pulsante
   }
   if (scheda.punteggio) pagina.append(creaPunteggio(scheda.punteggio)); // punteggio
+  if (scheda.calcolo) pagina.append(creaCalcolo(scheda.calcolo)); // calcolo con numeri da scrivere (calcoli.js)
   if (scheda.clearance) pagina.append(creaClearance(scheda.clearance)); // funzione renale
   if (scheda.laccio) pagina.append(creaLaccio(scheda.laccio)); // pressione e tempo del laccio
   if (scheda.esami) pagina.append(creaEsami(scheda.esami)); // esami del sangue
   if (scheda.referto) pagina.append(creaReferto(scheda.referto, scheda.nomeReferto || scheda.titolo.toLowerCase())); // esame obiettivo da copiare
   if (scheda.disegni) pagina.append(creaBlocco(crea("h2", "Disegni"), ...creaDisegni(scheda.disegni, "accessi", COLORI_ACCESSI))); // incisione e sezione
   if (scheda.flusso) pagina.append(creaBlocco(creaFlusso(scheda.flusso, ["emergenze", "percorsi", "ortogeriatria", "chirurgia"].includes(scheda.sezione.file)))); // percorso con i passaggi
+  const limitiFrattura = creaLimitiScheda(scheda);   // "Si può accettare?", se la frattura ha dei limiti (calcoli.js)
+  if (limitiFrattura) pagina.append(limitiFrattura); // lo mostra dopo il percorso
   if (scheda.manovre) scheda.manovre.forEach((m) => pagina.append(creaManovra(m))); // manovre di riduzione
   if (scheda.immagini) scheda.immagini.forEach((dati) => pagina.append(creaBlocco(creaFigura(dati)))); // figure
 

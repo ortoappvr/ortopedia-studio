@@ -1766,7 +1766,7 @@ ul + .rami {                   /* alternative dopo un elenco */
   margin-top: 1rem;            /* spazio sopra */
 }
 
-.risposte {                    /* le quattro risposte */
+.risposte:has(> .risposta) {   /* le quattro risposte del quiz (non i Sì e No dei calcolatori) */
   display: grid;               /* una sotto l'altra */
   gap: 0.6rem;                 /* spazio */
   margin-top: 1.1rem;          /* spazio sopra */
@@ -1931,4 +1931,46 @@ ul + .rami {                   /* alternative dopo un elenco */
   .criteri div {               /* nome e descrizione... */
     grid-template-columns: minmax(0, 1fr); /* ...uno sotto l'altra */
   }
+}
+
+/* ===== CALCOLATORI ===== */
+.calcolo [hidden],             /* campi che non servono per questo paziente */
+.strumento .comandi [hidden] { /* il pulsante Copia, finché non c'è un risultato */
+  display: none;               /* nascosti */
+}
+
+.calcolo .come + div {         /* i campi, sotto la spiegazione */
+  margin-top: 1rem;            /* spazio sopra */
+}
+
+@media (max-width: 34rem) {    /* telefono */
+  .calcolo .dosi {             /* la tabella dei risultati */
+    font-size: 1rem;           /* più piccola, così ci sta tutta */
+  }
+}
+
+.calcolo optgroup {            /* i gruppi nel menu */
+  font-weight: 750;            /* marcati */
+}
+
+.come {                        /* come si misura */
+  margin: 0 0 1rem;            /* spazio sotto */
+  max-width: 62ch;             /* riga non troppo lunga */
+  color: var(--testo-tenue);   /* colore secondario */
+}
+
+.dosi td[data-giudizio="dentro"] { /* misura accettabile */
+  color: var(--accento);       /* blu, come gli esiti favorevoli */
+}
+
+.dosi td[data-giudizio="discussa"] { /* le fonti non sono d'accordo */
+  text-decoration: underline dotted; /* si distingue anche senza colori */
+}
+
+.dosi td[data-giudizio="fuori"] { /* misura non accettabile */
+  color: var(--rosso);         /* rosso */
+}
+
+.strumenti + .pulsante {       /* "Tutti i calcolatori", nella pagina iniziale */
+  margin-top: 1rem;            /* spazio sopra */
 }
