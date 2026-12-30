@@ -145,7 +145,6 @@ const TEMI = [
 
 // Le malattie che mancano ancora: le mostra la pagina del distretto. Quando una scheda è pronta, si toglie da qui.
 const IN_PREPARAZIONE = {
-  "Caviglia e piede": ["Alluce valgo", "Alluce rigido", "Dita a martello", "Metatarsalgia", "Neuroma di Morton", "Fascite plantare", "Tendinopatia achillea", "Tendini peronei", "Piede piatto dell'adulto", "Instabilità di caviglia", "Lesioni dell'astragalo", "Artrosi di caviglia", "Piede diabetico e Charcot"],
   "Generale": ["Tumori: come si studia una lesione", "Tumori benigni", "Tumore a cellule giganti", "Osteosarcoma", "Ewing", "Condrosarcoma", "Sarcomi dei tessuti molli", "Metastasi e mieloma", "Osteoporosi", "Osteomielite", "Pseudoartrosi", "Artrite reumatoide", "Gotta", "Paget e rachitismo", "Algodistrofia", "Sindrome compartimentale cronica"],
 };
 const LUOGHI = [...DISTRETTI, ...TEMI.map((t) => t.nome)];     // tutto ciò che ha una sua pagina con le categorie
