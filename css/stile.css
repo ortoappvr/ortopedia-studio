@@ -1069,6 +1069,39 @@ ul + .rami {                   /* alternative dopo un elenco */
   margin: 1rem 0 0.75rem;      /* spazio sopra e sotto */
 }
 
+.disegni.piccoli {              /* tipi di frattura: tanti e piccoli, da confrontare */
+  grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)); /* due per riga sul telefono */
+  gap: 1rem .9rem;               /* un po' d'aria */
+  align-items: start;            /* partono tutti dall'alto */
+}
+
+.disegni.piccoli figcaption strong,
+.disegni.piccoli figcaption span { /* nome e spiegazione su righe diverse */
+  display: block;
+}
+
+.disegni.piccoli figcaption {
+  font-size: .9375rem;           /* un po' più piccola */
+  line-height: 1.4;              /* righe vicine */
+  font-weight: 400;              /* spiegazione leggera */
+}
+
+.disegni.piccoli figcaption strong {
+  color: var(--testo);           /* il nome si legge meglio */
+}
+
+.disegni.piccoli figcaption span {
+  color: var(--testo-tenue);     /* la spiegazione è secondaria */
+}
+
+.colori .rottura::before {
+  background: #c4122f;           /* rosso: la frattura */
+}
+
+.colori .legamento::before {
+  background: #ffc531;           /* giallo: il legamento */
+}
+
 .disegni.ampi {                /* accessi: disegni più grandi, perché hanno molte scritte */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
 }
@@ -1973,4 +2006,18 @@ ul + .rami {                   /* alternative dopo un elenco */
 
 .strumenti + .pulsante {       /* "Tutti i calcolatori", nella pagina iniziale */
   margin-top: 1rem;            /* spazio sopra */
+}
+
+.preparazione {                /* malattie non ancora scritte */
+  margin-top: 1.5rem;          /* staccato dalle categorie */
+}
+
+.preparazione summary {        /* la riga da cliccare */
+  font-weight: 600;            /* un po' marcata */
+  cursor: pointer;             /* si capisce che si apre */
+}
+
+.preparazione ul {
+  margin-top: .75rem;          /* spazio sotto il titolo */
+  columns: 14rem;              /* più colonne se c'è spazio */
 }

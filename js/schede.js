@@ -175,7 +175,15 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   if (scheda.esami) pagina.append(creaEsami(scheda.esami)); // esami del sangue
   if (scheda.referto) pagina.append(creaReferto(scheda.referto, scheda.nomeReferto || scheda.titolo.toLowerCase())); // esame obiettivo da copiare
   if (scheda.disegni) pagina.append(creaBlocco(crea("h2", "Disegni"), ...creaDisegni(scheda.disegni, "accessi", COLORI_ACCESSI))); // incisione e sezione
+  if (scheda.tipi && !scheda.flusso) pagina.append(creaTipi(scheda.tipi)); // tipi di frattura: subito, se non c'è un percorso
+  if (scheda.tipi && scheda.flusso) {                // se c'è un percorso i disegni stanno sotto...
+    const vai = crea("button", "Vedi i tipi di frattura", "pulsante chiaro"); // ...e un pulsante ci porta
+    vai.type = "button";                             // un pulsante semplice
+    vai.addEventListener("click", () => pagina.querySelector("#tipi").scrollIntoView({ behavior: "smooth" })); // scorre fino ai disegni
+    pagina.append(vai);                              // in alto
+  }
   if (scheda.flusso) pagina.append(creaBlocco(creaFlusso(scheda.flusso, ["emergenze", "percorsi", "ortogeriatria", "chirurgia"].includes(scheda.sezione.file)))); // percorso con i passaggi
+  if (scheda.tipi && scheda.flusso) pagina.append(creaTipi(scheda.tipi)); // i disegni, dopo il percorso
   const limitiFrattura = creaLimitiScheda(scheda);   // "Si può accettare?", se la frattura ha dei limiti (calcoli.js)
   if (limitiFrattura) pagina.append(limitiFrattura); // lo mostra dopo il percorso
   if (scheda.manovre) scheda.manovre.forEach((m) => pagina.append(creaManovra(m))); // manovre di riduzione

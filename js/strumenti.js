@@ -747,6 +747,40 @@ function creaDisegni(disegni, cartella = "manovre", legenda = COLORI_MANOVRE) {
   return [griglia, colori];                          // restituisce disegni e legenda
 }
 
+// Crea i disegni dei tipi di frattura, divisi in gruppi. Il rosso è la rima di frattura.
+function creaTipi(gruppi) {
+  const blocco = creaBlocco(crea("h2", "Tipi di frattura")); // il riquadro con il titolo
+  blocco.id = "tipi";                                // il nome serve al pulsante in alto
+  gruppi.forEach((gruppo) => {                       // per ogni gruppo, per esempio "Garden"
+    const griglia = crea("div", "", "disegni piccoli"); // disegni uno accanto all'altro
+    gruppo.disegni.forEach((d) => {                  // per ogni tipo
+      const figura = crea("figure");                 // disegno e didascalia
+      const immagine = crea("img");                  // il disegno
+      immagine.src = "immagini/fratture/" + d.file;  // dove si trova
+      immagine.alt = "";                             // la didascalia dice già tutto
+      immagine.width = 360;                          // misure originali: evitano salti...
+      immagine.height = 360;                         // ...mentre la pagina si carica
+      immagine.loading = "lazy";                     // lo carica solo quando serve
+      const testo = crea("figcaption");              // la didascalia
+      testo.append(crea("strong", d.nome));          // il nome in grassetto
+      if (d.testo) testo.append(crea("span", d.testo)); // sotto, la spiegazione
+      const ingrandisci = crea("a");                 // un clic apre il disegno a tutta pagina
+      ingrandisci.href = immagine.src;               // lo stesso file
+      ingrandisci.target = "_blank";                 // in una nuova scheda del browser
+      ingrandisci.rel = "noopener";                  // misura di sicurezza
+      ingrandisci.setAttribute("aria-label", "Ingrandisci: " + d.nome); // per chi usa la voce
+      ingrandisci.append(immagine);                  // il disegno è il collegamento
+      figura.append(ingrandisci, testo);             // compone
+      griglia.append(figura);                        // lo aggiunge
+    });
+    blocco.append(crea("h3", gruppo.titolo), griglia); // titolo del gruppo e disegni
+  });
+  const colori = crea("p", "", "colori");            // la legenda
+  colori.append(crea("span", "Frattura o legamento rotto", "rottura"), crea("span", "Legamento", "legamento"), " Disegni schematici, non in proporzione. Clicca per ingrandire."); // colori e avvertenza
+  blocco.append(colori);                             // in fondo
+  return blocco;                                     // restituisce il riquadro
+}
+
 // Crea il riquadro di una manovra: quando usarla, posizione, passi e attenzioni.
 function creaManovra(m) {
   const riquadro = crea("section", "", "blocco manovra"); // il riquadro

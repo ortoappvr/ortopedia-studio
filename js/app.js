@@ -142,6 +142,13 @@ const TEMI = [
   { nome: "Bambini e ragazzi", descrizione: "Dalla displasia dell'anca alla scoliosi, più le fratture tipiche.", parola: "pediatria", altre: ["osgood-schlatter", "osteocondrite-ginocchio", "frattura-bambino", "sovracondiloidea-bambino", "avambraccio-bambino", "pronazione-dolorosa", "riduzione-avambraccio-bambino", "riduzione-pronazione", "antibiotico-pediatrico", "kocher"] },
   { nome: "Protesi", descrizione: "Come sono fatte e che cosa può andare storto.", parola: "protesi", altre: ["protesi-anca", "protesi-ginocchio", "cemento-sala", "harris", "icm-2018"] },
 ];
+
+// Le malattie che mancano ancora: le mostra la pagina del distretto. Quando una scheda è pronta, si toglie da qui.
+const IN_PREPARAZIONE = {
+  "Polso e mano": ["Tunnel carpale", "Canale di Guyon", "De Quervain", "Dito a scatto", "Dupuytren", "Rizoartrosi", "Artrosi delle dita", "Cisti", "Kienböck", "Instabilità del carpo", "Fibrocartilagine triangolare", "Tendini flessori ed estensori", "Infezioni della mano", "Mano reumatoide", "Malformazioni"],
+  "Caviglia e piede": ["Alluce valgo", "Alluce rigido", "Dita a martello", "Metatarsalgia", "Neuroma di Morton", "Fascite plantare", "Tendinopatia achillea", "Tendini peronei", "Piede piatto dell'adulto", "Instabilità di caviglia", "Lesioni dell'astragalo", "Artrosi di caviglia", "Piede diabetico e Charcot"],
+  "Generale": ["Tumori: come si studia una lesione", "Tumori benigni", "Tumore a cellule giganti", "Osteosarcoma", "Ewing", "Condrosarcoma", "Sarcomi dei tessuti molli", "Metastasi e mieloma", "Osteoporosi", "Osteomielite", "Pseudoartrosi", "Artrite reumatoide", "Gotta", "Paget e rachitismo", "Algodistrofia", "Sindrome compartimentale cronica"],
+};
 const LUOGHI = [...DISTRETTI, ...TEMI.map((t) => t.nome)];     // tutto ciò che ha una sua pagina con le categorie
 
 // Dice se una scheda sta in un distretto o in un argomento.
@@ -516,6 +523,15 @@ function creaPulsantiCategorie(nome, categorie) {
   return griglia;
 }
 
+// Il riquadro con le malattie non ancora scritte. Restituisce un elenco vuoto se non ne manca nessuna.
+function creaInPreparazione(nome) {
+  const mancano = IN_PREPARAZIONE[nome] || [];                 // le malattie che mancano in questo distretto
+  if (mancano.length === 0) return [];                         // il distretto è completo
+  const riquadro = crea("details", "", "blocco preparazione"); // si apre con un clic: non deve distrarre
+  riquadro.append(crea("summary", "In preparazione: " + mancano.length + " malattie"), creaElenco(mancano)); // titolo ed elenco
+  return [riquadro];                                           // da mettere in fondo alla pagina
+}
+
 // La pagina di un distretto: le categorie tra cui scegliere.
 function paginaDistretto(nome) {
   const categorie = categorieDistretto(nome);
@@ -531,7 +547,8 @@ function paginaDistretto(nome) {
     ? [creaLink("Quiz: " + nome, "quiz/" + indirizzoDistretto(nome), "pulsante verso-quiz")] : [];
   return [percorso, testata, ...quiz,
     ...subito.flatMap((c) => [crea("h2", c.sezione.nome), creaElencoSchede(c.elenco, etichettaSezione)]),
-    ...(altre.length > 0 ? [crea("h2", subito.length > 0 ? "Altro" : "Scegli la categoria"), creaPulsantiCategorie(nome, altre)] : [])];
+    ...(altre.length > 0 ? [crea("h2", subito.length > 0 ? "Altro" : "Scegli la categoria"), creaPulsantiCategorie(nome, altre)] : []),
+    ...(urgenza ? [] : creaInPreparazione(nome))];             // che cosa manca: non serve in pronto soccorso
 }
 
 // La pagina di una categoria dentro un distretto, per esempio le malattie del ginocchio.
