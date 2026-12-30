@@ -130,7 +130,7 @@ const GRUPPI_CALCOLATORI = [
   { titolo: "Farmaci e dosi", schede: ["antibiotico-pediatrico", "paracetamolo-vena", "oppioidi", "insulina", "equivalenza-steroidi", "clearance-creatinina"] },
   { titolo: "Prima e dopo la sala", schede: ["quando-operare", "sospendere-anticoagulanti", "tev-chi", "perdite-sangue", "liquidi", "laccio", "calendario-controlli", "nhfs"] },
   { titolo: "Il paziente sta male", schede: ["news2", "esami-sangue", "4at", "wells-ep", "wells-tvp"] },
-  { titolo: "Tumori, infezioni e colonna", schede: ["mirels", "sins", "icm-2018", "mjoa"] },
+  { titolo: "Tumori, infezioni, colonna e mano", schede: ["mirels", "sins", "icm-2018", "mjoa", "cts6"] },
   { titolo: "Quanto funziona l'articolazione", schede: ["constant", "harris", "lysholm", "dash"] },
 ];
 
@@ -145,7 +145,6 @@ const TEMI = [
 
 // Le malattie che mancano ancora: le mostra la pagina del distretto. Quando una scheda è pronta, si toglie da qui.
 const IN_PREPARAZIONE = {
-  "Polso e mano": ["Tunnel carpale", "Canale di Guyon", "De Quervain", "Dito a scatto", "Dupuytren", "Rizoartrosi", "Artrosi delle dita", "Cisti", "Kienböck", "Instabilità del carpo", "Fibrocartilagine triangolare", "Tendini flessori ed estensori", "Infezioni della mano", "Mano reumatoide", "Malformazioni"],
   "Caviglia e piede": ["Alluce valgo", "Alluce rigido", "Dita a martello", "Metatarsalgia", "Neuroma di Morton", "Fascite plantare", "Tendinopatia achillea", "Tendini peronei", "Piede piatto dell'adulto", "Instabilità di caviglia", "Lesioni dell'astragalo", "Artrosi di caviglia", "Piede diabetico e Charcot"],
   "Generale": ["Tumori: come si studia una lesione", "Tumori benigni", "Tumore a cellule giganti", "Osteosarcoma", "Ewing", "Condrosarcoma", "Sarcomi dei tessuti molli", "Metastasi e mieloma", "Osteoporosi", "Osteomielite", "Pseudoartrosi", "Artrite reumatoide", "Gotta", "Paget e rachitismo", "Algodistrofia", "Sindrome compartimentale cronica"],
 };
