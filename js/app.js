@@ -130,7 +130,7 @@ const GRUPPI_CALCOLATORI = [
   { titolo: "Farmaci e dosi", schede: ["antibiotico-pediatrico", "paracetamolo-vena", "oppioidi", "insulina", "equivalenza-steroidi", "clearance-creatinina"] },
   { titolo: "Prima e dopo la sala", schede: ["quando-operare", "sospendere-anticoagulanti", "tev-chi", "perdite-sangue", "liquidi", "laccio", "calendario-controlli", "nhfs"] },
   { titolo: "Il paziente sta male", schede: ["news2", "esami-sangue", "4at", "wells-ep", "wells-tvp"] },
-  { titolo: "Tumori, infezioni, colonna e mano", schede: ["mirels", "sins", "icm-2018", "mjoa", "cts6"] },
+  { titolo: "Tumori, infezioni, colonna e mano", schede: ["mirels", "katagiri", "sins", "icm-2018", "mjoa", "cts6"] },
   { titolo: "Quanto funziona l'articolazione", schede: ["constant", "harris", "lysholm", "dash"] },
 ];
 
@@ -140,12 +140,13 @@ const DISTRETTI = ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Pol
 // Argomenti che attraversano più distretti. Una scheda ne fa parte se ha la "parola" tra le sue parole chiave, o se è nell'elenco "altre".
 const TEMI = [
   { nome: "Bambini e ragazzi", descrizione: "Dalla displasia dell'anca alla scoliosi, più le fratture tipiche.", parola: "pediatria", altre: ["osgood-schlatter", "osteocondrite-ginocchio", "frattura-bambino", "sovracondiloidea-bambino", "avambraccio-bambino", "pronazione-dolorosa", "riduzione-avambraccio-bambino", "riduzione-pronazione", "antibiotico-pediatrico", "kocher"] },
+  { nome: "Tumori", descrizione: "Dalla lesione trovata per caso alle metastasi.", parola: "tumori", altre: ["mirels", "sins", "metastasi-colonna"] },
   { nome: "Protesi", descrizione: "Come sono fatte e che cosa può andare storto.", parola: "protesi", altre: ["protesi-anca", "protesi-ginocchio", "cemento-sala", "harris", "icm-2018"] },
 ];
 
 // Le malattie che mancano ancora: le mostra la pagina del distretto. Quando una scheda è pronta, si toglie da qui.
 const IN_PREPARAZIONE = {
-  "Generale": ["Tumori: come si studia una lesione", "Tumori benigni", "Tumore a cellule giganti", "Osteosarcoma", "Ewing", "Condrosarcoma", "Sarcomi dei tessuti molli", "Metastasi e mieloma", "Osteoporosi", "Osteomielite", "Pseudoartrosi", "Artrite reumatoide", "Gotta", "Paget e rachitismo", "Algodistrofia", "Sindrome compartimentale cronica"],
+  "Generale": ["Osteoporosi", "Osteomielite", "Pseudoartrosi", "Artrite reumatoide", "Gotta", "Paget e rachitismo", "Algodistrofia", "Sindrome compartimentale cronica"],
 };
 const LUOGHI = [...DISTRETTI, ...TEMI.map((t) => t.nome)];     // tutto ciò che ha una sua pagina con le categorie
 
