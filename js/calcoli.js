@@ -186,6 +186,45 @@ const CALCOLI = {
     };
   },
 
+  // Quando fermare un anticoagulante prima di un intervento programmato.
+  sospensione(v, dati, voce) {
+    if (voce.testi) return voce.testi[v.sede];       // antiaggreganti: una risposta già scritta per ogni sede
+    if (v.sede === "Mano o polso") return dati.mano; // qui di regola non si sospende
+    let giorni = voce.fissi;                         // warfarin e simili: giorni fissi
+    let testo = String(voce.fissi);                  // come scriverli
+    if (voce.giorni) {                               // gli altri dipendono dal rene
+      const posto = voce.giorni.findIndex((f) => v.clearance >= f.da); // la fascia della clearance
+      const fascia = voce.giorni[posto];             // i giorni di quella fascia
+      if (!fascia || !fascia.giorni) return { stato: "si", titolo: "Rene ridotto: non c'è un numero sicuro di giorni", azioni: ["Chiedi all'ematologo o all'anestesista.", "Due giorni non bastano: il farmaco si elimina lentamente."], schede: ["clearance-creatinina"] }; // le fonti non bastano
+      giorni = fascia.giorni;                        // i giorni
+      testo = String(giorni);                        // come scriverli
+      if (v.spinale === "Sì" && voce.spinale[posto] > giorni) { // per la spinale la regola è più severa
+        giorni = voce.spinale[posto];                // si usa quella
+        testo = String(giorni);                      // e si scrive
+      }
+    }
+    const intervento = creaMomento(v.giorno, v.ora || "08:00"); // giorno e ora dell'intervento: se manca l'ora, le 8
+    const ultima = new Date(intervento);             // si parte da lì
+    ultima.setDate(ultima.getDate() - giorni);       // e si torna indietro: 2 giorni sono 48 ore
+    const tardi = ultima < new Date();               // quel momento è già passato?
+    return {
+      stato: "stop",
+      titolo: (tardi ? "L'ultima dose andava presa entro " : "Ultima dose entro ") + scriviMomento(ultima),
+      tabella: { testa: ["", "Quando"], righe: [
+        ["Quanto prima", giorni * 24 + " ore (" + testo + " giorni)"],
+        ["Ultima dose", "entro " + scriviMomento(ultima)],
+        ["Intervento", scriviMomento(intervento) + (v.ora ? "" : " (ora presunta)")],
+      ] },
+      azioni: [
+        ...(tardi ? ["Ha preso altre dosi dopo? Senti l'anestesista: forse va spostato l'intervento."] : []),
+        ...(voce.avk ? ["INR nelle 24 ore prima. Obiettivo: " + (v.sede === "Colonna" ? "1,2 o meno." : "1,5 o meno.")] : []),
+        dati.ponte,
+        "Scrivi al paziente giorno e ora dell'ultima dose, non il numero di giorni.",
+      ],
+      schede: ["tev-chi", "clearance-creatinina"],
+    };
+  },
+
   // Liquidi di mantenimento.
   liquidi(v, dati) {
     if (v.chi === "Bambino") {                       // formula di Holliday-Segar

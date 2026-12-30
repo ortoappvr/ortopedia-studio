@@ -267,6 +267,8 @@ const CONCETTI = [
 // Per ogni scheda, la ricerca pronta: codice della scheda e parole da cercare.
 // Tra virgolette le espressioni inglesi da cercare così come sono.
 const RICERCHE_SCHEDE = {
+  "tev-chi": "\"venous thromboembolism\" prophylaxis orthopaedic surgery",
+  "prima-intervento": "\"periprosthetic joint infection\" \"risk factors\" preoperative",
   "lombalgia": "\"low back pain\" linee guida",
   "ernia-lombare": "\"lumbar disc herniation\" trattamento",
   "cauda-equina": "\"cauda equina syndrome\"",
