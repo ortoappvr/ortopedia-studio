@@ -46,6 +46,34 @@ function creaTabella(righe) {
   return contenitore;                              // restituisce tutto
 }
 
+// Crea una tabella con le colonne che servono: muscoli, legamenti, nervi...
+// Sul telefono ogni riga diventa un riquadro: il CSS usa "data-nome" per scrivere il nome della colonna.
+function creaTabellaDati(dati) {
+  const tabella = crea("table", "", "tabella-dati");              // la tabella
+  const testa = crea("thead");                                    // la parte alta
+  const titoli = crea("tr");                                      // la riga delle intestazioni
+  dati.colonne.forEach((nome) => {                                // per ogni colonna
+    const cella = crea("th", nome);                               // la sua intestazione
+    cella.scope = "col";                                          // dichiara che descrive una colonna
+    titoli.append(cella);                                         // la aggiunge
+  });
+  testa.append(titoli);                                           // completa la parte alta
+  const corpo = crea("tbody");                                    // la parte con i dati
+  dati.righe.forEach((valori) => {                                // per ogni riga
+    const riga = crea("tr");                                      // la riga
+    valori.forEach((valore, i) => {                               // per ogni valore
+      const cella = crea(i === 0 ? "th" : "td", valore);          // il primo è il nome della riga
+      if (i === 0) cella.scope = "row";                           // e lo dichiara
+      else cella.dataset.nome = dati.colonne[i];                  // agli altri dà il nome della colonna
+      if (valore) riga.append(cella);                             // aggiunge la cella
+      else riga.append(crea("td", "", "vuota"));                  // se non c'è niente, una cella vuota
+    });
+    corpo.append(riga);                                           // aggiunge la riga
+  });
+  tabella.append(testa, corpo);                                   // compone la tabella
+  return tabella;                                                 // la restituisce
+}
+
 // Crea l'elenco delle fonti con i collegamenti.
 function creaFonti(fonti) {
   const ul = crea("ul");                            // elenco vuoto
@@ -72,11 +100,12 @@ function creaFigura(dati) {
   const figura = crea("figure", "", "figura");       // "figure" raccoglie un'immagine e la sua descrizione
   figura.append(crea("figcaption", dati.titolo));    // il titolo della figura
 
-  const quadro = crea("div", "", "quadro");          // riquadro su cui posare i numeri
+  const quadro = crea("div", "", dati.tavola ? "quadro tavola" : "quadro"); // riquadro su cui posare i numeri (le tavole anatomiche hanno numeri blu)
   const immagine = crea("img");                      // l'immagine
   immagine.src = "immagini/" + dati.file;            // dove si trova il file
   immagine.alt = dati.descrizione;                   // descrizione per chi non può vedere l'immagine
   immagine.loading = "lazy";                         // la carica solo quando serve
+  if (dati.larga) immagine.style.width = dati.larga + "px"; // le tavole piccole si ingrandiscono
   quadro.append(immagine);                           // la mette nel riquadro
 
   const nomi = crea("ol");                           // elenco numerato dei nomi
@@ -86,7 +115,18 @@ function creaFigura(dati) {
     punto.style.top = p.y + "%";                     // distanza dal bordo superiore, in percentuale
     punto.setAttribute("aria-hidden", "true");       // i lettori di schermo usano l'elenco, non i numeri
     quadro.append(punto);                            // lo posa sull'immagine
-    nomi.append(crea("li", p.nome));                 // aggiunge il nome all'elenco
+    const voce = crea("li");                         // la riga dell'elenco
+    const nome = crea("button", p.nome, "nome-punto"); // il nome si può toccare
+    nome.type = "button";                            // un pulsante semplice
+    const scegli = () => {                           // mette in evidenza numero e nome
+      const era = punto.classList.contains("scelto"); // era già in evidenza?
+      figura.querySelectorAll(".scelto").forEach((e) => e.classList.remove("scelto")); // toglie l'evidenza agli altri
+      if (!era) { punto.classList.add("scelto"); nome.classList.add("scelto"); } // e la dà a questo
+    };
+    punto.addEventListener("click", scegli);         // toccando il numero
+    nome.addEventListener("click", scegli);          // o toccando il nome
+    voce.append(nome);                               // mette il nome nella riga
+    nomi.append(voce);                               // aggiunge la riga all'elenco
   });
 
   const casella = crea("input");                     // casella da spuntare
@@ -97,6 +137,13 @@ function creaFigura(dati) {
   });
   const etichetta = crea("label", "", "mostra-numeri"); // etichetta cliccabile
   etichetta.append(casella, " Mostra i numeri");     // casella e testo insieme
+  const ripasso = crea("input");                     // seconda casella, per ripassare
+  ripasso.type = "checkbox";                         // tipo: casella
+  ripasso.addEventListener("change", () => {         // quando cambia:
+    nomi.classList.toggle("nascosti", ripasso.checked); // copre i nomi: si scoprono toccando il numero
+  });
+  const etichettaRipasso = crea("label", "", "mostra-numeri"); // la sua etichetta
+  etichettaRipasso.append(ripasso, " Copri i nomi per ripassare"); // casella e testo insieme
 
   const credito = crea("p", dati.credito + " ", "credito"); // autore e licenza
   const link = crea("a", "Pagina dell'immagine");    // collegamento alla pagina di origine
@@ -106,7 +153,11 @@ function creaFigura(dati) {
   credito.append(link);                              // lo aggiunge al credito
 
   const legenda = crea("div", "", "legenda");        // colonna accanto all'immagine
-  legenda.append(etichetta, nomi, crea("p", dati.nota), credito); // casella, nomi, nota e credito
+  const caselle = crea("div", "", "caselle-figura"); // le due caselle vicine
+  caselle.append(etichetta, etichettaRipasso);       // le mette insieme
+  legenda.append(caselle, nomi);                     // caselle e nomi
+  if (dati.nota) legenda.append(crea("p", dati.nota)); // la nota, se c'è
+  legenda.append(credito);                           // e il credito
   const corpo = crea("div", "", "figura-corpo");     // affianca immagine e legenda
   corpo.append(quadro, legenda);                     // le mette insieme
   figura.append(corpo);                              // completa la figura
@@ -188,6 +239,7 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   if (limitiFrattura) pagina.append(limitiFrattura); // lo mostra dopo il percorso
   if (scheda.manovre) scheda.manovre.forEach((m) => pagina.append(creaManovra(m))); // manovre di riduzione
   if (scheda.immagini) scheda.immagini.forEach((dati) => pagina.append(creaBlocco(creaFigura(dati)))); // figure
+  if (scheda.tabelle) scheda.tabelle.forEach((t) => pagina.append(creaBlocco(crea("h2", t.titolo), creaTabellaDati(t)))); // tabelle di anatomia
 
   if (scheda.criteri.length > 0) {                   // criteri, esecuzione o misure
     pagina.append(creaBlocco(crea("h2", scheda.titoloCriteri), creaCriteri(scheda.criteri))); // titolo ed elenco

@@ -88,6 +88,10 @@
   --tinta: #2431c9;
 }
 
+.tinta-anatomia-distretti {    /* anatomia: rosso mattone, come i muscoli delle tavole */
+  --tinta: #8f3324;
+}
+
 .tinta-malattie,               /* malattie e studio: verde scuro */
 .tinta-studio {
   --tinta: #1c5c2e;
@@ -186,6 +190,14 @@
   content: "";
   background-image: url("../immagini/sfondo-ginocchio-frontale.jpg");
   background-position: 50% 45%;
+}
+
+.tinta-anatomia-distretti::before {
+  content: "";
+  background-image: url("../immagini/Gray409.jpg"); /* i muscoli della schiena */
+  background-position: 50% 32%;
+  mix-blend-mode: multiply;    /* il bianco della tavola sparisce, restano i muscoli */
+  opacity: 0.55;               /* leggera, per non coprire il testo */
 }
 
 .tinta-elettroliti::before,    /* disegni: niente sfumatura né trasparenza */
@@ -1290,6 +1302,120 @@ ul + .rami {                   /* alternative dopo un elenco */
   display: none;               /* i numeri spariscono */
 }
 
+.punto {                       /* i numeri si possono toccare */
+  cursor: pointer;             /* manina */
+}
+
+.tavola .punto {               /* sulle tavole anatomiche, che sono chiare */
+  color: #0a2bd6;              /* blu */
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; /* contorno bianco */
+}
+
+.tavola .punto::before {       /* il puntino */
+  background: #0a2bd6;         /* blu */
+  box-shadow: 0 0 0 1px #fff;  /* bordo bianco */
+}
+
+.quadro .punto.scelto {        /* il numero che hai toccato */
+  z-index: 2;                  /* sopra gli altri */
+  color: #ffffff;              /* bianco... */
+  font-size: 1.15rem;          /* più grande */
+  text-shadow: none;           /* senza contorno */
+}
+
+.quadro .punto.scelto::before { /* ...dentro un cerchio */
+  z-index: -1;                 /* dietro al numero */
+  left: 0;                     /* intorno al numero */
+  top: calc(50% - 0.95rem);
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-left: -0.05rem;       /* centrato */
+  background: #c4122f;         /* rosso */
+  box-shadow: 0 0 0 2px #fff;  /* bordo bianco */
+}
+
+.nome-punto {                  /* il nome della struttura: si può toccare */
+  padding: 0.1rem 0.35rem;     /* un po' di spazio */
+  border: 0;                   /* nessun bordo */
+  border-radius: 0.4rem;       /* angoli arrotondati */
+  background: none;            /* nessuno sfondo */
+  color: inherit;              /* colore del testo */
+  font: inherit;               /* carattere del testo */
+  text-align: left;            /* allineato a sinistra */
+  vertical-align: top;         /* il numero resta sulla prima riga */
+  cursor: pointer;             /* manina */
+}
+
+.nome-punto:hover {            /* passando con il mouse */
+  text-decoration: underline;  /* sottolineato */
+}
+
+.nome-punto.scelto {           /* il nome che hai toccato */
+  background: #c4122f;         /* rosso, come il numero */
+  color: #ffffff;              /* testo bianco */
+}
+
+.nascosti .nome-punto:not(.scelto) { /* "Copri i nomi per ripassare" */
+  background: var(--linea, #c9cbe0); /* una striscia al posto del nome */
+  color: transparent;          /* il testo non si legge */
+}
+
+.caselle-figura {              /* le due caselle sopra i nomi */
+  display: flex;               /* affiancate */
+  flex-wrap: wrap;             /* a capo se non c'è posto */
+  gap: 0 1.5rem;               /* spazio */
+}
+
+.tavole {                      /* i riquadri con una tavola anatomica */
+  display: grid;               /* griglia */
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); /* quanti ne stanno */
+  gap: 1rem;                   /* spazio */
+}
+
+.testata + .tavole {            /* subito sotto la testata */
+  margin-top: 1.25rem;         /* un po' di spazio */
+}
+
+.tavola-link {                 /* un riquadro */
+  display: flex;               /* figura sopra, nome sotto */
+  flex-direction: column;
+  overflow: hidden;            /* ritaglia gli angoli */
+  border-radius: 1.35rem;      /* angoli arrotondati */
+  background: var(--superficie, #ffffff); /* sfondo */
+  color: var(--testo);         /* testo */
+  text-decoration: none;       /* senza sottolineatura */
+}
+
+.tavola-link img {             /* la figura */
+  width: 100%;                 /* larga come il riquadro */
+  height: 13rem;               /* tutte alte uguali */
+  object-fit: contain;         /* intera */
+  padding: 0.75rem;            /* staccata dai bordi */
+  background: #ffffff;         /* bianco, come la carta */
+}
+
+.tavola-link strong {          /* il nome */
+  padding: 0.85rem 1.1rem 1rem; /* spazio */
+  font-size: 1.1875rem;        /* ben leggibile */
+  font-weight: 750;            /* marcato */
+}
+
+.tavola-link:hover strong {    /* passando con il mouse */
+  text-decoration: underline;  /* sottolinea */
+  text-underline-offset: 4px;
+}
+
+.tabella-dati {                /* muscoli, legamenti, nervi */
+  width: 100%;                 /* larga quanto il riquadro */
+}
+
+.tabella-dati th,
+.tabella-dati td {
+  vertical-align: top;         /* allineati in alto */
+  text-align: left;            /* a sinistra */
+  white-space: normal;         /* va a capo */
+}
+
 .legenda {                     /* la colonna con i nomi */
   flex: 1 1 16rem;             /* occupa lo spazio che resta */
 }
@@ -2020,4 +2146,58 @@ ul + .rami {                   /* alternative dopo un elenco */
 .preparazione ul {
   margin-top: .75rem;          /* spazio sotto il titolo */
   columns: 14rem;              /* più colonne se c'è spazio */
+}
+
+/* Le tabelle di anatomia sul telefono: ogni riga diventa un riquadro. */
+@media (max-width: 760px) {
+  .tabella-dati,
+  .tabella-dati tbody,
+  .tabella-dati tr,
+  .tabella-dati th,
+  .tabella-dati td {
+    display: block;            /* uno sotto l'altro */
+    width: auto;
+    border: 0;
+    padding: 0;
+  }
+
+  .tabella-dati thead,         /* le intestazioni non servono più */
+  .tabella-dati .vuota {
+    display: none;
+  }
+
+  .tabella-dati tr {           /* un riquadro per riga */
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--linea, #c9cbe0);
+  }
+
+  .tabella-dati tr:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .tabella-dati th {           /* il nome della riga */
+    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 750;
+  }
+
+  .tabella-dati td::before {   /* il nome della colonna, prima del valore */
+    content: attr(data-nome) ": ";
+    font-weight: 650;
+  }
+
+  .tavole {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* due per riga */
+    gap: 0.75rem;
+  }
+
+  .tavola-link img {
+    height: 9.5rem;
+  }
+
+  .tavola-link strong {
+    padding: 0.7rem 0.85rem 0.85rem;
+    font-size: 1.0625rem;
+  }
 }

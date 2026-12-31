@@ -32,6 +32,7 @@ const SEZIONI = [
   { nome: "Malattie", file: "malattie", descrizione: "Dalla causa al trattamento, con le domande per ripassare." },
   { nome: "Score funzionali", file: "score", descrizione: "Quanto funziona l'articolazione, prima e dopo." },
   { nome: "Classificazioni", file: "classificazioni", descrizione: "Criteri, interpretazione e limiti." },
+  { nome: "Anatomia", file: "anatomia-distretti", descrizione: "Ossa, legamenti, muscoli, fasce, nervi e vasi, distretto per distretto." },
   { nome: "Anatomia radiologica", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
   { nome: "Test clinici", file: "test-clinici", descrizione: "Come si fanno e quanto sono affidabili." },
   { nome: "Elettroliti", file: "elettroliti", descrizione: "Soglie, sintomi, ECG e trattamento." },
@@ -57,7 +58,7 @@ const ESIGENZE = [
       { titolo: "Strumenti", tipo: "strumenti", schede: ["esame-superiore", "esame-inferiore", "esame-colonna", "canadian-cspine", "tlics", "ottawa-ginocchio", "ottawa-caviglia", "tetano", "frattura-bambino"] },
       { titolo: "Calcolatori", tipo: "strumenti", schede: ["fratture-accettabili", "misure-rx", "anestetico-locale", "tripcast", "kocher", "antibiotico-pediatrico", "paracetamolo-vena"] },
       { titolo: "Prima di mandarlo a casa", tipo: "rapido", schede: ["dimissione-gesso"] },
-      { titolo: "Per approfondire", tipo: "sezioni", schede: ["classificazioni", "anatomia", "test-clinici"] },
+      { titolo: "Per approfondire", tipo: "sezioni", schede: ["classificazioni", "anatomia", "anatomia-distretti", "test-clinici"] },
     ],
   },
   {
@@ -78,7 +79,7 @@ const ESIGENZE = [
     gruppi: [
       { titolo: "Dove operi?", tipo: "zone", schede: ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede"] },
       { titolo: "In urgenza", tipo: "strumenti", schede: ["fasciotomia-gamba", "fasciotomia-avambraccio", "fissatore-esterno"] },
-      { titolo: "Elenchi completi", tipo: "sezioni", schede: ["indicazioni", "accessi", "classificazioni"] },
+      { titolo: "Elenchi completi", tipo: "sezioni", schede: ["indicazioni", "accessi", "classificazioni", "anatomia-distretti"] },
       { titolo: "Regole per ogni intervento", tipo: "rapido", schede: ["prima-intervento", "checklist-sala", "marcatura-sito", "profilassi-adulto", "antibiotico-pediatrico", "pelle-campo", "tranexamico", "tev-chi", "laccio", "cemento-sala", "conta-garze", "dopo-intervento"] },
       { titolo: "Calcolatori", tipo: "strumenti", schede: ["sospendere-anticoagulanti", "quando-operare", "perdite-sangue", "anestetico-locale", "misure-rx", "mirels", "icm-2018"] },
       { titolo: "Com'è il risultato?", tipo: "strumenti", schede: ["constant", "harris", "lysholm", "dash"] },
@@ -92,7 +93,7 @@ const ESIGENZE = [
       { titolo: "Mettiti alla prova", tipo: "quiz" },
       { titolo: "Scegli il distretto", tipo: "zone", schede: ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede"] },
       { titolo: "Argomenti a parte", tipo: "temi" },
-      { titolo: "Per argomento", tipo: "riquadri", schede: ["malattie", "classificazioni", "test-clinici", "anatomia"] },
+      { titolo: "Per argomento", tipo: "riquadri", schede: ["anatomia-distretti", "malattie", "classificazioni", "test-clinici", "anatomia"] },
       { titolo: "Elenchi completi", tipo: "sezioni", schede: ["indicazioni", "accessi", "score", "calcolatori", "elettroliti"] },
     ],
   },
@@ -136,6 +137,13 @@ const GRUPPI_CALCOLATORI = [
 
 // I distretti, dall'alto in basso come sul corpo. "Generale" vale per più distretti.
 const DISTRETTI = ["Colonna", "Spalla", "Braccio", "Gomito", "Avambraccio", "Polso e mano", "Bacino", "Anca", "Coscia", "Ginocchio", "Gamba", "Caviglia e piede", "Generale"];
+
+// La figura che rappresenta ogni distretto nella pagina "Anatomia".
+const COPERTINE = {
+  "Colonna": "Gray409.jpg", "Spalla": "Gray410.jpg", "Braccio": "Gray525.jpg", "Gomito": "Gray329.jpg",
+  "Avambraccio": "Gray418.jpg", "Polso e mano": "Gray427.jpg", "Bacino": "Gray319.jpg", "Anca": "Gray339.jpg",
+  "Coscia": "Gray430.jpg", "Ginocchio": "Gray347.jpg", "Gamba": "Gray438.jpg", "Caviglia e piede": "Gray355.jpg",
+};
 
 // Argomenti che attraversano più distretti. Una scheda ne fa parte se ha la "parola" tra le sue parole chiave, o se è nell'elenco "altre".
 const TEMI = [
@@ -240,6 +248,7 @@ function testoRicerca(s) {
     ...(s.ricorda || []),                                                 // da ricordare
     ...(s.capitoli || []).flatMap((c) => c.punti),                        // capitoli delle malattie
     ...(s.immagini || []).flatMap((m) => m.punti.map((p) => p.nome)),     // strutture nelle figure
+    ...(s.tabelle || []).flatMap((t) => t.righe.flat()),                  // muscoli, legamenti e nervi nelle tabelle
     ...(s.equivalenze ? s.equivalenze.farmaci.map((f) => f.nome) : []),   // farmaci del convertitore
   ].join(" "));
 }
@@ -297,6 +306,22 @@ function creaElencoSchede(elenco, etichettaDi) {
     riquadro.append(voce);                                    // lo aggiunge
   });
   return riquadro;                                            // lo restituisce
+}
+
+// Crea i riquadri con una tavola anatomica: immagine e nome.
+// Ogni voce ha: nome, indirizzo da aprire e file della figura.
+function creaTavole(voci) {
+  const griglia = crea("div", "", "tavole");                  // contenitore
+  voci.forEach((v) => {                                       // per ogni voce
+    const riquadro = creaLink("", v.indirizzo, "tavola-link"); // il collegamento
+    const immagine = crea("img");                             // la figura
+    immagine.src = "immagini/" + v.figura;                    // dove si trova
+    immagine.alt = "";                                        // è decorativa: il nome è scritto sotto
+    immagine.loading = "lazy";                                // la carica solo quando serve
+    riquadro.append(immagine, crea("strong", v.nome));        // figura e nome
+    griglia.append(riquadro);                                 // lo aggiunge
+  });
+  return griglia;                                             // la restituisce
 }
 
 // Trova le schede a partire dai loro codici, mantenendo l'ordine.
@@ -485,6 +510,11 @@ function paginaSezione(sez) {
       ...(altri.length > 0 ? [crea("h2", "Altri"), creaStrumenti(altri)] : []), // solo se ce ne sono
     ];
   }
+  if (sez.file === "anatomia-distretti") {                    // l'anatomia si sceglie dal distretto
+    const voci = DISTRETTI.filter((d) => schede.some((s) => s.sezione === sez && s.distretto === d)) // solo i distretti che hanno le schede
+      .map((d) => ({ nome: d, indirizzo: indirizzoDistretto(d) + "/" + sez.file, figura: COPERTINE[d] })); // ognuno con la sua figura
+    return [creaPercorso([]), creaTestata(sez.nome, sez.descrizione, sez.file), crea("h2", "Scegli il distretto"), creaTavole(voci)];
+  }
   const posto = (s) => DISTRETTI.indexOf(s.distretto);        // la posizione del distretto nell'elenco
   const elenco = schede.filter((s) => s.sezione === sez)      // le schede della sezione...
     .sort((a, b) => posto(a) - posto(b));                     // ...dall'alto in basso come sul corpo
@@ -496,9 +526,9 @@ function paginaSezione(sez) {
 }
 
 // Le categorie di un distretto, nell'ordine in cui compaiono. Dipendono da dove arrivi.
-const CATEGORIE_STUDIO = ["malattie", "classificazioni", "test-clinici", "anatomia", "percorsi", "indicazioni", "accessi", "score"];
-const CATEGORIE_SALA = ["indicazioni", "accessi", "classificazioni", "score"];
-const CATEGORIE_TUTTE = ["percorsi", "riduzioni", "emergenze", "sintomi", "ortogeriatria", "regole", "malattie", "indicazioni", "accessi", "chirurgia", "classificazioni", "test-clinici", "anatomia", "score", "elettroliti", "calcolatori"];
+const CATEGORIE_STUDIO = ["anatomia-distretti", "malattie", "classificazioni", "test-clinici", "anatomia", "percorsi", "indicazioni", "accessi", "score"];
+const CATEGORIE_SALA = ["indicazioni", "accessi", "anatomia-distretti", "classificazioni", "score"];
+const CATEGORIE_TUTTE = ["percorsi", "riduzioni", "emergenze", "sintomi", "ortogeriatria", "regole", "malattie", "indicazioni", "accessi", "chirurgia", "classificazioni", "test-clinici", "anatomia-distretti", "anatomia", "score", "elettroliti", "calcolatori"];
 const SUBITO = ["percorsi", "riduzioni", "emergenze", "sintomi", "ortogeriatria"]; // dal pronto soccorso e dal reparto queste si vedono senza altri clic
 
 // Le schede di un distretto, divise per categoria. Salta le categorie vuote.
@@ -554,7 +584,9 @@ function paginaCategoria(nome, sezione) {
   const elenco = schede.filter((s) => appartiene(s, nome) && s.sezione === sezione);
   const percorso = [...(provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []), creaLink(nome, indirizzoDistretto(nome))];
   return [creaPercorso(percorso), creaTestata(nome + ": " + sezione.nome[0].toLowerCase() + sezione.nome.slice(1), quante(elenco.length), sezione.file),
-    ...(elenco.length > 0 ? [creaElencoSchede(elenco, () => "")] : [crea("p", "Non ci sono ancora schede per questa categoria.", "introduzione")])];
+    ...(elenco.length > 0 && sezione.file === "anatomia-distretti" // l'anatomia ha una figura per ogni scheda
+      ? [creaTavole(elenco.map((s) => ({ nome: s.titolo.split(": ")[1][0].toUpperCase() + s.titolo.split(": ")[1].slice(1), indirizzo: s.id, figura: s.immagini[0].file })))]
+      : elenco.length > 0 ? [creaElencoSchede(elenco, () => "")] : [crea("p", "Non ci sono ancora schede per questa categoria.", "introduzione")])];
 }
 
 // La pagina dei preferiti.
