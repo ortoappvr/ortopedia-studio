@@ -1999,6 +1999,96 @@ ul + .rami {                   /* alternative dopo un elenco */
   margin: 0.3rem 0 1rem;       /* spazio */
 }
 
+.con-figura {                  /* una domanda con la figura */
+  display: grid;               /* figura e risposte affiancate */
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); /* la figura un po' più larga */
+  grid-template-areas: "figura testa" "figura risposte"; /* chi sta dove */
+  grid-template-rows: auto 1fr; /* le risposte stanno subito sotto la domanda */
+  column-gap: 2.25rem;         /* spazio */
+  align-items: start;          /* partono dall'alto */
+}
+
+.testa-quiz {                  /* numero e domanda */
+  grid-area: testa;
+}
+
+.colonna-quiz {                /* risposte e spiegazione */
+  grid-area: risposte;
+}
+
+.mirino {                      /* il punto da riconoscere */
+  position: absolute;          /* posizione decisa da studio.js */
+  width: 1.7rem;               /* un cerchio... */
+  height: 1.7rem;
+  transform: translate(-50%, -50%); /* ...centrato sul punto esatto */
+  border: 3px solid #e0002b;   /* rosso, vuoto: si vede che cosa c'è sotto */
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, inset 0 0 0 1.5px #fff; /* bordi bianchi: si vede su chiaro e su scuro */
+}
+
+.mirino::after {               /* il puntino al centro */
+  content: "";
+  position: absolute;
+  left: calc(50% - 3px);
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e0002b;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+.figura-quiz {                 /* la figura della domanda */
+  grid-area: figura;
+  display: grid;               /* figura, titolo, pulsante e credito in colonna */
+  justify-items: center;       /* al centro */
+  gap: 0.7rem;                 /* spazio */
+  margin: 0;                   /* nessuno spazio esterno */
+}
+
+.figura-quiz .quadro {         /* contiene figura e punto */
+  max-width: 100%;             /* mai più largo della colonna */
+}
+
+.figura-quiz img {             /* la figura */
+  width: auto;                 /* proporzioni originali */
+  height: auto;
+  max-height: min(34rem, 72vh); /* si vede tutta senza scorrere */
+}
+
+.figura-quiz .quadro > img:only-child { /* il disegno di una frattura */
+  width: min(26rem, 72vh);     /* grande, e sempre quadrato */
+}
+
+.figura-quiz.grande img {
+  max-height: none;            /* alta quanto serve */
+}
+
+.figura-quiz figcaption {      /* il titolo della figura */
+  font-weight: 650;            /* marcato */
+  text-align: center;          /* al centro */
+}
+
+.figura-quiz .credito {        /* autore e licenza */
+  margin: 0;                   /* nessuno spazio */
+  text-align: center;          /* al centro */
+}
+
+@media (max-width: 48rem) {    /* sul telefono la figura sta sopra */
+  .con-figura {
+    grid-template-columns: minmax(0, 1fr); /* una colonna */
+    grid-template-areas: "testa" "figura" "risposte"; /* domanda, figura, risposte */
+    grid-template-rows: auto;
+    row-gap: 1rem;             /* spazio */
+  }
+  .figura-quiz img {
+    max-height: 46vh;          /* lascia posto alle risposte */
+  }
+  .figura-quiz .quadro > img:only-child {
+    width: min(100%, 40vh);    /* lascia posto alle risposte */
+  }
+}
+
 /* ===== 18. SCHERMI PICCOLI =====
    Queste regole valgono solo sotto la larghezza indicata. */
 @media (max-width: 1000px) {   /* tablet */

@@ -88,7 +88,7 @@ const ESIGENZE = [
     ],
   },
   {
-    nome: "Studio", file: "studio", descrizione: "Malattie, classificazioni e test, distretto per distretto. Poi il quiz.",
+    nome: "Studio", file: "studio", descrizione: "Fratture, anatomia e malattie, distretto per distretto. Poi i quiz, anche sulle figure.",
     gruppi: [
       { titolo: "Il tuo programma", tipo: "programma" },
       { titolo: "Mettiti alla prova", tipo: "quiz" },
@@ -585,7 +585,7 @@ function paginaDistretto(nome) {
   const urgenza = provenienza !== null && ["ps", "reparto"].includes(provenienza.file); // qui conta la velocità
   const subito = urgenza ? categorie.filter((c) => SUBITO.includes(c.sezione.file)) : [];
   const altre = categorie.filter((c) => !subito.includes(c));  // quelle dietro un pulsante
-  const quiz = provenienza && provenienza.file === "studio" && categorie.some((c) => c.elenco.some((s) => s.domande)) // da Studio, il quiz del distretto
+  const quiz = provenienza && provenienza.file === "studio" && categorie.some((c) => c.elenco.some((s) => s.domande || s.immagini)) // da Studio, il quiz del distretto
     ? [creaLink("Quiz: " + nome, "quiz/" + indirizzoDistretto(nome), "pulsante verso-quiz")] : [];
   return [percorso, testata, ...quiz,
     ...subito.flatMap((c) => [crea("h2", c.sezione.nome), creaElencoSchede(c.elenco, etichettaSezione)]),

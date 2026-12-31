@@ -256,7 +256,10 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
     coppia.append(creaBlocco(crea("h2", "Limiti"), creaElenco(scheda.limiti))); // titolo ed elenco
   }
   if (coppia.children.length > 0) pagina.append(coppia); // solo se contiene qualcosa
-  if (scheda.domande) pagina.append(creaFineStudio(scheda)); // quiz, "studiata" e schede collegate
+  if (["fratture", "anatomia-distretti", "anatomia"].includes(scheda.sezione.file)) { // schede con figure: il quiz sulle figure
+    const invito = creaInvitoQuiz(scheda);           // il pulsante (studio.js)
+    if (invito) pagina.append(invito);               // solo se ci sono domande
+  } else if (scheda.domande) pagina.append(creaFineStudio(scheda)); // malattie: quiz, "studiata" e schede collegate
 
   const legate = scheda.sezione.file === "fratture"  // le schede da leggere insieme a questa
     ? trovaSchede(scheda.collegate)                  // da una frattura: percorso di PS, quando operare, riduzione...
