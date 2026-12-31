@@ -92,6 +92,10 @@
   --tinta: #8f3324;
 }
 
+.tinta-fratture {              /* fratture: blu petrolio */
+  --tinta: #174f73;
+}
+
 .tinta-malattie,               /* malattie e studio: verde scuro */
 .tinta-studio {
   --tinta: #1c5c2e;
@@ -167,6 +171,7 @@
   background-position: 50% 70%;
 }
 
+.tinta-fratture::before,
 .tinta-malattie::before,
 .tinta-studio::before,
 .tinta-anatomia::before {
@@ -1366,6 +1371,18 @@ ul + .rami {                   /* alternative dopo un elenco */
   gap: 0 1.5rem;               /* spazio */
 }
 
+.scheda-fratture .disegni.piccoli { /* nelle schede delle fratture i disegni sono il centro: più grandi */
+  grid-template-columns: repeat(auto-fill, minmax(min(12.5rem, 100%), 1fr)); /* quanti ne stanno */
+  gap: 1.5rem 1.25rem;         /* spazio */
+}
+
+@media (max-width: 34rem) {      /* sul telefono due per riga */
+  .scheda-fratture .disegni.piccoli {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 0.85rem;
+  }
+}
+
 .tavole {                      /* i riquadri con una tavola anatomica */
   display: grid;               /* griglia */
   grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); /* quanti ne stanno */
@@ -1392,6 +1409,11 @@ ul + .rami {                   /* alternative dopo un elenco */
   object-fit: contain;         /* intera */
   padding: 0.75rem;            /* staccata dai bordi */
   background: #ffffff;         /* bianco, come la carta */
+}
+
+.disegnate .tavola-link img {   /* i disegni delle fratture sono quadrati e hanno già il loro sfondo */
+  padding: 0;                  /* fino ai bordi */
+  background: #f3f4fb;         /* lo stesso colore del disegno */
 }
 
 .tavola-link strong {          /* il nome */

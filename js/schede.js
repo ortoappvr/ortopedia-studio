@@ -258,6 +258,13 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   if (coppia.children.length > 0) pagina.append(coppia); // solo se contiene qualcosa
   if (scheda.domande) pagina.append(creaFineStudio(scheda)); // quiz, "studiata" e schede collegate
 
+  const legate = scheda.sezione.file === "fratture"  // le schede da leggere insieme a questa
+    ? trovaSchede(scheda.collegate)                  // da una frattura: percorso di PS, quando operare, riduzione...
+    : schede.filter((s) => s.sezione.file === "fratture" && ["percorsi", "indicazioni", "riduzioni", "classificazioni"].includes(scheda.sezione.file) && s.collegate.includes(scheda.id)); // e al contrario
+  if (legate.length > 0) {                           // solo se ce ne sono
+    pagina.append(creaBlocco(crea("h2", scheda.sezione.file === "fratture" ? "Collegate" : "Studia la frattura"), creaElencoRapido(legate))); // titolo ed elenco
+  }
+
   if (scheda.daVerificare.length > 0) {              // ciò che non è certo
     const riquadro = crea("section", "", "da-verificare"); // il riquadro giallo
     riquadro.append(crea("h2", "DA VERIFICARE"), creaElenco(scheda.daVerificare)); // titolo ed elenco
