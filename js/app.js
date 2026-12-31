@@ -130,7 +130,7 @@ const GRUPPI_CALCOLATORI = [
   { titolo: "Farmaci e dosi", schede: ["antibiotico-pediatrico", "paracetamolo-vena", "oppioidi", "insulina", "equivalenza-steroidi", "clearance-creatinina"] },
   { titolo: "Prima e dopo la sala", schede: ["quando-operare", "sospendere-anticoagulanti", "tev-chi", "perdite-sangue", "liquidi", "laccio", "calendario-controlli", "nhfs"] },
   { titolo: "Il paziente sta male", schede: ["news2", "esami-sangue", "4at", "wells-ep", "wells-tvp"] },
-  { titolo: "Tumori, infezioni, colonna e mano", schede: ["mirels", "katagiri", "sins", "icm-2018", "mjoa", "cts6"] },
+  { titolo: "Tumori, infezioni, artriti, colonna e mano", schede: ["mirels", "katagiri", "sins", "icm-2018", "acr-eular-ar", "mjoa", "cts6"] },
   { titolo: "Quanto funziona l'articolazione", schede: ["constant", "harris", "lysholm", "dash"] },
 ];
 
@@ -146,7 +146,6 @@ const TEMI = [
 
 // Le malattie che mancano ancora: le mostra la pagina del distretto. Quando una scheda è pronta, si toglie da qui.
 const IN_PREPARAZIONE = {
-  "Generale": ["Osteoporosi", "Osteomielite", "Pseudoartrosi", "Artrite reumatoide", "Gotta", "Paget e rachitismo", "Algodistrofia", "Sindrome compartimentale cronica"],
 };
 const LUOGHI = [...DISTRETTI, ...TEMI.map((t) => t.nome)];     // tutto ciò che ha una sua pagina con le categorie
 
