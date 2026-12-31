@@ -150,7 +150,7 @@ function creaFigura(dati) {
   link.href = dati.url;                              // il suo indirizzo
   link.target = "_blank";                            // si apre in una nuova scheda
   link.rel = "noopener noreferrer";                  // misura di sicurezza per i siti esterni
-  credito.append(link);                              // lo aggiunge al credito
+  if (dati.url) credito.append(link);                // lo aggiunge al credito, se l'indirizzo c'è
 
   const legenda = crea("div", "", "legenda");        // colonna accanto all'immagine
   const caselle = crea("div", "", "caselle-figura"); // le due caselle vicine
