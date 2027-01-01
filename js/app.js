@@ -30,7 +30,7 @@ const SEZIONI = [
   { nome: "Accessi chirurgici", file: "accessi", descrizione: "Posizione, incisione, piano e strutture da proteggere." },
   { nome: "Regole in chirurgia", file: "chirurgia", descrizione: "Prima, durante e dopo l'intervento." },
   { nome: "Malattie", file: "malattie", descrizione: "Dalla causa al trattamento, con le domande per ripassare." },
-  { nome: "Fratture", file: "fratture", descrizione: "Osso per osso: disegni, classificazioni, trattamento e complicanze." },
+  { nome: "Fratture", file: "fratture", descrizione: "Osso per osso: disegni, classificazioni anche AO/OTA, trattamento e complicanze." },
   { nome: "Score funzionali", file: "score", descrizione: "Quanto funziona l'articolazione, prima e dopo." },
   { nome: "Classificazioni", file: "classificazioni", descrizione: "Criteri, interpretazione e limiti." },
   { nome: "Anatomia", file: "anatomia-distretti", descrizione: "Ossa, legamenti, muscoli, fasce, nervi e vasi, distretto per distretto." },
@@ -257,6 +257,7 @@ function testoRicerca(s) {
     ...(s.capitoli || []).flatMap((c) => c.punti),                        // capitoli delle malattie
     ...(s.immagini || []).flatMap((m) => m.punti.map((p) => p.nome)),     // strutture nelle figure
     ...(s.tipi || []).flatMap((t) => [t.titolo, ...t.disegni.map((d) => d.nome)]), // tipi di frattura
+    ...(s.ao ? [...s.ao.gruppi.flatMap((g) => [g.titolo, ...g.disegni.map((d) => d.codice + " " + d.nome)]), ...s.ao.tabelle.flatMap((t) => [t.titolo, ...t.righe.flat()])] : []), // codici AO/OTA
     ...(s.tabelle || []).flatMap((t) => t.righe.flat()),                  // muscoli, legamenti e nervi nelle tabelle
     ...(s.equivalenze ? s.equivalenze.farmaci.map((f) => f.nome) : []),   // farmaci del convertitore
   ].join(" "));

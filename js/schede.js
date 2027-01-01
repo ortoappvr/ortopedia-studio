@@ -165,6 +165,56 @@ function creaFigura(dati) {
 }
 
 
+// ===== CLASSIFICAZIONE AO/OTA =====
+// I disegni di una scheda stanno tutti in un solo foglio (immagini/ao/): così la pagina carica un file invece di trenta.
+// "r" dice dove si trova un disegno nel foglio: distanza da sinistra, dall'alto, larghezza e altezza.
+
+const CREDITO_AO = "Disegni: AO/OTA Fracture and Dislocation Classification Compendium 2018, © AO Foundation e Orthopaedic Trauma Association. Riprodotti per uso educativo, non commerciale.";
+
+// Mostra solo un pezzo del foglio.
+function creaRitaglio(ao, r) {
+  const crea2 = (tag, valori) => {                   // gli elementi SVG si creano così
+    const elemento = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(valori).forEach(([nome, valore]) => elemento.setAttribute(nome, valore)); // e questi sono i loro valori
+    return elemento;
+  };
+  const [, , larga, alta] = r;                       // larghezza e altezza del pezzo
+  const svg = crea2("svg", { viewBox: "0 0 " + larga + " " + alta, "aria-hidden": "true" }); // il disegno; la didascalia dice già tutto
+  const finestra = crea2("svg", { x: 0, y: 0, width: larga, height: alta, viewBox: r.join(" "), overflow: "hidden" }); // taglia i disegni vicini
+  finestra.append(crea2("image", { href: "immagini/" + ao.foglio, width: ao.misure[0], height: ao.misure[1] })); // il foglio intero, dietro
+  svg.append(finestra);
+  return svg;
+}
+
+// Il riquadro con i gruppi, le tabelle e le lettere da aggiungere al codice.
+function creaAo(ao) {
+  const blocco = creaBlocco(crea("h2", "Classificazione AO/OTA")); // il riquadro con il titolo
+  blocco.id = "ao";                                  // il nome serve al pulsante in alto
+  if (ao.nota) blocco.append(crea("p", ao.nota));    // come si usa, se serve
+  ao.gruppi.forEach((gruppo) => {                    // per ogni gruppo, per esempio 31A1
+    const griglia = crea("div", "", "disegni piccoli ufficiali"); // disegni uno accanto all'altro
+    gruppo.disegni.forEach((d) => {                  // per ogni codice
+      const figura = crea("figure", "", d.grande ? "grande" : d.r[2] / d.r[3] > 1.6 ? "largo" : ""); // quelli larghi occupano due posti
+      const lente = crea("button", "", "lente");     // un clic ingrandisce il disegno
+      lente.type = "button";                         // un pulsante semplice
+      lente.setAttribute("aria-label", "Ingrandisci: " + d.codice); // per chi usa la voce
+      lente.setAttribute("aria-expanded", String(Boolean(d.grande))); // quasi sempre all'inizio è piccolo
+      lente.append(creaRitaglio(ao, d.r));           // il disegno
+      lente.addEventListener("click", () => lente.setAttribute("aria-expanded", String(figura.classList.toggle("grande")))); // grande, piccolo
+      const testo = crea("figcaption");              // la didascalia
+      testo.append(crea("strong", d.codice), crea("span", d.nome)); // codice e spiegazione
+      figura.append(lente, testo);                   // compone
+      griglia.append(figura);                        // lo aggiunge
+    });
+    blocco.append(crea("h3", gruppo.titolo), griglia); // titolo del gruppo e disegni
+    if (gruppo.nota) blocco.append(crea("p", gruppo.nota, "nota-ao")); // le lettere da aggiungere
+  });
+  ao.tabelle.forEach((t) => blocco.append(crea("h3", t.titolo), creaTabellaDati(t))); // codici senza disegno
+  blocco.append(crea("p", ao.gruppi.length > 0 ? CREDITO_AO : "Fonte: AO/OTA Fracture and Dislocation Classification Compendium 2018.", "credito")); // fonte
+  return blocco;                                     // restituisce il riquadro
+}
+
+
 // Crea l'elenco "nome: descrizione" dei criteri.
 function creaCriteri(criteri) {
   const dl = crea("dl", "", "criteri");              // "dl" è un elenco di nomi e descrizioni
@@ -225,6 +275,12 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   if (scheda.laccio) pagina.append(creaLaccio(scheda.laccio)); // pressione e tempo del laccio
   if (scheda.esami) pagina.append(creaEsami(scheda.esami)); // esami del sangue
   if (scheda.referto) pagina.append(creaReferto(scheda.referto, scheda.nomeReferto || scheda.titolo.toLowerCase())); // esame obiettivo da copiare
+  if (scheda.ao && scheda.tipi) {                    // la classificazione AO/OTA sta più in basso: un pulsante ci porta
+    const vai = crea("button", "Vedi la classificazione AO/OTA", "pulsante chiaro sul-fondo vai-ao");
+    vai.type = "button";                             // un pulsante semplice
+    vai.addEventListener("click", () => pagina.querySelector("#ao").scrollIntoView({ behavior: "smooth" })); // scorre fino al riquadro
+    pagina.append(vai);                              // in alto
+  }
   if (scheda.disegni) pagina.append(creaBlocco(crea("h2", "Disegni"), ...creaDisegni(scheda.disegni, "accessi", COLORI_ACCESSI))); // incisione e sezione
   if (scheda.tipi && !scheda.flusso) pagina.append(creaTipi(scheda.tipi)); // tipi di frattura: subito, se non c'è un percorso
   if (scheda.tipi && scheda.flusso) {                // se c'è un percorso i disegni stanno sotto...
@@ -247,6 +303,8 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   if (scheda.accuratezza) {                          // sensibilità e specificità
     pagina.append(creaBlocco(crea("h2", "Sensibilità e specificità"), creaTabella(scheda.accuratezza))); // titolo e tabella
   }
+
+  if (scheda.ao) pagina.append(creaAo(scheda.ao));   // classificazione AO/OTA, con i suoi disegni
 
   const coppia = crea("div", "", "coppia");          // interpretazione e limiti, affiancati se c'è spazio
   if (scheda.interpretazione.length > 0) {           // interpretazione

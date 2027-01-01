@@ -49,9 +49,11 @@ function creaCapitoli(capitoli) {
 // Il pulsante che porta al quiz di una scheda di fratture o di anatomia.
 function creaInvitoQuiz(scheda) {
   const n = (scheda.domande || []).length + (scheda.immagini || []).flatMap((f) => creaDomandeFigura(f, scheda)).length;
-  if (n === 0) return null;                                    // niente domande, niente pulsante
-  const blocco = crea("p");
-  blocco.append(creaLink("Mettiti alla prova: " + quanteDomande(n, tipoDi(scheda).unita), "quiz/scheda/" + scheda.id, "pulsante"));
+  const codici = creaDomandeAo(scheda).length;                 // e quelle sui codici AO/OTA
+  if (n + codici === 0) return null;                           // niente domande, niente pulsante
+  const blocco = crea("p", "", "comandi");
+  if (n > 0) blocco.append(creaLink("Mettiti alla prova: " + quanteDomande(n, tipoDi(scheda).unita), "quiz/scheda/" + scheda.id, "pulsante"));
+  if (codici > 0) blocco.append(creaLink("Quiz sui codici AO: " + quanteDomande(codici, ["disegno", "disegni"]), "quiz/scheda/" + scheda.id + "/ao", "pulsante" + (n > 0 ? " chiaro sul-fondo" : "")));
   return blocco;
 }
 
@@ -79,15 +81,17 @@ function creaFineStudio(scheda) {
 
 // ===== 3. LA PAGINA STUDIO =====
 
-// I quattro quiz. "sezioni": da quali schede vengono le domande.
+// I cinque quiz. "sezioni": da quali schede vengono le domande.
 const TIPI_QUIZ = [
   { file: "fratture", nome: "Riconosci la frattura", descrizione: "Vedi un disegno, scegli il tipo", unita: ["disegno", "disegni"], sezioni: ["fratture"] },
+  { file: "ao", nome: "Codice AO/OTA", descrizione: "Vedi il disegno ufficiale, scegli il codice", unita: ["disegno", "disegni"], sezioni: [] }, // nascono dal campo "ao" delle schede
   { file: "anatomia", nome: "Riconosci la struttura", descrizione: "Un punto sulla tavola anatomica, scegli il nome", unita: ["struttura", "strutture"], sezioni: ["anatomia-distretti"] },
   { file: "radiografie", nome: "Leggi la radiografia", descrizione: "Un punto sulla radiografia normale, scegli il nome", unita: ["struttura", "strutture"], sezioni: ["anatomia"] },
   { file: "malattie", nome: "Malattie", descrizione: "Cause, diagnosi e trattamento", unita: ["domanda", "domande"], sezioni: null }, // null = tutte le altre
 ];
 
 // Il tipo di quiz a cui appartengono le domande di una scheda.
+const tipoDomanda = (d) => (d.ao ? TIPI_QUIZ.find((t) => t.file === "ao") : tipoDi(d.scheda)); // il tipo di una domanda
 const tipoDi = (scheda) => TIPI_QUIZ.find((t) => t.sezioni && t.sezioni.includes(scheda.sezione.file)) || TIPI_QUIZ[TIPI_QUIZ.length - 1];
 
 // Tutte le domande, con la scheda da cui vengono e un codice per ricordarle.
@@ -95,6 +99,7 @@ const tipoDi = (scheda) => TIPI_QUIZ.find((t) => t.sezioni && t.sezioni.includes
 const tutteLeDomande = () => schede.flatMap((s) => [
   ...(s.domande || []).map((d, i) => ({ ...d, scheda: s, codice: d.figura || s.id + "/" + i })),
   ...(s.immagini || []).flatMap((figura) => creaDomandeFigura(figura, s)),
+  ...creaDomandeAo(s),
 ]);
 
 // La stessa figura può stare in più schede: tiene una sola volta ogni domanda.
@@ -104,7 +109,7 @@ function senzaDoppioni(domande) {
 }
 
 // Le domande di un tipo di quiz, in un distretto oppure in tutti.
-const domandeDi = (domande, tipo, luogo) => senzaDoppioni(domande.filter((d) => tipoDi(d.scheda) === tipo && (!luogo || appartiene(d.scheda, luogo))));
+const domandeDi = (domande, tipo, luogo) => senzaDoppioni(domande.filter((d) => tipoDomanda(d) === tipo && (!luogo || appartiene(d.scheda, luogo))));
 
 // "1 domanda" oppure "3 domande". "unita" sono le due parole, al singolare e al plurale.
 const quanteDomande = (n, unita = ["domanda", "domande"]) => n + " " + (n === 1 ? unita[0] : unita[1]);
@@ -223,6 +228,7 @@ function altreRisposte(figura, i) {
 
 // Le risposte di una domanda. Per le figure cambiano ogni volta.
 function risposteDi(d) {
+  if (d.ao) return [{ testo: d.giusto, giusta: true }, ...codiciSimili(d).map((testo) => ({ testo, giusta: false }))]; // codici AO/OTA
   if (!d.tavola) return d.opzioni.map((testo, i) => ({ testo, giusta: i === d.giusta })); // già scritte nella scheda
   const giusta = nomiBrevi(d.tavola)[d.numero];
   const altre = mescola(altreRisposte(d.tavola, d.numero));
@@ -231,9 +237,35 @@ function risposteDi(d) {
   return [{ testo: giusta, giusta: true }, ...sbagliate.map((testo) => ({ testo, giusta: false }))];
 }
 
+// Le domande sui codici AO/OTA: una per ogni disegno ufficiale. Le risposte sbagliate sono altri codici della stessa scheda.
+function creaDomandeAo(scheda) {
+  if (!scheda.ao || scheda.id === "fr-ao") return [];          // la scheda generale spiega il codice, non lo chiede
+  const veri = scheda.ao.gruppi.flatMap((g) => g.disegni.map((d) => ({ ...d, gruppo: g.titolo }))).filter((d) => /\d/.test(d.codice) && !d.codice.includes("("));
+  if (new Set(veri.map((d) => d.codice)).size < 3) return [];  // troppo pochi per un quiz
+  return veri.map((d) => ({
+    domanda: "Che codice AO/OTA è?", ao: scheda.ao, ritaglio: d.r, giusto: d.codice, scheda, codice: "ao/" + d.codice,
+    altri: [...new Set(veri.map((x) => x.codice))].filter((c) => c !== d.codice),
+    perche: d.codice + ": " + d.nome[0].toLowerCase() + d.nome.slice(1) + ". Gruppo " + d.gruppo + ".",
+  }));
+}
+
+// Tre codici sbagliati, prima quelli più simili: 31A2.2 e 31A2.3, poi 31A1.2, poi 31B.
+function codiciSimili(d) {
+  const uguali = (c) => { let i = 0; while (i < c.length && c[i] === d.giusto[i]) i += 1; return i; }; // quante lettere iniziali in comune
+  return mescola(d.altri).sort((a, b) => uguali(b) - uguali(a)).slice(0, 3);
+}
+
 // La figura di una domanda: un disegno di frattura, oppure una figura con un solo punto.
 function creaFiguraQuiz(d) {
   const figura = crea("figure", "", "figura-quiz");
+  if (d.ao) {                                                  // un disegno del compendio AO/OTA
+    const riquadro = crea("div", "", "ritaglio-quiz");
+    riquadro.setAttribute("role", "img");
+    riquadro.setAttribute("aria-label", "Disegno della frattura da classificare."); // non svela la risposta
+    riquadro.append(creaRitaglio(d.ao, d.ritaglio));
+    figura.append(riquadro, crea("p", CREDITO_AO, "credito"));
+    return figura;
+  }
   const quadro = crea("div", "", d.tavola && d.tavola.tavola ? "quadro tavola" : "quadro");
   const immagine = crea("img");
   immagine.src = "immagini/" + (d.tavola ? d.tavola.file : d.figura);
@@ -273,7 +305,7 @@ function mescola(elenco) {
 //   quiz/fratture/tutto     si gioca con tutti            quiz/fratture/distretto-anca   si gioca con un distretto
 //   quiz/distretto-anca     i tipi di quel distretto      quiz/scheda/...  quiz/sbagliate
 function paginaQuiz(indirizzo) {
-  const [primo, secondo] = indirizzo.split("/").slice(1);      // quello che c'è dopo "quiz/"
+  const [primo, secondo, terzo] = indirizzo.split("/").slice(1);      // quello che c'è dopo "quiz/"
   const trovaLuogo = (nome) => LUOGHI.find((d) => indirizzoDistretto(d) === nome);
   const tutte = tutteLeDomande();
   const studio = creaLink("Studio", "studio");
@@ -284,7 +316,7 @@ function paginaQuiz(indirizzo) {
   };
 
   const scheda = primo === "scheda" ? schede.find((s) => s.id === secondo) : null; // una scheda sola
-  const domandeScheda = scheda ? tutte.filter((d) => d.scheda === scheda) : [];
+  const domandeScheda = scheda ? tutte.filter((d) => d.scheda === scheda && Boolean(d.ao) === (terzo === "ao")) : []; // con "/ao" solo i codici
   if (domandeScheda.length > 0) return gioca([studio, creaLink(scheda.titolo, scheda.id)], scheda.titolo, domandeScheda);
 
   if (primo === "sbagliate") {                                 // quelle sbagliate, di tutti i tipi
@@ -348,7 +380,7 @@ function giocaQuiz(spazio, domande) {
     });
     risposte.append(...pulsanti.map((x) => x.elemento));
     const contatore = crea("p", "Domanda " + (numero + 1) + " di " + giro.length, "introduzione");
-    if (d.figura || d.tavola) {                                // con una figura: figura da una parte, risposte dall'altra
+    if (d.figura || d.tavola || d.ao) {                                // con una figura: figura da una parte, risposte dall'altra
       blocco.classList.add("con-figura");
       const testa = crea("div", "", "testa-quiz");             // numero e domanda: sul telefono stanno sopra la figura
       testa.append(contatore, testo);
