@@ -73,7 +73,7 @@ function creaFineStudio(scheda) {
   comandi.append(quiz, fatta);
   blocco.append(crea("h2", "Hai finito?"), comandi);
 
-  const collegate = trovaSchede(scheda.collegate || []);       // le altre schede utili
+  const collegate = [...new Set([...trovaSchede(scheda.collegate || []), ...testPer(scheda.id)])]; // le altre schede utili, con i test clinici che servono
   if (collegate.length > 0) blocco.append(crea("h2", "Collegate"), creaElencoRapido(collegate));
   return blocco;
 }

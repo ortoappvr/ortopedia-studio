@@ -1119,6 +1119,29 @@ ul + .rami {                   /* alternative dopo un elenco */
   background: #ffc531;           /* giallo: il legamento */
 }
 
+.colori .paziente::before {
+  background: #17183b;           /* blu scuro: il movimento del paziente */
+  box-shadow: 0 0 0 1px var(--testo-tenue); /* un bordo sottile: si vede anche sul tema scuro */
+}
+
+.colori .dove::before {
+  background: #ffc531;           /* giallo: dove guardare o premere */
+}
+
+.colori .dentro::before {
+  content: "✕";                  /* la croce nel cerchio, come nel disegno */
+  display: inline-grid;          /* per centrarla */
+  place-items: center;
+  background: #c4122f;           /* rosso, come le altre spinte */
+  color: #ffffff;                /* croce bianca */
+  font-size: .55rem;             /* piccola */
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: .05rem;        /* allineata al testo */
+  width: .8rem;
+  height: .8rem;
+}
+
 .disegni.ampi {                /* accessi: disegni più grandi, perché hanno molte scritte */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
 }
@@ -1481,6 +1504,11 @@ ul + .rami {                   /* alternative dopo un elenco */
 .disegnate .tavola-link img {   /* i disegni delle fratture sono quadrati e hanno già il loro sfondo */
   padding: 0;                  /* fino ai bordi */
   background: #f3f4fb;         /* lo stesso colore del disegno */
+}
+
+.disegnate.larghe .tavola-link img { /* i test clinici: disegni più larghi che alti */
+  height: auto;                /* segue le proporzioni del disegno */
+  aspect-ratio: 4 / 3;         /* quattro di larghezza, tre di altezza */
 }
 
 .tavola-link strong {          /* il nome */

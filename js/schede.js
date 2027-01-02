@@ -227,6 +227,10 @@ function creaCriteri(criteri) {
 }
 
 
+// Trova i test clinici che servono per una malattia o una frattura. Il legame è scritto una volta sola, nella scheda del test.
+const testPer = (id) => schede.filter((s) => s.sezione.file === "test-clinici" && s.collegate.includes(id));
+
+
 // ===== 3. SCHEDA COMPLETA =====
 
 // Crea un riquadro bianco con dentro gli elementi ricevuti.
@@ -281,7 +285,9 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
     vai.addEventListener("click", () => pagina.querySelector("#ao").scrollIntoView({ behavior: "smooth" })); // scorre fino al riquadro
     pagina.append(vai);                              // in alto
   }
-  if (scheda.disegni) pagina.append(creaBlocco(crea("h2", "Disegni"), ...creaDisegni(scheda.disegni, "accessi", COLORI_ACCESSI))); // incisione e sezione
+  if (scheda.disegni && scheda.sezione.file === "test-clinici") { // test clinici: i disegni mostrano come si fa
+    pagina.append(creaBlocco(crea("h2", "Come si fa"), ...creaDisegni(scheda.disegni, "test", COLORI_TEST.filter(([classe]) => classe !== "dentro" || scheda.disegni.some((d) => d.croce))))); // prima dei passi scritti; la croce è nella legenda solo se c'è nel disegno
+  } else if (scheda.disegni) pagina.append(creaBlocco(crea("h2", "Disegni"), ...creaDisegni(scheda.disegni, "accessi", COLORI_ACCESSI))); // incisione e sezione
   if (scheda.tipi && !scheda.flusso) pagina.append(creaTipi(scheda.tipi)); // tipi di frattura: subito, se non c'è un percorso
   if (scheda.tipi && scheda.flusso) {                // se c'è un percorso i disegni stanno sotto...
     const vai = crea("button", "Vedi i tipi di frattura", "pulsante chiaro"); // ...e un pulsante ci porta
@@ -298,7 +304,7 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   if (scheda.tabelle) scheda.tabelle.forEach((t) => pagina.append(creaBlocco(crea("h2", t.titolo), creaTabellaDati(t)))); // tabelle di anatomia
 
   if (scheda.criteri.length > 0) {                   // criteri, esecuzione o misure
-    pagina.append(creaBlocco(crea("h2", scheda.titoloCriteri), creaCriteri(scheda.criteri))); // titolo ed elenco
+    pagina.append(creaBlocco(crea("h2", scheda.sezione.file === "test-clinici" ? "Passo per passo" : scheda.titoloCriteri), creaCriteri(scheda.criteri))); // titolo ed elenco
   }
   if (scheda.accuratezza) {                          // sensibilità e specificità
     pagina.append(creaBlocco(crea("h2", "Sensibilità e specificità"), creaTabella(scheda.accuratezza))); // titolo e tabella
@@ -320,10 +326,11 @@ function creaScheda(scheda, preferita, alClicPreferiti) {
   } else if (scheda.domande) pagina.append(creaFineStudio(scheda)); // malattie: quiz, "studiata" e schede collegate
 
   const legate = scheda.sezione.file === "fratture"  // le schede da leggere insieme a questa
-    ? trovaSchede(scheda.collegate)                  // da una frattura: percorso di PS, quando operare, riduzione...
+    ? trovaSchede(scheda.collegate).concat(testPer(scheda.id)) // da una frattura: percorso di PS, quando operare, riduzione, test clinici...
+    : scheda.sezione.file === "test-clinici" ? trovaSchede(scheda.collegate) // da un test: le malattie e le fratture che cerca
     : schede.filter((s) => s.sezione.file === "fratture" && ["percorsi", "indicazioni", "riduzioni", "classificazioni"].includes(scheda.sezione.file) && s.collegate.includes(scheda.id)); // e al contrario
   if (legate.length > 0) {                           // solo se ce ne sono
-    pagina.append(creaBlocco(crea("h2", scheda.sezione.file === "fratture" ? "Collegate" : "Studia la frattura"), creaElencoRapido(legate))); // titolo ed elenco
+    pagina.append(creaBlocco(crea("h2", scheda.sezione.file === "fratture" ? "Collegate" : scheda.sezione.file === "test-clinici" ? "A che cosa serve" : "Studia la frattura"), creaElencoRapido(legate))); // titolo ed elenco
   }
 
   if (scheda.daVerificare.length > 0) {              // ciò che non è certo

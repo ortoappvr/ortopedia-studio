@@ -35,7 +35,7 @@ const SEZIONI = [
   { nome: "Classificazioni", file: "classificazioni", descrizione: "Criteri, interpretazione e limiti." },
   { nome: "Anatomia", file: "anatomia-distretti", descrizione: "Ossa, legamenti, muscoli, fasce, nervi e vasi, distretto per distretto." },
   { nome: "Anatomia radiologica", file: "anatomia", descrizione: "Radiografie normali con le strutture numerate." },
-  { nome: "Test clinici", file: "test-clinici", descrizione: "Come si fanno e quanto sono affidabili." },
+  { nome: "Test clinici", file: "test-clinici", descrizione: "Come si fanno, con i disegni, e quanto sono affidabili." },
   { nome: "Elettroliti", file: "elettroliti", descrizione: "Soglie, sintomi, ECG e trattamento." },
   { nome: "Calcolatori", file: "calcolatori", descrizione: "Punteggi, dosi e conversioni." },
 ];
@@ -151,6 +151,12 @@ const COPERTINE_FRATTURE = {
   "Colonna": "vertebra-a3", "Spalla": "neer-3", "Braccio": "holstein-lewis", "Gomito": "gartland-2",
   "Avambraccio": "monteggia", "Polso e mano": "polso-colles", "Bacino": "bacino-lc2", "Anca": "garden-3",
   "Coscia": "winquist-3", "Ginocchio": "schatzker-2", "Gamba": "tibia-alta-energia", "Caviglia e piede": "weber-b", "Generale": "diafisi-obliqua",
+};
+
+// Il disegno che rappresenta i test clinici di ogni distretto.
+const COPERTINE_TEST = {
+  "Colonna": "lasegue-1", "Spalla": "test-neer", "Gomito": "stress-gomito-1", "Polso e mano": "test-tinel",
+  "Anca": "fadir-1", "Ginocchio": "lachman", "Caviglia e piede": "cassetto-caviglia-1", "Generale": "compartimentale-esame-1",
 };
 
 // Argomenti che attraversano più distretti. Una scheda ne fa parte se ha la "parola" tra le sue parole chiave, o se è nell'elenco "altre".
@@ -530,6 +536,11 @@ function paginaSezione(sez) {
       .map((d) => ({ nome: d === "Generale" ? "Le basi" : d, indirizzo: indirizzoDistretto(d) + "/" + sez.file, figura: "fratture/" + COPERTINE_FRATTURE[d] + ".svg" })); // ognuno con il suo disegno
     return [creaPercorso([]), creaTestata(sez.nome, sez.descrizione, sez.file), crea("h2", "Scegli il distretto"), creaTavole(voci, "disegnate")];
   }
+  if (sez.file === "test-clinici") {                          // i test clinici: prima il distretto, poi il test
+    const voci = DISTRETTI.filter((d) => schede.some((s) => s.sezione === sez && s.distretto === d)) // solo i distretti che hanno le schede
+      .map((d) => ({ nome: d + " (" + schede.filter((s) => s.sezione === sez && s.distretto === d).length + ")", indirizzo: indirizzoDistretto(d) + "/" + sez.file, figura: "test/" + COPERTINE_TEST[d] + ".svg" })); // nome, quanti test e un disegno
+    return [creaPercorso([]), creaTestata(sez.nome, sez.descrizione, sez.file), crea("h2", "Scegli il distretto"), creaTavole(voci, "disegnate larghe")];
+  }
   const posto = (s) => DISTRETTI.indexOf(s.distretto);        // la posizione del distretto nell'elenco
   const elenco = schede.filter((s) => s.sezione === sez)      // le schede della sezione...
     .sort((a, b) => posto(a) - posto(b));                     // ...dall'alto in basso come sul corpo
@@ -603,12 +614,22 @@ function creaFratturePerOsso(elenco) {
   ]);
 }
 
+// I test clinici di un distretto, divisi per ciò che cercano (cuffia, menischi, nervi...). L'ordine è quello del file dei dati.
+function creaTestPerGruppo(elenco) {
+  const gruppi = [...new Set(elenco.map((s) => s.gruppo))];   // i nomi dei gruppi, una volta sola
+  return gruppi.flatMap((gruppo) => [                         // per ogni gruppo...
+    crea("h2", gruppo),                                       // ...il titolo
+    creaTavole(elenco.filter((s) => s.gruppo === gruppo).map((s) => ({ nome: s.titolo, indirizzo: s.id, figura: "test/" + s.disegni[0].file })), "disegnate larghe"), // ...e i suoi test
+  ]);
+}
+
 // La pagina di una categoria dentro un distretto, per esempio le malattie del ginocchio.
 function paginaCategoria(nome, sezione) {
   const elenco = schede.filter((s) => appartiene(s, nome) && s.sezione === sezione);
   const percorso = [...(provenienza ? [creaLink(provenienza.nome, provenienza.file)] : []), creaLink(nome, indirizzoDistretto(nome))];
   return [creaPercorso(percorso), creaTestata(nome + ": " + sezione.nome[0].toLowerCase() + sezione.nome.slice(1), quante(elenco.length), sezione.file),
     ...(elenco.length > 0 && sezione.file === "fratture" ? creaFratturePerOsso(elenco) // le fratture sono divise per osso
+      : elenco.length > 0 && sezione.file === "test-clinici" ? creaTestPerGruppo(elenco) // i test sono divisi per gruppo
       : elenco.length > 0 && sezione.file === "anatomia-distretti" // l'anatomia ha una figura per ogni scheda
       ? [creaTavole(elenco.map((s) => ({ nome: s.titolo.split(": ")[1][0].toUpperCase() + s.titolo.split(": ")[1].slice(1), indirizzo: s.id, figura: s.immagini[0].file })))]
       : elenco.length > 0 ? [creaElencoSchede(elenco, () => "")] : [crea("p", "Non ci sono ancora schede per questa categoria.", "introduzione")])];

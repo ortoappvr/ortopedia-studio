@@ -718,6 +718,7 @@ function creaReferto(dati, titolo) {
 
 // I colori dei disegni: classe usata nello stile e nome da mostrare.
 const COLORI_MANOVRE = [["tu", "Tu"], ["aiuto", "Aiuto"], ["movimento", "Movimento"]];
+const COLORI_TEST = [["tu", "Le tue mani"], ["movimento", "Tu spingi o muovi"], ["paziente", "Il paziente muove"], ["dove", "Dove guardare o premere"], ["dentro", "Spingi lontano da chi guarda"]];
 const COLORI_ACCESSI = [["taglio", "Incisione e strada"], ["nervo", "Nervo"], ["arteria", "Arteria"], ["vena", "Vena"]];
 
 // Crea i disegni schematici, con il significato dei colori. "cartella" è dentro "immagini".
